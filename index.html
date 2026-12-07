@@ -935,10 +935,16 @@ html body #rBox{border:4px solid transparent!important;border-image:var(--frame-
 html body #rBox>.acts{border-top:1px solid var(--test-gold)}
 html body #rBox.recruitDecision .recruitOption{padding:8px;gap:6px}
 html body #rBox.recruitDecision .recruitOptions[data-layout=B]{align-items:stretch}
-html body #rBox.recruitDecision .recruitOptions[data-layout=B] .recruitCardHead{min-height:94px;justify-content:flex-start}
+html body #rBox.recruitDecision .recruitOptions[data-layout=B] .recruitCardHead{min-height:112px;justify-content:flex-start}
 html body #rBox.recruitDecision .recruitOptions[data-layout=B] .recruitMetric{min-height:34px}
 html body #rBox.recruitDecision .recruitOptions[data-layout=B] .recruitOption p{flex:1}
 html body #rBox.recruitDecision .recruitOption button{min-height:44px;font-size:16px}
+@supports(grid-template-rows:subgrid){
+  html body #rBox.recruitDecision .recruitOptions[data-layout=B] .recruitOption{
+    display:grid;grid-row:span 4;grid-template-rows:subgrid;
+  }
+  html body #rBox.recruitDecision .recruitOptions[data-layout=B] .recruitCardHead{min-height:0}
+}
 @media(max-width:460px){
   html body.arena #prep .bar{flex-wrap:wrap!important;padding:6px 8px 9px!important}
   html body.arena #prep .bar .t{order:99!important;flex:1 1 100%!important;padding:0}
