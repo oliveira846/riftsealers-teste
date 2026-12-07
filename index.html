@@ -869,6 +869,88 @@ html body #rBox.recruitDecision .recruitBack {font-size:15px;min-height:40px;mar
 .recruitOptions[data-layout="B"] .recruitCardName h3 {font-size:17px}
 .recruitOptions[data-layout="B"] .recruitOption p {min-height:32px}
 @media(max-width:380px){html body #rBox.recruitDecision{padding:12px 10px}.recruitOptions[data-layout="B"] .recruitOption{padding:6px}}
+/* Uma moldura pixelada compartilhada por todos os componentes de interface. */
+html body{
+  --frame-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 16 16' shape-rendering='crispEdges'%3E%3Cpath fill='%23BEA782' d='M3 0H13V1H15V3H16V13H15V15H13V16H3V15H1V13H0V3H1V1H3Z'/%3E%3Cpath fill='%23080808' d='M3 2H13V3H14V13H13V14H3V13H2V3H3Z'/%3E%3Cpath fill='%23181818' d='M4 3H12V4H13V12H12V13H4V12H3V4H4Z'/%3E%3Cpath fill='%23EDE0C9' d='M3 0H6V1H3ZM0 3H1V6H0ZM10 0H13V1H10ZM15 3H16V6H15ZM3 15H6V16H3ZM0 10H1V13H0ZM10 15H13V16H10ZM15 10H16V13H15Z'/%3E%3C/svg%3E");
+}
+html body :is(.panel,.box,.hero,.hc,.chip,.hsearch,.hrow,.matbar,.room,.adbox,.region .plate,.node .nm,.recruitOption,.recruitIdentity){
+  border:4px solid transparent!important;
+  border-image:var(--frame-image) 5 stretch!important;
+  border-radius:0!important;
+  background:var(--test-panel)!important;
+  box-shadow:none!important;
+}
+html body button:not(.node,.rn,.region,.bsock,.link,.bnav button){
+  border:4px solid transparent!important;
+  border-image:var(--frame-image) 5 stretch!important;
+  border-radius:0!important;
+  box-shadow:none!important;
+}
+html body :is(button.go,.mb.main,.hl.go,#prep #tray .acts #fight){
+  background:var(--test-gold)!important;
+  border:4px solid transparent!important;
+  border-image:var(--frame-image) 5 stretch!important;
+  color:var(--test-bg)!important;text-shadow:none!important;
+}
+html body :is(button.go,.mb.main,.hl.go,#prep #tray .acts #fight):active{filter:brightness(.92)!important}
+html body :is(.gmark.sec,.rn.lore):not(.rn){outline:1px solid var(--test-lore);outline-offset:1px}
+html body #runmap .rn .rtag{display:none!important}
+html body #runmap .rn{clip-path:none}
+html body .bar{
+  align-items:center!important;gap:6px!important;padding:8px!important;
+  border:0!important;border-bottom:1px solid var(--test-gold)!important;background:var(--test-bg)!important;
+}
+html body .bar > :is(button,.count,.muteb),html body #prep .bar > :is(button,.count,.muteb){
+  display:inline-flex;align-items:center;justify-content:center;
+  box-sizing:border-box;height:40px!important;min-height:40px!important;
+  padding:0 8px!important;line-height:1!important;flex:none;
+  font:13px "PixNum","Pixelify Sans",monospace!important;white-space:nowrap;
+  border:3px solid transparent!important;border-image:var(--frame-image) 5 stretch!important;
+}
+html body .bar > [hidden],html body #prep .bar > [hidden]{display:none!important}
+html body .bar > .muteb,html body #prep .bar > .muteb{width:40px!important;min-width:40px!important;padding:0!important;opacity:1}
+html body .bar > .count{min-width:54px;text-align:center;color:var(--test-text)}
+html body #prep .bar > .btimer{font-variant-numeric:tabular-nums;min-width:58px}
+html body #prep .bar > .autob{max-width:128px;overflow:hidden;text-overflow:ellipsis}
+html body .bar > .autob.on{color:var(--test-focus)!important}
+html body .bar .t{padding:3px 0 0;text-align:left}
+html body .htop{gap:5px;align-items:center;justify-content:flex-start;background:var(--test-bg)!important;border:0!important;border-bottom:1px solid var(--test-gold)!important}
+html body .htop > :is(.chip,.hgear,.muteb){height:34px!important;min-height:34px!important;display:inline-flex;align-items:center;justify-content:center;border:3px solid transparent!important;border-image:var(--frame-image) 5 stretch!important}
+html body .htop > .chip{font-size:11px!important;padding:0 4px!important}
+html body .htop > :is(.hgear,.muteb){width:34px!important;min-width:34px!important;padding:0!important;margin-left:0!important}
+html body .htop > [hidden]{display:none!important}
+html body .strip,.offers,#prep #bench{align-items:stretch;gap:6px}
+html body .strip .hc{min-width:0;overflow:hidden;padding:6px 4px!important}
+html body .strip .hc b{max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+html body .offers > .hc{min-width:0;display:flex;align-self:stretch}
+html body #prep #bench{padding:5px!important;border:4px solid transparent!important;border-image:var(--frame-image) 5 stretch!important}
+html body #prep #bench .hero{border:0!important;border-image:none!important;justify-content:flex-start;padding:4px 2px!important}
+html body #prep #bench .hero b{font-size:12px!important;line-height:1.2;max-width:100%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+html body #prep #tray .acts{gap:6px!important;align-items:stretch!important}
+html body #prep #tray .acts :is(#autoBtn,#fight,#speed){height:44px!important;min-height:44px!important;border:4px solid transparent!important;border-image:var(--frame-image) 5 stretch!important}
+html body #prep #tray .acts #autoBtn{font-size:13px!important;max-width:51%;line-height:1.1}
+html body #prep .fhud{border:4px solid transparent!important;border-image:var(--frame-image) 5 stretch!important}
+html body #prep .ffoes.panel{border:3px solid transparent!important;border-image:var(--frame-image) 5 stretch!important}
+html body #rBox{border:4px solid transparent!important;border-image:var(--frame-image) 5 stretch!important}
+html body #rBox>.acts{border-top:1px solid var(--test-gold)}
+html body #rBox.recruitDecision .recruitOption{padding:8px;gap:6px}
+html body #rBox.recruitDecision .recruitOptions[data-layout=B]{align-items:stretch}
+html body #rBox.recruitDecision .recruitOptions[data-layout=B] .recruitCardHead{min-height:94px;justify-content:flex-start}
+html body #rBox.recruitDecision .recruitOptions[data-layout=B] .recruitMetric{min-height:34px}
+html body #rBox.recruitDecision .recruitOptions[data-layout=B] .recruitOption p{flex:1}
+html body #rBox.recruitDecision .recruitOption button{min-height:44px;font-size:16px}
+@media(max-width:460px){
+  html body.arena #prep .bar{flex-wrap:wrap!important;padding:6px 8px 9px!important}
+  html body.arena #prep .bar .t{order:99!important;flex:1 1 100%!important;padding:0}
+  html body.arena #prep .bar #back{margin-right:auto!important}
+  html body.arena #prep .bar .t+*{margin-left:0!important}
+  html body #prep .bar .autob{max-width:120px;font-size:11px!important;padding:0 5px!important}
+  html body #prep .bar > #back{font-size:12px!important;padding:0 6px!important}
+  html body #prep .bar > .count{min-width:48px;padding:0 5px!important}
+  html body #prep .bar > .muteb{width:40px!important}
+  html body .htop{flex-wrap:wrap;gap:4px;padding:6px 8px}
+  html body .htop > .chip{flex:1 0 auto}
+}
 </style></head>
 <body>
 <div class="app">
