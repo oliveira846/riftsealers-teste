@@ -775,6 +775,52 @@ html body #runmap .lines line{stroke:var(--test-gold)}
 #paletteTest{position:fixed;top:4px;right:4px;z-index:99999;display:flex;gap:3px;padding:3px;background:var(--test-bg);border:1px solid var(--test-gold);font:12px system-ui}
 #paletteTest button{min-height:30px;padding:4px 8px;font:12px system-ui;background:var(--test-panel);border:1px solid transparent;color:var(--test-text);box-shadow:none}
 #paletteTest button[aria-pressed=true]{border-color:var(--test-focus);color:var(--test-focus)}
+
+/* Riftsealers: sistema de caixas preto e ouro, versão experimental. */
+html{--test-bg:#080808;--test-panel:#181818;--test-gold:#BEA782;--test-text:#EDE0C9}
+html body :is(.panel,.box,.hero,.hc,.chip,.bar,.hsearch,.hrow,.matbar,.room,.adbox,.region .plate,.node .nm,.htop,.hbot,.hset,.globe canvas,.map,#runmap){
+  border:1px solid var(--test-gold)!important;border-image:none!important;border-radius:2px;
+  box-shadow:none!important;filter:none!important;color:var(--test-text);
+}
+html body :is(.panel,.box,.hero,.hc,.chip,.bar,.hsearch,.hrow,.matbar,.room,.adbox,.region .plate,.node .nm,.htop,.hbot,.hset){
+  background:var(--test-panel)!important;
+}
+html body button:not(.node,.rn,.region,.bsock,.link,.bnav button){
+  background:var(--test-panel)!important;color:var(--test-text)!important;
+  border:1px solid var(--test-gold)!important;border-image:none!important;border-radius:2px;
+  box-shadow:none!important;filter:none!important;text-shadow:none!important;
+}
+html body button:not(.node,.rn,.region,.bsock,.link) :is(b,small,span){text-shadow:none!important}
+html body :is(button.go,.mb.main,.hl.go,#prep #tray .acts #fight){
+  background:var(--test-gold)!important;color:var(--test-bg)!important;
+  border:1px solid var(--test-gold)!important;border-image:none!important;box-shadow:none!important;filter:none!important;text-shadow:none!important;
+  font-weight:400!important;
+}
+html body :is(button.go,.mb.main,.hl.go,#prep #tray .acts #fight) :is(b,small,span){color:var(--test-bg)!important;text-shadow:none!important}
+html body #prep #tray .acts #fight{font:400 21px "MedievalSharp",Georgia,serif!important;text-shadow:none!important;-webkit-text-stroke:0}
+html body #prep #tray .acts #autoBtn{background:var(--test-panel)!important;box-shadow:none!important;text-shadow:none!important}
+html body .box{outline:0!important;padding:24px 22px 22px}
+html body .box h2{color:var(--test-gold);text-shadow:none}
+html body .box.lose h2{color:var(--test-life)}
+html body .box .acts{border-top:1px solid var(--test-gold);padding-top:12px}
+html body .bnav{background:var(--test-bg);border-top:1px solid var(--test-gold);box-shadow:none}
+html body .bnav button{background:transparent!important;color:var(--test-text)!important;border:0!important;box-shadow:none!important;text-shadow:none!important;filter:none!important}
+html body :is(.bnav button.on,.tabs button.on,.fchip.on){background:var(--test-panel)!important;color:var(--test-gold)!important;box-shadow:inset 0 2px 0 var(--test-gold)!important}
+html body .tabs{border-bottom:1px solid var(--test-gold)}
+html body .globe canvas{border:1px solid var(--test-gold)!important}
+html body :is(.gmark,.hl,.mb) :is(b,small){color:var(--test-text);text-shadow:none}
+html body .gmark.sec{border-color:var(--test-lore)!important}
+html body .gmark.q{opacity:.8}
+html body .region.locked .plate,html body .node.locked .nm{opacity:.65}
+html body #prep #bench{border:1px solid var(--test-gold)!important;border-image:none!important}
+html body #prep #bench .hero{border-color:transparent!important;padding-inline:2px!important}
+html body #prep #bench .hero.sel .portraitSeal{border-color:var(--test-focus);box-shadow:0 0 7px var(--test-focus)}
+html body #prep .fhud{border:1px solid var(--test-gold)!important;border-image:none!important;padding:10px 8px;box-shadow:none!important}
+html body #prep .ffoes.panel{border:1px solid var(--test-gold)!important}
+html body :is(.hrow,.hero,.hc).sel,html body .hc.pick{border-color:var(--test-focus)!important}
+html body .badge{background:var(--test-life);border-color:var(--test-gold)}
+html body :is(button:focus-visible,.hero:focus-visible){outline:2px solid var(--test-focus);outline-offset:2px}
+html body #prep #board{image-rendering:pixelated}
 </style></head>
 <body>
 <div class="app">
@@ -7704,11 +7750,5 @@ requestAnimationFrame(frame);
 }
 
 </script>
-<script>
-(()=>{const box=document.createElement('div');box.id='paletteTest';box.setAttribute('aria-label','Comparar paletas');
-const themes=[['purple','Roxo'],['black','Preto']];
-function select(theme){document.documentElement.dataset.testTheme=theme;for(const btn of box.querySelectorAll('button'))btn.setAttribute('aria-pressed',String(btn.dataset.theme===theme));}
-for(const [key,label] of themes){const btn=document.createElement('button');btn.type='button';btn.textContent=label;btn.dataset.theme=key;btn.onclick=()=>select(key);box.append(btn);}
-document.body.append(box);select('black');})();
-</script></body>
+<script>document.documentElement.dataset.testTheme='black';</script></body>
 </html>
