@@ -1030,6 +1030,7 @@ html body .lot2Key{display:block;width:100%;height:5px;margin-top:5px;background
 html body .lot2Key i{display:block;height:100%;background:#c77dff}
 @media(max-width:360px){html body #menuView .hl b{font-size:15px}html body #menuView .hl.go b{font-size:17px}html body #menuView .htop .chip{font-size:10px!important}html body #menuView .hl.side{width:58px}html body #rBox.recruitDecision .recruitOption p{font-size:12px}}
 html body #menuView .hl.go{min-width:0!important;width:min(64%,270px)!important}
+html body #menuView{background:var(--lot3-bg,#15251f)!important}
 html body #menuView .htop{max-width:540px;margin-inline:auto}
 html body #menuView .hl.side{min-height:50px!important}
 html body #mVisual{font-size:11px;line-height:1.1}
@@ -6369,13 +6370,13 @@ const LOT3_SKILLS={
 };
 const lot3Name=o=>choiceText(...o.names);
 let lot3PreviewTheme=null;
-function lot3ThemeOwned(id){const t=LOT3_THEMES[id];return !!t&&(!t.world||worldDone(t.world))}
+function lot3ThemeOwned(id){if(!Object.hasOwn(LOT3_THEMES,id))return false;const t=LOT3_THEMES[id];return !t.world||worldDone(t.world)}
 function lot3ThemeSelected(){const id=save?.villageSkin;return lot3ThemeOwned(id)?id:'original'}
 function lot3ThemeActive(){return lot3PreviewTheme&&LOT3_THEMES[lot3PreviewTheme]?lot3PreviewTheme:lot3ThemeSelected()}
 function lot3ThemeColor(id,col){return LOT3_THEMES[id]?.map[col]||col}
 function lot3RewardNotice(w){const d=Object.values(LOT3_THEMES).find(t=>t.world===w);if(!d)return '';return `<p class="lot2Guide"><b>${choiceText('Novo visual da vila: ','Nuevo aspecto de la aldea: ','New village appearance: ')}${lot3Name(d)}</b>${w==='vale'?'<br>'+choiceText('Efeitos das habilidades também desbloqueados na ficha dos heróis.','Efectos de habilidades también desbloqueados en las fichas de héroes.','Skill effects also unlocked on hero profiles.'):''}</p>`}
 function lot3SetTheme(id){if(!lot3ThemeOwned(id))return false;save.villageSkin=id;lot3PreviewTheme=null;persist();return true}
-function lot3VillageLabel(){const el=$('mVisualS');if(el)el.textContent=lot3PreviewTheme?choiceText('Prévia','Vista previa','Preview'):lot3Name(LOT3_THEMES[lot3ThemeSelected()]);}
+function lot3VillageLabel(){const el=$('mVisualS');if(el)el.textContent=lot3PreviewTheme?choiceText('Prévia','Vista previa','Preview'):lot3Name(LOT3_THEMES[lot3ThemeSelected()]);$('menuView').style.setProperty('--lot3-bg',LOT3_THEMES[lot3ThemeActive()].swatch[0]);}
 function lot3VillageMenu(){const t=choiceText;lot3PreviewTheme=null;lot3VillageLabel();modal({title:t('Visuais da vila','Aspectos de la aldea','Village appearances'),html:`<p>${t('Mude a aparência da vila com recompensas da campanha. Nenhum efeito altera atributos.','Cambia el aspecto de la aldea con recompensas de campaña. Ningún efecto cambia atributos.','Change the village appearance with campaign rewards. No effect changes stats.')}</p><div class="lot3ThemeList">${Object.entries(LOT3_THEMES).map(([id,d])=>{const own=lot3ThemeOwned(id),on=lot3ThemeSelected()===id;return `<article class="lot3Theme"><div class="lot3Swatches">${d.swatch.map(c=>`<i style="background:${c}"></i>`).join('')}</div><b>${lot3Name(d)}</b><small>${on?t('Em uso','En uso','Equipped'):own?t('Desbloqueado','Desbloqueado','Unlocked'):t('Liberte ','Libera ','Liberate ')+TX(WORLDS[d.world].name)}</small><div class="lot3Actions"><button data-village-preview="${id}">${t('Visualizar','Visualizar','Preview')}</button><button data-village-equip="${id}" ${!own||on?'disabled':''}>${t('Equipar','Equipar','Equip')}</button></div></article>`}).join('')}</div>`,actions:[{label:TX('Fechar'),go:true}]});}
 function lot3SkillOwned(cls){return !!LOT3_SKILLS[cls]&&worldDone('vale')}
 function lot3SkillSelected(h){return h&&h.skillSkin==='campaign'&&lot3SkillOwned(h.cls)?LOT3_SKILLS[h.cls]:null}
@@ -7320,7 +7321,7 @@ function drawHub(c,t,heroes,theme='original'){
  px(fx-6,fy,12,2,'#5a3a1e');for(let i=0;i<5;i++){const h=Math.round(5+3*Math.sin(t*10+i*1.7)),x=fx-4+i*2;px(x,fy-h,2,h,'#ff6a2a');px(x,fy-Math.round(h*.6),2,Math.round(h*.6),'#ffcf4a')}
  // heróis da guarda passeando pela praça
  (heroes||[]).forEach((cls,i)=>{const img=IMG[cls]&&IMG[cls].i;if(!img)return;const a=i/(heroes.length)*Math.PI*2+t*.25,x=Math.round(fx+Math.cos(a)*30),y=Math.round(fy+12+Math.sin(a)*8),bob=Math.round(Math.abs(Math.sin(t*6+i))*1);
-  px(x-5,y,11,2,'rgba(0,0,0,.35)');g.save();g.translate(x,y-bob);if(Math.sin(a)<0)g.scale(-1,1);g.drawImage(img,-Math.round(img.width/2),-img.height);g.restore()});
+  px(x-5,y,11,2,'rgba(0,0,0,.35)');g.save();g.translate(x,y-bob);if(Math.sin(a)<0)g.scale(-1,1);const sh=17,sw=Math.max(1,Math.round(img.width*sh/img.height));g.drawImage(img,-Math.round(sw/2),-sh,sw,sh);g.restore()});
  // vaga-lumes
  for(let i=0;i<10;i++){const x=Math.round(H(i,5,6)*HW+Math.sin(t*.7+i)*6),y=Math.round(60+H(i,6,6)*240+Math.sin(t+i*2)*4);g.globalAlpha=.4+.6*Math.max(0,Math.sin(t*2+i));px(x,y,1,1,'#e8ff8a');g.globalAlpha=1}
  // escurecer bordas (noite)
@@ -8203,7 +8204,7 @@ function frame(now){
 }
 applyStatic();
 if(save.run){openRun()}else{openMenu()}
-if(new URLSearchParams(location.search).get('village')==='1'){const v=new URLSearchParams(location.search).get('skin');if(LOT3_THEMES[v])lot3PreviewTheme=v;openMenu()}
+if(new URLSearchParams(location.search).get('village')==='1'){const v=new URLSearchParams(location.search).get('skin');if(Object.hasOwn(LOT3_THEMES,v))lot3PreviewTheme=v;openMenu()}
 if(new URLSearchParams(location.search).get('recruit')==='1'){setTimeout(openRecruitVisualPreview,600)}
 window.__intro=()=>playIntro(()=>playIntro(window.__intro_done||openMenu));
 requestAnimationFrame(frame);
