@@ -980,6 +980,55 @@ html body #rBox.recruitDecision .recruitOption button{min-height:44px;font-size:
   html body .htop{flex-wrap:wrap;gap:4px;padding:6px 8px}
   html body .htop > .chip{flex:1 0 auto}
 }
+/* Lote 2: leitura, hierarquia e consistência mobile. */
+html body {--ui-readable:system-ui,-apple-system,"Segoe UI",sans-serif;--ui-display:"MedievalSharp",Georgia,serif}
+html body :is(p,small,.mute,.stats,.count,.chip,.badge,.mrow,.mtxt,.keylist,.bstats,.recruitMetric,.recruitTrade,.recruitHint,.recruitMax,.thInfo,.legend,.bnav button){font-family:var(--ui-readable)!important;line-height:1.4;letter-spacing:0;text-shadow:none!important}
+html body :is(p,.mute,.mrow,.keylist,.bstats){font-size:14px}
+html body :is(small,.stats,.chip,.recruitMetric,.legend,.bnav button){font-size:12px!important}
+html body :is(h1,h2,h3,.hl b,.plate b,.recruitCardName h3){font-family:var(--ui-display)!important;text-shadow:none!important;overflow-wrap:anywhere}
+html body :is(button,.chip,.count){font-family:var(--ui-readable)!important;letter-spacing:0;line-height:1.25}
+html body :is(button.go,.hl.go,.mb.main){font-family:var(--ui-readable)!important;font-weight:650!important}
+html body .bar > :is(button,.count,.muteb){font:600 12px var(--ui-readable)!important}
+html body #prep #tray .acts #fight{font:650 18px var(--ui-readable)!important}
+html body .bnav button{min-width:0;min-height:48px}
+html body .bnav button span{font-family:var(--ui-readable)!important}
+html body #rBox{max-height:min(90dvh,760px);overflow:auto;overscroll-behavior:contain}
+html body #rBox .acts{gap:8px;align-items:stretch;flex-wrap:wrap}
+html body #rBox .acts button{min-height:44px;font-size:14px!important;white-space:normal;overflow-wrap:anywhere}
+html body #rBox.recruitDecision .recruitOptions[data-layout=B] .recruitOption{min-width:0}
+html body #rBox.recruitDecision .recruitOption p{font-size:13px}
+html body #menuView{background:#15251f!important}
+html body #menuView .hl{animation:none!important;padding:6px 9px!important;min-height:44px;max-width:46%;white-space:normal;text-align:center;gap:2px;box-shadow:0 3px 0 #08080866!important}
+html body #menuView .hl b{font-size:17px;line-height:1.1;color:var(--test-text)!important}
+html body #menuView .hl small{font-size:11px!important;line-height:1.25}
+html body #menuView .hl.go{max-width:65%;min-width:48%;padding:8px!important}
+html body #menuView .hl.go b{color:#080808!important;font-size:20px}
+html body #menuView .hl.go small{color:#080808!important}
+html body #menuView .hl.side{width:62px;height:50px;min-height:50px;padding:2px!important;gap:1px;max-width:none}
+html body #menuView .hl.side b{font:600 11px var(--ui-readable)!important;overflow-wrap:normal}
+html body #menuView .htop{display:grid!important;grid-template-columns:1fr 1fr 1fr 34px;gap:4px!important;padding:6px 5px!important}
+html body #menuView .htop .hsp{display:none}
+html body #menuView .htop .chip{min-width:0;white-space:nowrap;font:600 11px var(--ui-readable)!important;padding:0 3px!important}
+html body #menuView .htop .muteb{display:none!important}
+html body #menuView .hbot{display:none!important}
+html body #mTrophy{max-width:43%;min-width:0;width:110px}
+html body #mTrophy small{color:#e8ce9f!important}
+html body .lot2Guide{margin:8px 0 12px;padding:10px 12px;background:#181818;border:1px solid #bea782;color:#ede0c9;font:14px/1.45 var(--ui-readable)}
+html body .lot2Guide h3{font-size:20px;margin:0 0 8px;color:#bea782}
+html body .lot2Guide p{margin:6px 0;font-size:13px}
+html body .lot2Stats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;margin:8px 0}
+html body .lot2Stats span{border:1px solid #75674f;padding:6px;text-align:left;font-size:12px}
+html body .lot2Stats b{display:block;font-size:17px;color:#ede0c9}
+html body .lot2Advice{border-left:3px solid #c77dff;padding-left:9px}
+html body .lot2Trophies{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:12px 0}
+html body .lot2Trophy{padding:12px 6px;border:1px solid #bea782;background:#101110;text-align:center;display:grid;justify-items:center;gap:6px}
+html body .lot2Trophy img{width:54px;height:54px;object-fit:contain;image-rendering:pixelated}
+html body .lot2Trophy.locked img{filter:grayscale(1);opacity:.3}
+html body .lot2Trophy b{font:18px var(--ui-display)}
+html body .lot2Trophy small{font-size:12px!important;color:#c4b79e}
+html body .lot2Key{display:block;width:100%;height:5px;margin-top:5px;background:#332a3c;overflow:hidden}
+html body .lot2Key i{display:block;height:100%;background:#c77dff}
+@media(max-width:360px){html body #menuView .hl b{font-size:15px}html body #menuView .hl.go b{font-size:17px}html body #menuView .htop .chip{font-size:10px!important}html body #menuView .hl.side{width:58px}html body #rBox.recruitDecision .recruitOption p{font-size:12px}}
 </style></head>
 <body>
 <div class="app">
@@ -1000,6 +1049,7 @@ html body #rBox.recruitDecision .recruitOption button{min-height:44px;font-size:
   <button class="hl side fada" id="mFada" data-x="163" data-y="50" aria-label="Fada da Guarda"><b data-t>Fada</b><small hidden>sem anúncios</small></button>
   <button class="hl side ach" id="mAch" data-x="163" data-y="78"><span class="trof" aria-hidden="true"></span><b data-t>Conquistas</b><i id="achB" class="badge" hidden>0</i></button>
   <button class="hl side" id="mHelp" data-x="163" data-y="106"><span class="book" aria-hidden="true"></span><b data-t>Bestiário</b></button>
+  <button class="hl" id="mTrophy" data-x="139" data-y="222"><b>Troféus</b><small id="mTrophyS"></small></button>
   <div class="hbot"><b data-game>Riftsealers</b><span data-t>Toque num lugar da vila para entrar</span></div>
   <div class="hset panel" id="mSettings" hidden>
     <h3 data-t>Configurações</h3>
@@ -1139,7 +1189,7 @@ html body #rBox.recruitDecision .recruitOption button{min-height:44px;font-size:
     <span class="count panel" id="pvCount">0/4</span>
   </div>
   <p class="panel" id="pvInfo" style="padding:9px 14px;margin-bottom:12px;font-size:15px"></p>
-  <div class="panel foesp" id="pvFoes" hidden></div>
+  <div class="panel foesp" id="pvFoes" hidden></div><section class="lot2Guide" id="lot2Guide"></section>
   <div class="panel threat" id="threatBox" hidden><button id="thDn" aria-label="Diminuir ameaça" data-ta>−</button><div><b id="thVal">Ameaça 1</b><small id="thInfo"></small></div><button id="thUp" aria-label="Aumentar ameaça" data-ta>+</button></div>
   <div class="panel foesp" id="pvTeams"></div>
   <div class="roster" id="partyList"></div>
@@ -4908,7 +4958,7 @@ function openMenu(){mode='menu';setTimeout(()=>{try{achCheck()}catch(e){}},700);
  $('mInnS').textContent=TX('{a}/{b} quartos',{a:save.roster.length,b:save.cap});$('mSettings').hidden=true;
  if(save.run){$('mPlayT').textContent=TX('Continuar expedição');$('mPlayS').textContent=TX('{r} em andamento',{r:runPlace(save.run).name})}
  else{$('mPlayT').textContent=TX('Sair em expedição');$('mPlayS').textContent=TX('Mapa do Vale')}
- sizeMenu();
+ lot2VillageUpdate();sizeMenu();
 }
 $('mPlay').addEventListener('click',()=>{if(save.run)openRun();else toGlobe()});
 $('mInn').addEventListener('click',openBarracks);
@@ -4926,12 +4976,12 @@ $('mFrame').addEventListener('click',e=>{e.stopPropagation();openFrames()});fram
 $('mSfx').addEventListener('click',()=>{auInit();setAudio('s',!AU.on.s);audioLabels();sfx('coin')});
 audioLabels();
 const msr=new ResizeObserver(()=>{if(mode==='menu')sizeMenu()});msr.observe($('menuView'));
-function sizeMenu(){const v=$('menuView'),W=v.clientWidth||innerWidth||360,top=(document.querySelector('#menuView .htop')||{}).offsetHeight||52,Hh=(v.clientHeight||innerHeight||640)-top,s=Math.max(W/HW,Hh/HH),ox=(W-HW*s)/2,oy=top-4;
+function sizeMenu(){const v=$('menuView'),W=v.clientWidth||innerWidth||360,top=(document.querySelector('#menuView .htop')||{}).offsetHeight||52,Hh=Math.max(260,(v.clientHeight||innerHeight||640)-top-58-($('bnav').hidden?0:64)),s=Math.min(W/HW,Hh/HH),ox=(W-HW*s)/2,oy=top+58+(Hh-HH*s)/2;
  if(mcv.width!==HW){mcv.width=HW;mcv.height=HH}mcv.style.width=HW*s+'px';mcv.style.height=HH*s+'px';mcv.style.left=ox+'px';mcv.style.top=oy+'px';
  document.querySelectorAll('#menuView .hl').forEach(b=>{let x=+b.dataset.x*s+ox;b.style.left=x+'px';b.style.top=(+b.dataset.y*s+oy)+'px';const r=b.getBoundingClientRect(),vr=v.getBoundingClientRect();if(r.width){if(r.right>vr.right-4)x-=r.right-(vr.right-4);else if(r.left<vr.left+4)x+=vr.left+4-r.left;b.style.left=x+'px'}});
  // atalhos laterais (Fada, Conquistas, Bestiário): coluna no canto direito, logo abaixo do topo, com espaço entre eles
- let sy=top+12;document.querySelectorAll('#menuView .hl.side').forEach(b=>{if(b.hidden)return;const h=b.offsetHeight||60,w=b.offsetWidth||62;b.style.left=(W-8-w/2)+'px';b.style.top=(sy+h/2)+'px';sy+=h+10})}
-function drawMenu(){drawHub(mcv,T,[])}
+ const row=[...document.querySelectorAll('#menuView .hl.side')].filter(b=>!b.hidden),span=Math.min(W-16,460);row.forEach((b,i)=>{b.style.left=(W/2-span/2+span*(i+.5)/row.length)+'px';b.style.top=(top+28)+'px';b.style.width=Math.floor(span/row.length-6)+'px'})}
+function drawMenu(){drawHub(mcv,T,[]);lot2DrawVillage(mcv)}
 $('mGems').addEventListener('click',openGems);
 $('mIntro').addEventListener('click',()=>playIntro(openMenu));
 $('mSet').addEventListener('click',e=>{e.stopPropagation();$('mSettings').hidden=!$('mSettings').hidden});
@@ -5087,7 +5137,7 @@ function openParty(r){setTimeout(()=>tut('party'),300);
 }
 function renderParty(){
  $('pvCount').textContent=partySel.length+'/'+TEAM;const mt=THR()[curRegion]||1;$('threatBox').hidden=mt<2;$('thVal').textContent=TX('Ameaça {n}',{n:curThreat});$('thInfo').textContent=curThreat>1?TX('Monstros {a}% mais fortes · ouro +{b}% · recrutas mais raros',{a:Math.round((foeMult(curRegion,0,curThreat)/foeMult(curRegion,0,1)-1)*100),b:Math.round((goldMult(curThreat)-1)*100)}):TX('Dificuldade normal da região');if(curThreat>=MAXT&&REGIONS[curRegion].final&&!keysOf()[WORLD])$('thInfo').textContent+=' · '+TX('chefe mais feroz')+' · '+TX('8% de chance de chave (garantida em {n} vitórias)',{n:keyLeft()});$('thDn').disabled=curThreat<=1;$('thUp').disabled=curThreat>=mt;
- renderPartyList();if(typeof renderTeams==='function')renderTeams();
+ renderPartyList();if(typeof renderTeams==='function')renderTeams();lot2PartyUpdate();
 }
 $('partyList').addEventListener('click',e=>{const b=e.target.closest('[data-p]');if(!b)return;const id=+b.dataset.p;
  if(partySel.includes(id))partySel=partySel.filter(x=>x!==id);else if(partySel.length<TEAM)partySel.push(id);renderParty()});
@@ -5637,7 +5687,7 @@ function finish(win){
   const acts=[];
   if(!R.revived)acts.push({k:'rev',label:fadaL(TX('Reviver equipe com 50% (anúncio)')),go:true,fn:()=>fakeAd(TX('Reviver equipe'),()=>{sfx('heal');R.revived=true;R.team.forEach(id=>{delete R.down[id];R.hp[id]=Math.round(maxHp(hero(id))*.5)});persist();openBattle()})});
   acts.push({label:TX('Encerrar expedição'),go:R.revived,fn:()=>endRun(false,.5)});
-  modal({title:TX(timedOut?'Tempo esgotado':'Derrota'),lose:true,html:TX(timedOut?'Os monstros resistiram por 60 segundos e a equipe teve que recuar. Se encerrar agora, você leva metade do ouro da expedição ({n}). Seus heróis voltam para a estalagem inteiros.':'A equipe inteira caiu. Se encerrar agora, você leva metade do ouro da expedição ({n}). Seus heróis voltam para a estalagem inteiros.',{n:Math.floor(R.gold/2)}),actions:acts});
+  modal({title:TX(timedOut?'Tempo esgotado':'Derrota'),lose:true,html:TX(timedOut?'Os monstros resistiram por 60 segundos e a equipe teve que recuar. Se encerrar agora, você leva metade do ouro da expedição ({n}). Seus heróis voltam para a estalagem inteiros.':'A equipe inteira caiu. Se encerrar agora, você leva metade do ouro da expedição ({n}). Seus heróis voltam para a estalagem inteiros.',{n:Math.floor(R.gold/2)})+lot2LossGuide(R),actions:acts});
  }
 }
 // chaves da região secreta: só o chefe final de cada região, só na Ameaça máxima
@@ -6221,6 +6271,60 @@ function bRegions(k){return VALE.map((R,i)=>[R,i]).filter(([R])=>(R.pool||[]).so
 function bSeen(keys){if(!save||SIM)return;const B=BEST();let ch=0;for(const k of keys)if(MONS[k]&&!(B[k]&&B[k].s)){B[k]=Object.assign(B[k]||{},{s:1});ch=1;if(!SIM&&mode!=='boot')mToast(TX('Bestiário: {m} descoberto!',{m:MONS[k].name}))}if(ch)persist()}
 function bKill(k){if(SIM||!save||!MONS[k])return;const B=BEST(),e=B[k]||(B[k]={});e.s=1;e.d=(e.d||0)+1}
 /* saves antigos: monstros das regiões já vencidas contam como vistos */
+/* All new UI strings are localized without mutating existing save data. */
+function lot2Trophies(){
+  return ['vale','r2','r3'].filter(worldReady).map(w=>{
+    const places=WORLDS[w].places,i=places.findIndex(p=>p.final),p=places[i];
+    return {w,won:i>=0&&!!CLR(w)[i],name:TX(WORLDS[w].name),boss:p?.boss?.[0]?.[0]};
+  });
+}
+function lot2TrophyCount(){return lot2Trophies().filter(x=>x.won).length}
+function lot2TrophyModal(){
+  const t=choiceText,rows=lot2Trophies();
+  modal({title:t('Galeria de troféus','Galería de trofeos','Trophy gallery'),html:`<p>${t('Cada região libertada deixa uma lembrança na vila.','Cada región liberada deja un recuerdo en la aldea.','Each liberated region leaves a memento in the village.')}</p><div class="lot2Trophies">${rows.map(r=>`<article class="lot2Trophy ${r.won?'':'locked'}">${r.boss&&MONS[r.boss]?`<img src="${iconAt(r.boss,3)}" alt="">`:''}<b>${r.name}</b><small>${r.won?t('Troféu conquistado','Trofeo conseguido','Trophy earned'):t('Derrote o chefe final','Derrota al jefe final','Defeat the final boss')}</small></article>`).join('')}<article class="lot2Trophy locked"><b>${t('Região secreta','Región secreta','Secret region')}</b><small>${t('Em desenvolvimento','En desarrollo','In development')}</small></article></div>`,actions:[{label:TX('Fechar'),go:true}]});
+}
+function lot2PartySummary(ids,region,threat){
+  const list=ids.map(hero).filter(Boolean),t=choiceText;
+  const avg=list.length?list.reduce((n,h)=>n+lvlOf(h.xp),0)/list.length:0;
+  const target=Math.min(5,Math.max(1,Number(region?.lvl)||1));
+  const totals=list.reduce((o,h)=>({hp:o.hp+maxHp(h),atk:o.atk+heroAtk(h),def:o.def+heroDef(h)}),{hp:0,atk:0,def:0});
+  const healer=list.some(h=>HEROES[h.cls]?.healer),tank=list.some(h=>h.cls==='knight'),mage=list.some(h=>h.cls==='mage');
+  const advice=[];
+  if(list.length<TEAM)advice.push(t('Complete a equipe com quatro heróis, se possível.','Completa el equipo con cuatro héroes, si es posible.','Fill all four team slots if possible.'));
+  if(!healer)advice.push(t('Um Clérigo ajuda a recuperar vida durante as batalhas.','Un Clérigo ayuda a recuperar vida durante las batallas.','A Cleric helps restore health during battles.'));
+  if(!tank)advice.push(t('Um Cavaleiro pode proteger os heróis frágeis na frente.','Un Caballero puede proteger a los héroes frágiles delante.','A Knight can protect fragile heroes in the front.'));
+  if(!mage)advice.push(t('A Maga oferece dano em área contra grupos.','La Maga ofrece daño de área contra grupos.','A Mage offers area damage against groups.'));
+  if(list.length&&avg<target)advice.push(t('A média de nível está abaixo da sugestão do local. Considere fusões e equipamentos.','El nivel medio está por debajo de la sugerencia. Considera fusiones y equipo.','Average level is below the location suggestion. Consider merges and gear.'));
+  if(threat>1)advice.push(t('Ameaças superiores exigem atenção extra aos equipamentos e à formação.','Amenazas superiores exigen atención al equipo y la formación.','Higher threats require extra attention to gear and formation.'));
+  if(!advice.length)advice.push(t('Equipe equilibrada. Confira equipamentos e posicionamento antes de partir.','Equipo equilibrado. Revisa equipo y posición antes de partir.','Balanced team. Check gear and positioning before departing.'));
+  return {avg,target,totals,healer,advice};
+}
+function lot2GuideHtml(ids,region,threat){const s=lot2PartySummary(ids,region,threat),t=choiceText;return `<h3>${t('Preparação da equipe','Preparación del equipo','Team readiness')}</h3><p>${t('Nível médio','Nivel medio','Average level')}: <b>${s.avg.toFixed(1)}</b> · ${t('Sugerido','Sugerido','Suggested')}: ${s.target} · ${TX('Ameaça {n}',{n:threat||1})}</p><div class="lot2Stats"><span>${TX('Vida')}<b>${Math.round(s.totals.hp)}</b></span><span>${TX('Ataque')}<b>${Math.round(s.totals.atk)}</b></span><span>${TX('Defesa')}<b>${Math.round(s.totals.def)}</b></span><span>${t('Cura','Curación','Healing')}<b>${s.healer?t('Sim','Sí','Yes'):t('Não','No','No')}</b></span></div><div class="lot2Advice">${s.advice.map(a=>`<p>${a}</p>`).join('')}</div>`}
+function lot2PartyUpdate(){const el=$('lot2Guide');if(el)el.innerHTML=lot2GuideHtml(partySel,REGIONS[curRegion],curThreat)}
+function lot2LossGuide(R){const t=choiceText;return `<section class="lot2Guide">${lot2GuideHtml(R.team,REGIONS[R.r],R.t)}<p>${t('Ao regressar à vila, confira a Estalagem, o Ferreiro e a Joalheria antes de tentar novamente.','Al volver a la aldea, revisa la Posada, la Herrería y la Joyería antes de intentarlo de nuevo.','Back at the village, check the Inn, Forge and Jeweller before retrying.')}</p></section>`}
+function lot2KeyProgress(w){const won=!!keysOf()[w],n=won?KEY_PITY:Math.max(0,Math.min(KEY_PITY,(save.keyTries||{})[w]||0));return {n,max:KEY_PITY,won,pct:n/KEY_PITY*100}}
+function lot2KeyBar(w){if(!worldReady(w))return '';const p=lot2KeyProgress(w);return `<small>${p.won?TX('Chave obtida'):`${p.n}/${p.max} ${choiceText('vitórias garantidas','victorias garantizadas','wins toward guarantee')}`}</small><span class="lot2Key" role="progressbar" aria-valuenow="${p.n}" aria-valuemax="${p.max}" aria-valuemin="0"><i style="width:${p.pct}%"></i></span>`}
+function lot2VillageUpdate(){const t=choiceText,rows=lot2Trophies(),label=$('mTrophy').querySelector('b');if(label)label.textContent=t('Troféus','Trofeos','Trophies');$('mTrophyS').textContent=`${rows.filter(r=>r.won).length}/${rows.length} ${t('conquistados','conseguidos','earned')}`;}
+// The plaza is rendered in the same 180x330 pixel coordinate system as the original village.
+function lot2DrawVillage(c){
+  const g=c.getContext('2d'),p=(x,y,w,h,col)=>{g.fillStyle=col;g.fillRect(x,y,w,h)};
+  const stone=(x,y,w,h)=>{p(x,y,w,h,'#282928');p(x+1,y+1,w-2,h-2,'#69675f');p(x+1,y+1,w-2,1,'#969181');p(x+1,y+h-2,w-2,1,'#4c4a44')};
+  // Paved branch paths and lanterns, using muted colors to keep focus on the buildings.
+  for(const [x,y] of [[84,214],[84,222],[84,230],[84,260],[84,268],[84,276],[84,284],[84,292],[102,204],[110,208],[118,212],[126,216],[77,202],[69,205],[61,208]]){stone(x,y,5,3);stone(x+5,y+2,4,3)}
+  for(const [x,y] of [[77,93],[104,93],[76,216],[103,216],[76,292],[103,292]]){
+    p(x,y,2,9,'#392c20');p(x-2,y-4,6,6,'#241d19');p(x-1,y-3,4,4,'#f7c36a');p(x,y-2,2,2,'#fff1ba');p(x-2,y-5,6,1,'#8e6b3b');p(x-2,y+9,6,1,'#201c19');
+  }
+  // Regional banners on the gate and a masonry base for the trophy exhibit.
+  for(const x of [65,108]){p(x,17,5,13,'#1e1823');p(x+1,18,3,10,'#75414a');p(x+2,19,1,5,'#d9b675');p(x+1,27,1,3,'#aa7270');p(x+3,27,1,3,'#aa7270')}
+  stone(120,239,36,20);stone(117,256,42,5);
+  const rows=lot2Trophies();for(let i=0;i<Math.min(3,rows.length);i++){
+    const x=124+i*11,y=243,won=rows[i].won;stone(x,y+7,9,7);
+    if(won){p(x+1,y,7,4,'#d7ad58');p(x+2,y+4,5,2,'#a77e34');p(x+4,y+5,1,3,'#d7ad58');p(x+2,y+8,5,1,'#f2da97');p(x,y+1,1,2,'#9f7534');p(x+8,y+1,1,2,'#9f7534')}
+    else{p(x+2,y+4,5,3,'#3e3d38');p(x+3,y+2,3,2,'#4c4a44')}
+  }
+}
+$('mTrophy').addEventListener('click',lot2TrophyModal);
+
 function bBackfill(){if(!save)return;const B=BEST();if(!save.bestInit){for(const k of BKEYS)if(bRegions(k).some(i=>save.cleared&&save.cleared[i])){B[k]=B[k]||{};B[k].s=1}save.bestInit=1}if(!save.bestR2Init&&worldReady('r2')){const cleared=CLR('r2'),places=WORLDS.r2.places;for(const k of BKEYS)if(places.some((R,i)=>cleared[i]&&((R.pool||[]).some(p=>p[0]===k)||R.elite===k||(R.boss||[]).some(b=>b[0]===k)))){B[k]=B[k]||{};B[k].s=1}save.bestR2Init=1}persist()}
 const BMAX={hp:0,atk:0};for(const k of BKEYS){BMAX.hp=Math.max(BMAX.hp,MONS[k].hp);BMAX.atk=Math.max(BMAX.atk,MONS[k].atk)}
 function pips(v,max){const n=Math.max(1,Math.min(5,Math.ceil(Math.sqrt(v/max)*5)));let s='';for(let i=0;i<5;i++)s+=`<i class="pip${i<n?' on':''}"></i>`;return `<span class="pips">${s}</span>`}
@@ -6688,7 +6792,7 @@ function renderGlobe(){
   if(k==='vale'){setWorld('vale');return toWorld()}
   if(worldReady(k)){if(worldOpen(k)){setWorld(k);return toWorld()}
    const prev=WORLDS[WORLDS[k].after];return modal({title:TX(WORLDS[k].name),html:`<p class="lore">${TX('Liberte {w} derrotando o seu chefe final para abrir o caminho até aqui.',{w:TX(prev.name)})}</p>`,actions:[{label:TX('Fechar'),go:true}]})}
-  if(k==='secret')return modal({title:TX('Região secreta'),html:`<p class="lore">${TX('Uma ilha envolta em névoa roxa. Dizem que três chaves, guardadas pelos maiores chefes de cada região, abrem o seu selo.')}</p><p class="mute">${TX('Chaves: {n}/3',{n:keys})}</p><div class="keylist">${['vale','r2','r3'].map(k=>{const rd=worldReady(k),n=rd?TX(WORLDS[k].name):'?';return `<div class="${keysOf()[k]?'on':''}"><i class="gkey${keysOf()[k]?' on':''}"></i><span>${n}</span><small>${keysOf()[k]?TX('Chave obtida'):rd?TX('Chefe final na Ameaça 5 · 8% · garantida em {n} vitórias',{n:keyLeft(k)}):TX('Em breve')}</small></div>`}).join('')}</div>`,actions:[{label:TX('Fechar'),go:true}]});
+  if(k==='secret')return modal({title:TX('Região secreta'),html:`<p class="lore">${TX('Uma ilha envolta em névoa roxa. Dizem que três chaves, guardadas pelos maiores chefes de cada região, abrem o seu selo.')}</p><p class="mute">${TX('Chaves: {n}/3',{n:keys})}</p><div class="keylist">${['vale','r2','r3'].map(k=>{const rd=worldReady(k),n=rd?TX(WORLDS[k].name):'?';return `<div class="${keysOf()[k]?'on':''}"><i class="gkey${keysOf()[k]?' on':''}"></i><span>${n}</span><small>${keysOf()[k]?TX('Chave obtida'):rd?TX('Chefe final na Ameaça 5 · 8% · garantida em {n} vitórias',{n:keyLeft(k)}):TX('Em breve')}</small>${lot2KeyBar(k)}</div>`}).join('')}</div>`,actions:[{label:TX('Fechar'),go:true}]});
   modal({title:TX('Região desconhecida'),html:`<p class="lore">${TX('Além do mar, novas terras esperam pela Guarda. Esta região está sendo preparada e chega em breve.')}</p>`,actions:[{label:TX('Fechar'),go:true}]})});
 }
 function toGlobe(){mode='world';show('globeView');renderGlobe();music('world');if(!globeRAF)globeRAF=requestAnimationFrame(globeLoop)}
@@ -6747,6 +6851,7 @@ const ACH=[
  {id:'lvl5',t:'Lenda viva',d:'Leve um herói ao nível 5',f:()=>Math.max(0,...save.roster.map(h=>lvlOf(h.xp))),n:5,g:300},
  {id:'best',t:'Livro de monstros',d:'Derrote {n} tipos de monstro diferentes',f:()=>Object.values(save.best||{}).filter(v=>v&&v.d>0).length,n:15,g:300},
  {id:'skins',t:'Guarda-roupa',d:'Desbloqueie {n} roupas',f:()=>Object.keys(SKN()).length,n:5,g:250}];
+ACH.push({id:'pantano_livre',t:'Pântano livre',d:'Liberte os 8 lugares do Pântano',f:()=>worldReady('r2')?WORLDS.r2.places.filter((p,i)=>CLR('r2')[i]).length:0,n:8,g:300});
 const ACH_ST=()=>save.ach&&typeof save.ach==='object'&&!Array.isArray(save.ach)?save.ach:(save.ach={});
 function achVal(a){try{return a.f?a.f():(((save.stats||{})[a.st])||0)}catch(e){return 0}}
 const achTxt=a=>TX(a.d,{n:a.n});
@@ -8025,7 +8130,8 @@ function frame(now){
  requestAnimationFrame(frame);
 }
 applyStatic();
-if(save.run){openRun()}else{startRun(0,save.roster.slice(0,4).map(h=>h.id))}
+if(save.run){openRun()}else{openMenu()}
+if(new URLSearchParams(location.search).get('village')==='1'){openMenu()}
 if(new URLSearchParams(location.search).get('recruit')==='1'){setTimeout(openRecruitVisualPreview,600)}
 window.__intro=()=>playIntro(()=>playIntro(window.__intro_done||openMenu));
 requestAnimationFrame(frame);
