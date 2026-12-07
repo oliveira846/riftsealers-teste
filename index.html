@@ -868,6 +868,13 @@ html body #rBox.recruitDecision .recruitBack {font-size:15px;min-height:40px;mar
 .recruitOptions[data-layout="B"] .recruitCardHead {flex-direction:column;gap:3px}
 .recruitOptions[data-layout="B"] .recruitCardName h3 {font-size:17px}
 .recruitOptions[data-layout="B"] .recruitOption p {min-height:32px}
+.recruitTrade{display:flex;align-items:center;gap:8px;justify-content:space-between;text-align:left;margin-top:8px;padding:8px;border:1px solid var(--test-gold);background:var(--test-panel)}
+.recruitTrade>div{flex:1;min-width:0}
+.recruitTrade b,.recruitTrade small{display:block;font-size:12px}
+.recruitTrade strong{color:var(--test-gold)}
+html body #rBox.recruitDecision .recruitTrade button{width:auto!important;font-size:14px;min-height:44px;max-width:55%;padding:4px 6px}
+.recruitMax{color:var(--test-gold);font-size:12px!important;margin:8px 0!important}
+.recruitOptions[data-layout="B"]:has(.recruitOption:only-child){grid-template-columns:1fr}
 @media(max-width:380px){html body #rBox.recruitDecision{padding:12px 10px}.recruitOptions[data-layout="B"] .recruitOption{padding:6px}}
 /* Uma moldura pixelada compartilhada por todos os componentes de interface. */
 html body{
@@ -5653,15 +5660,15 @@ function endRunFinal(victory,goldFrac){
 let offers=[],recruitCtx=null;
 function rarOdds(ctx){const e=ctx.region+(WORLD==='vale'?0:4)+.6*((ctx.threat||1)-1);return[Math.max(15,70-5*e),24+2*e,5+2.4*e,.6+.4*e]}
 function rollOffers(ctx){const out=[],od=rarOdds(ctx);for(let i=0;i<3;i++){const cls=rnd(CLASSES);const two=ctx.source==='boss'&&Math.random()<.1+.04*ctx.region+.03*((ctx.threat||1)-1);out.push({cls,xp:two?2:1,rar:pickW(od.map((w,j)=>[j,w]))})}return out}
-const pct=v=>dec(Math.round(v*10)/10)+'%';
+const pct=v=>dec(v.toFixed(2))+'%';
 function openRecruit(ctx){if(ctx&&ctx.source==='boss')setTimeout(()=>tut('recruit'),400);music('map');recruitCtx=Object.assign({rerolled:false},ctx);offers=ctx.offers||rollOffers(ctx);mode='recruit';show('recruitView');
  const ev=ctx.source==='event';$('rcSub').textContent=TX(ev?'Encontro na trilha':'Recompensa do chefe');$('rcTitle').textContent=TX(ev?'Novo aliado':'Escolha um recruta');
  $('rerollBtn').hidden=ev;$('rcHint').textContent=TX(ev?'Toque no aliado para recebê-lo na estalagem ou fundi-lo com um herói da mesma classe.':'Escolha 1 entre 3. Se for da mesma classe de um herói seu, você pode fundir para subir o nível dele.');$('odds').hidden=ev;$('skipRecruit').textContent=TX(ev?'Recusar':'Dispensar');renderOffers()}
 const rDone=()=>(recruitCtx&&recruitCtx.done||toWorld)();
 function renderOffers(){goldUI();
- $('offers').innerHTML=offers.map((o,i)=>{const same=save.roster.filter(h=>h.cls===o.cls);
-  return `<button class="hc r${o.rar}" data-o="${i}"><img src="${ICON[o.cls]}" alt="">${rarTag(o.rar)}<b>${HEROES[o.cls].name}</b><span class="lv">${o.xp>1?'★★ '+TX('vale 2 cópias'):'★ '+TX('1 cópia')}</span><small class="mute">${HEROES[o.cls].role}</small><small class="sk"><b>${SKILLS[o.cls].name}:</b> ${SKILLS[o.cls].desc}</small><small>${same.length?TX('Pode fundir com {n}',{n:same.map(h=>esc(h.name)).join(', ')}):TX('Classe nova para você')}</small></button>`}).join('');
- const od=rarOdds(recruitCtx);$('odds').innerHTML=TX('Chances de raridade:')+' '+RAR.map((r,j)=>`<span style="color:${r.col}">${r.name} ${pct(od[j])}</span>`).join(' · ');
+ $('offers').innerHTML=offers.map((o,i)=>{const duplicate=save.roster.some(h=>h.cls===o.cls),same=save.roster.filter(h=>canFuseRecruit(h,o));
+  return `<button class="hc r${o.rar}" data-o="${i}"><img src="${ICON[o.cls]}" alt="">${rarTag(o.rar)}<b>${HEROES[o.cls].name}</b><span class="lv">${o.xp>1?'★★ '+TX('vale 2 cópias'):'★ '+TX('1 cópia')}</span><small class="mute">${HEROES[o.cls].role}</small><small class="sk"><b>${SKILLS[o.cls].name}:</b> ${SKILLS[o.cls].desc}</small><small>${same.length?TX('Pode fundir com {n}',{n:same.map(h=>esc(h.name)).join(', ')}):duplicate?choiceText('Duplicata · troca por ouro','Duplicado · cambio por oro','Duplicate · exchange for gold'):TX('Classe nova para você')}</small></button>`}).join('');
+ const od=rarPercentages(rarOdds(recruitCtx));$('odds').innerHTML=TX('Chances de raridade:')+' '+RAR.map((r,j)=>`<span style="color:${r.col}">${r.name} ${pct(od[j])}</span>`).join(' · ');
  $('rerollBtn').textContent=fadaL(TX('Trocar opções (anúncio)'));$('rerollBtn').disabled=recruitCtx.rerolled;$('rerollBtn').style.opacity=recruitCtx.rerolled?.5:1;
 }
 $('rerollBtn').addEventListener('click',()=>{if(recruitCtx.rerolled)return;fakeAd(TX('Trocar opções'),()=>{recruitCtx.rerolled=true;offers=rollOffers(recruitCtx);show('recruitView');renderOffers()})});
@@ -5676,7 +5683,7 @@ function showRecruitDecision(o, acts, same, room, canBuy, demo = false) {
   const capacity = save.cap;
   const buttons = acts.map((a, i) => ({
     ...a,
-    label: i < same.length ? t('Fundir', 'Fusionar', 'Merge') :
+    label: a.trade ? t('Trocar por ouro','Cambiar por oro','Exchange for gold') : i < same.length ? t('Fundir', 'Fusionar', 'Merge') :
       room ? t('Recrutar', 'Reclutar', 'Recruit') :
       canBuy ? t('Ampliar e recrutar', 'Ampliar y reclutar', 'Expand and recruit') :
       t('Ver estalagem', 'Ver posada', 'View inn')
@@ -5704,10 +5711,12 @@ function showRecruitDecision(o, acts, same, room, canBuy, demo = false) {
     const upgrade = o.rar > rarOf(h);
     const card = document.createElement('article');
     card.className = 'recruitOption fusion';
-    const result = nextLevel > level ? t('Nível','Nivel','Level')+' '+level+' → '+nextLevel : t('Cópias','Copias','Copies')+' '+h.xp+' → '+Math.min(target,h.xp+o.xp)+'/'+target;
+    const result = level===5 ? t('Nível máximo','Nivel máximo','Max level') : nextLevel > level ? t('Nível','Nivel','Level')+' '+level+' → '+nextLevel : t('Cópias','Copias','Copies')+' '+Math.min(h.xp,target)+' → '+Math.min(target,h.xp+o.xp)+'/'+target;
+    const benefit=(nextLevel>level ? t('Aumenta a força do herói.','Aumenta la fuerza del héroe.','Increases hero strength.') : level<5 ? t('Aproxima o herói do próximo nível.','Acerca al héroe al siguiente nivel.','Progress toward the next level.') : '') +
+      (upgrade ? ' '+t('Raridade sobe para ','Rareza sube a ','Rarity increases to ')+esc(RAR[o.rar].name)+'.' : '');
     card.innerHTML = `<div class="recruitCardHead"><div class="recruitSeal"><img src="${ICON2[artK(h)]}" alt=""></div><div class="recruitCardName"><b>${t('Fundir com','Fusionar con','Merge with')}</b><h3>${esc(h.name)}</h3>${rarTag(rarOf(h))}</div></div>
       <div class="recruitMetric"><span>${result}</span><div class="recruitProgress"><i style="width:${progress}%"></i></div></div>
-      <p>${upgrade ? t('Raridade sobe para ','Rareza sube a ','Rarity increases to ')+esc(RAR[o.rar].name) : nextLevel > level ? t('Aumenta a força do herói.','Aumenta la fuerza del héroe.','Increases hero strength.') : t('Aproxima o herói do próximo nível.','Acerca al héroe al siguiente nivel.','Progress toward the next level.')}</p>`;
+      <p>${benefit}</p>`;
     card.append(original[i]); list.append(card);
   });
   const inn = document.createElement('article');
@@ -5716,8 +5725,17 @@ function showRecruitDecision(o, acts, same, room, canBuy, demo = false) {
     <div class="recruitMetric"><span>${room ? count+' → '+(count+1)+' / '+capacity : count+' / '+capacity}</span><div class="recruitProgress"><i style="width:${Math.min(100,(count+(room?1:0))/capacity*100)}%"></i></div></div>
     <p>${room ? t('Ocupa um quarto livre.','Ocupa una habitación libre.','Occupies one free room.') : canBuy ? TX('Ampliar a estalagem ({n} ouro) e hospedar',{n:roomCost()}) : t('Nenhum quarto livre.','No hay habitaciones libres.','No free rooms.')}</p>`;
   inn.append(original[same.length]); list.append(inn);
+  const tradeIndex=acts.findIndex(a=>a.trade),trade=tradeIndex>=0?acts[tradeIndex]:null;
+  const tradeBox=document.createElement('div');
+  if(trade){
+    tradeBox.className='recruitTrade';
+    tradeBox.innerHTML=`<div><b>${t('Duplicata','Duplicado','Duplicate')}</b><small>${t('Receba ','Recibe ','Receive ')}<strong>${gold(trade.amount)}</strong>${trade.expedition?' · '+t('Expedição','Expedición','Expedition'):''}</small></div>`;
+    tradeBox.append(original[tradeIndex]);
+    if(!same.length)main.insertAdjacentHTML('beforeend',`<p class="recruitMax">${t('O herói desta classe já está no máximo. A fusão não traz benefício.','El héroe de esta clase ya está al máximo. Fusionar no aporta beneficio.','The hero of this class is already maxed. Merging offers no benefit.')}</p>`);
+  }
   const cancel = document.createElement('button');cancel.type='button';cancel.className='recruitBack';cancel.textContent=demo?t('Fechar prévia','Cerrar vista previa','Close preview'):TX('Voltar');cancel.onclick=()=>{$('modal').hidden=true;panel.classList.remove('recruitDecision')};
-  actions.replaceChildren(list,cancel);
+  if(trade)actions.replaceChildren(list,tradeBox,cancel);
+  else actions.replaceChildren(list,cancel);
   const changeLayout = layout => {
     recruitLayout=layout;list.dataset.layout=layout;
     for(const b of main.querySelectorAll('[data-layout]')) b.setAttribute('aria-pressed',String(b.dataset.layout===layout));
@@ -5727,16 +5745,59 @@ function showRecruitDecision(o, acts, same, room, canBuy, demo = false) {
 function openRecruitVisualPreview(){
   const candidate=save.roster.find(h=>h.cls==='cleric')||save.roster[0];
   const o={cls:candidate?.cls||'cleric',rar:0,xp:1};
-  const same=save.roster.filter(h=>h.cls===o.cls), room=save.roster.length<save.cap;
+  const maxDemo=new URLSearchParams(location.search).get('max')==='1';
+  const same=(maxDemo?[]:save.roster.filter(h=>canFuseRecruit(h,o))), room=save.roster.length<save.cap;
   const demoAction={keep:true,fn:()=>mToast(choiceText('Escolha de teste · progresso preservado','Elección de prueba · progreso guardado','Test choice · progress preserved'))};
-  showRecruitDecision(o,[...same.map(()=>({...demoAction,go:true})),demoAction],same,room,false,true);
+  const trade={...demoAction,trade:true,amount:recruitGoldValue(o),expedition:false};
+  showRecruitDecision(o,[...same.map(()=>({...demoAction,go:true})),demoAction,trade],same,room,false,true);
+}
+
+/* Lote 1: cálculo de porcentagens, elegibilidade de fusão e troca de duplicatas. */
+function rarPercentages(weights) {
+  const total=weights.reduce((a,b)=>a+b,0);
+  const exact=weights.map(w=>10000*w/total);
+  const units=exact.map(Math.floor);
+  const remainder=10000-units.reduce((a,b)=>a+b,0);
+  const order=exact.map((v,i)=>({i,frac:v-units[i]})).sort((a,b)=>b.frac-a.frac||a.i-b.i);
+  for(let i=0;i<remainder;i++)units[order[i].i]++;
+  return units.map(n=>n/100);
+}
+function canFuseRecruit(h,o) {
+  return h.cls===o.cls && (h.xp<XP_AT[5] || rarOf(h)<o.rar);
+}
+function recruitGoldValue(o) {
+  const prices=[40,80,160,320];
+  return prices[o.rar]*o.xp;
+}
+function recruitTradeAction(o) {
+  const t=choiceText,ctx=recruitCtx,amount=recruitGoldValue(o);
+  const expedition=ctx.source==='event'&&!!RUN();
+  let claimed=false;
+  return {label:t('Trocar por ouro','Cambiar por oro','Exchange for gold'),trade:true,amount,expedition,fn:()=>{
+    modal({
+      title:t('Trocar o recruta?','¿Cambiar el recluta?','Exchange recruit?'),
+      html:t('Você receberá ','Recibirás ','You will receive ')+`<b class="gold">${gold(amount)}</b>`+
+        (expedition?t(' na expedição.',' en la expedición.',' in the expedition.'):'.')+
+        ' '+t('O recruta deixará de estar disponível.','El recluta dejará de estar disponible.','The recruit will no longer be available.'),
+      actions:[
+        {label:t('Confirmar troca','Confirmar cambio','Confirm exchange'),go:true,fn:()=>{
+          if(claimed||recruitCtx!==ctx||!offers.includes(o))return;
+          if(expedition&&!RUN())return;
+          claimed=true;
+          if(expedition)RUN().gold+=amount;else save.gold+=amount;
+          persist();sfx('coin');rDone();
+        }},
+        {label:TX('Cancelar'),fn:()=>{show('recruitView');renderOffers()}}
+      ]
+    });
+  }};
 }
 
 $('offers').addEventListener('click',e=>{const b=e.target.closest('[data-o]');if(!b)return;const o=offers[+b.dataset.o];
- const same=save.roster.filter(h=>h.cls===o.cls),acts=[];
+ const duplicates=save.roster.filter(h=>h.cls===o.cls),same=duplicates.filter(h=>canFuseRecruit(h,o)),acts=[];
  same.forEach(h=>{const l0=lvlOf(h.xp),l1=lvlOf(h.xp+o.xp),up=o.rar>rarOf(h);
-  const parts=[];if(up)parts.push(TX('vira {r}',{r:RAR[o.rar].name}));parts.push(l1>l0?TX('sobe para Nv {n}',{n:l1}):TX('cópias {a}/{b}',{a:h.xp+o.xp,b:XP_AT[Math.min(5,l0+1)]}));
-  acts.push({label:TX('Fundir com {h} ({r}):',{h:h.name,r:RAR[rarOf(h)].name})+' '+parts.join(' '+TX('e')+' ')+(up||l1>l0?'!':''),go:true,fn:()=>{h.xp+=o.xp;if(up)h.rar=o.rar;persist();sfx(up||l1>l0?'levelup':'coin');
+  const parts=[];if(up)parts.push(TX('vira {r}',{r:RAR[o.rar].name}));if(l0<5)parts.push(l1>l0?TX('sobe para Nv {n}',{n:l1}):TX('cópias {a}/{b}',{a:Math.min(XP_AT[5],h.xp+o.xp),b:XP_AT[Math.min(5,l0+1)]}));
+  acts.push({label:TX('Fundir com {h} ({r}):',{h:h.name,r:RAR[rarOf(h)].name})+' '+parts.join(' '+TX('e')+' ')+(up||l1>l0?'!':''),go:true,fn:()=>{if(!canFuseRecruit(h,o))return;h.xp=Math.max(h.xp,Math.min(XP_AT[5],h.xp+o.xp));if(up)h.rar=o.rar;persist();sfx(up||l1>l0?'levelup':'coin');
   const msg=[];if(up)msg.push(TX('agora é {r}',{r:`<b style="color:${RAR[o.rar].col}">${RAR[o.rar].name}</b>`}));if(l1>l0)msg.push(TX('chegou ao nível {n}',{n:l1}));
   modal({title:up?TX('{h} ficou {r}!',{h:h.name,r:RAR[o.rar].name}):l1>l0?TX('{h} subiu de nível!',{h:h.name}):TX('Fusão feita'),stars:l1>l0?stars(l1):'',html:msg.length?esc(h.name)+' '+msg.join(' '+TX('e')+' ')+': '+TX(up?'mais vida, mais dano e habilidade mais forte.':'mais vida, mais dano.'):TX('{h} está mais perto do próximo nível.',{h:esc(h.name)}),actions:[{label:TX(recruitCtx.source==='event'?'Seguir viagem':'Voltar ao Vale'),go:true,fn:rDone}]})}})});
  const room=save.roster.length<save.cap,canBuy=!room&&save.cap<CAP_MAX&&save.gold>=roomCost();
@@ -5746,6 +5807,7 @@ $('offers').addEventListener('click',e=>{const b=e.target.closest('[data-o]');if
   if(!room)buyRoom();
   const nm=o.name||freshName(o.cls);
   modal({title:TX('Batize o recruta'),html:TX('Um novo herói ({c}) entra para a Guarda.',{c:HEROES[o.cls].name})+`<input id="newName" maxlength="14" value="${esc(nm)}" aria-label="${TX('Nome do recruta')}">`,actions:[{label:TX('Confirmar'),go:true,fn:()=>{const v=(document.getElementById('newName').value||'').trim().slice(0,14)||nm;save.roster.push({id:save.nextId++,cls:o.cls,name:v,xp:o.xp,rar:o.rar});persist();rDone()}}]})}});
+ if(duplicates.length)acts.push(recruitTradeAction(o));
  showRecruitDecision(o,acts,same,room,canBuy);
 });
 
@@ -6079,7 +6141,7 @@ const MPOOL=[
  {k:'gem',n:h=>30+h*6,t:'Ataque {n} vezes com heróis que usam joia',ok:()=>save.roster.some(h=>heroGem(h))},
  {k:'train',n:()=>1,t:'Treine um herói na Estalagem',ok:()=>save.roster.some(h=>lvlOf(h.xp)<5)}];
 const SEALS_N=7,SWAP_MAX=3;
-const mHi=()=>Object.keys(save.cleared||{}).filter(k=>save.cleared[k]).length;
+const mHi=()=>Object.keys(WORLDS).filter(worldReady).reduce((n,w)=>n+Object.values(CLR(w)).filter(Boolean).length,0);
 const mOn=()=>!!(save&&save.cleared&&save.cleared[0]);
 const MCLASH={boss:'run',run:'boss'};
 function mPick(not){const h=mHi(),c=MPOOL.filter(p=>!not.includes(p.k)&&!not.includes(MCLASH[p.k])&&(!p.ok||p.ok()));const p=c[Math.floor(Math.random()*c.length)];
@@ -6159,7 +6221,7 @@ function bRegions(k){return VALE.map((R,i)=>[R,i]).filter(([R])=>(R.pool||[]).so
 function bSeen(keys){if(!save||SIM)return;const B=BEST();let ch=0;for(const k of keys)if(MONS[k]&&!(B[k]&&B[k].s)){B[k]=Object.assign(B[k]||{},{s:1});ch=1;if(!SIM&&mode!=='boot')mToast(TX('Bestiário: {m} descoberto!',{m:MONS[k].name}))}if(ch)persist()}
 function bKill(k){if(SIM||!save||!MONS[k])return;const B=BEST(),e=B[k]||(B[k]={});e.s=1;e.d=(e.d||0)+1}
 /* saves antigos: monstros das regiões já vencidas contam como vistos */
-function bBackfill(){if(!save||save.bestInit)return;const B=BEST();for(const k of BKEYS)if(bRegions(k).some(i=>save.cleared&&save.cleared[i])){B[k]=B[k]||{};B[k].s=1}save.bestInit=1}
+function bBackfill(){if(!save)return;const B=BEST();if(!save.bestInit){for(const k of BKEYS)if(bRegions(k).some(i=>save.cleared&&save.cleared[i])){B[k]=B[k]||{};B[k].s=1}save.bestInit=1}if(!save.bestR2Init&&worldReady('r2')){const cleared=CLR('r2'),places=WORLDS.r2.places;for(const k of BKEYS)if(places.some((R,i)=>cleared[i]&&((R.pool||[]).some(p=>p[0]===k)||R.elite===k||(R.boss||[]).some(b=>b[0]===k)))){B[k]=B[k]||{};B[k].s=1}save.bestR2Init=1}persist()}
 const BMAX={hp:0,atk:0};for(const k of BKEYS){BMAX.hp=Math.max(BMAX.hp,MONS[k].hp);BMAX.atk=Math.max(BMAX.atk,MONS[k].atk)}
 function pips(v,max){const n=Math.max(1,Math.min(5,Math.ceil(Math.sqrt(v/max)*5)));let s='';for(let i=0;i<5;i++)s+=`<i class="pip${i<n?' on':''}"></i>`;return `<span class="pips">${s}</span>`}
 function openBest(){mode='best';bBackfill();show('bestView');renderBest();music('menu')}
