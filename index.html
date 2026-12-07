@@ -824,6 +824,51 @@ html body #prep #board{image-rendering:pixelated}
 html body #rBox>.acts{background:var(--test-panel)!important;border-top:1px solid var(--test-gold)}
 html body #mToast,html body #mToast.hi{background:var(--test-panel)!important;border:1px solid var(--test-gold)!important;border-radius:2px!important;color:var(--test-text)!important;box-shadow:none}
 html body #prep .hero.on::before{background:var(--test-panel);border-color:var(--test-gold);color:var(--test-text)}
+/* O modal de recrutamento usa os mesmos tokens da interface de teste. */
+html body #rBox.recruitDecision {
+  max-width:440px;
+  padding:16px 14px;
+}
+html body #rBox.recruitDecision #rTitle {font-size:28px;margin:0 0 10px}
+html body #rBox.recruitDecision #rText {margin:0;font-size:13px}
+html body #rBox.recruitDecision #rActs {
+  position:static;margin:0;padding:0;background:transparent!important;border:0;
+}
+.recruitSwitch {display:flex;gap:6px;margin-bottom:12px}
+html body #rBox.recruitDecision .recruitSwitch button {
+  flex:1;min-height:34px;padding:4px 6px;font:13px "PixNum","Pixelify Sans",monospace;
+}
+html body #rBox.recruitDecision .recruitSwitch button[aria-pressed="true"] {
+  background:var(--test-gold)!important;color:var(--test-bg)!important;
+}
+.recruitIdentity {display:flex;align-items:center;justify-content:center;gap:16px;padding:10px 8px;border:1px solid var(--test-gold);text-align:left}
+.recruitSeal {width:42px;height:42px;display:grid;place-items:center;flex:none;background:var(--test-bg);border:1px solid var(--test-gold);transform:rotate(45deg);margin:8px}
+.recruitSeal img {height:37px;width:auto;max-width:42px;image-rendering:pixelated;transform:rotate(-45deg)}
+.recruitIdentity h3,.recruitCardName h3 {font:400 20px "MedievalSharp",Georgia,serif;margin:0;line-height:1.15;color:var(--test-text)}
+.recruitIdentity small {display:block;margin:3px 0 0}
+.recruitIdentity .rar,.recruitCardName .rar {font-size:11px}
+.recruitHint {margin:10px 0 8px!important;font-size:13px!important}
+.recruitDemo {display:block;opacity:.75;font-size:11px;margin-bottom:8px}
+.recruitOptions {display:grid;gap:8px;text-align:left}
+.recruitOptions[data-layout="B"] {grid-template-columns:repeat(2,minmax(0,1fr))}
+.recruitOption {display:flex;flex-direction:column;gap:6px;min-width:0;padding:10px;border:1px solid var(--test-gold);background:var(--test-panel)}
+.recruitCardHead {display:flex;align-items:center;gap:10px;min-width:0}
+.recruitCardHead .recruitSeal {width:30px;height:30px;margin:6px}
+.recruitCardHead .recruitSeal img {height:28px;max-width:30px}
+.recruitCardName {min-width:0}
+.recruitCardName b {font:12px "PixNum","Pixelify Sans",monospace;color:var(--test-gold)}
+.recruitCardName h3 {font-size:18px;overflow-wrap:anywhere}
+.recruitMetric {display:flex;flex-direction:column;gap:4px;font-size:13px;color:var(--test-text)}
+.recruitProgress {height:6px;background:var(--test-bg);border:1px solid var(--test-gold);overflow:hidden}
+.recruitProgress i {display:block;height:100%;background:var(--test-gold)}
+.recruitOption p {font-size:12px!important;line-height:1.3;margin:0!important;min-height:16px}
+html body #rBox.recruitDecision .recruitOption button {font-size:17px;min-height:40px;padding:4px 8px;margin-top:auto}
+html body #rBox.recruitDecision .recruitBack {font-size:15px;min-height:40px;margin-top:8px}
+.recruitOptions[data-layout="B"] .recruitOption {padding:8px;text-align:center}
+.recruitOptions[data-layout="B"] .recruitCardHead {flex-direction:column;gap:3px}
+.recruitOptions[data-layout="B"] .recruitCardName h3 {font-size:17px}
+.recruitOptions[data-layout="B"] .recruitOption p {min-height:32px}
+@media(max-width:380px){html body #rBox.recruitDecision{padding:12px 10px}.recruitOptions[data-layout="B"] .recruitOption{padding:6px}}
 </style></head>
 <body>
 <div class="app">
@@ -4643,6 +4688,7 @@ function esc(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;',
 const VIEWS=['introView','menuView','bestView','nameView','globeView','worldView','barracksView','heroView','braceView','gemView','forgeView','partyView','runView','prep','recruitView'];
 function show(id){for(const v of VIEWS)$(v).hidden=v!==id;$('modal').hidden=true;scrollTo(0,0);window.__tutHide&&window.__tutHide();try{navSync(id)}catch(e){}try{placeMute(id)}catch(e){}}
 function modal(o){
+ $('rBox').classList.remove('recruitDecision');
  $('rBox').classList.toggle('lose',!!o.lose);
  $('rTitle').textContent=o.title;$('rStars').innerHTML=o.stars||'';$('rStars').hidden=!o.stars;
  $('rText').innerHTML=o.html||'';
@@ -5516,6 +5562,71 @@ function renderOffers(){goldUI();
 }
 $('rerollBtn').addEventListener('click',()=>{if(recruitCtx.rerolled)return;fakeAd(TX('Trocar opções'),()=>{recruitCtx.rerolled=true;offers=rollOffers(recruitCtx);show('recruitView');renderOffers()})});
 $('skipRecruit').addEventListener('click',()=>modal({title:TX('Dispensar recrutas?'),html:TX('Nenhum recruta entra para a Guarda desta vez.'),actions:[{label:TX('Dispensar'),go:true,fn:rDone},{label:TX('Voltar')}]}));
+/* Prévia de recrutamento: duas apresentações das mesmas escolhas. */
+function choiceText(pt, es, en) { return LANG === 'es' ? es : LANG === 'en' ? en : pt; }
+let recruitLayout = 'A';
+function showRecruitDecision(o, acts, same, room, canBuy, demo = false) {
+  const t = choiceText;
+  const title = t('Novo recruta', 'Nuevo recluta', 'New recruit');
+  const count = save.roster.length;
+  const capacity = save.cap;
+  const buttons = acts.map((a, i) => ({
+    ...a,
+    label: i < same.length ? t('Fundir', 'Fusionar', 'Merge') :
+      room ? t('Recrutar', 'Reclutar', 'Recruit') :
+      canBuy ? t('Ampliar e recrutar', 'Ampliar y reclutar', 'Expand and recruit') :
+      t('Ver estalagem', 'Ver posada', 'View inn')
+  }));
+  modal({title, html: '', actions: buttons});
+  const panel = $('rBox');
+  panel.classList.add('recruitDecision');
+  const main = $('rText');
+  main.innerHTML = `<div class="recruitSwitch" aria-label="${t('Comparar modelos','Comparar modelos','Compare layouts')}">
+    <button type="button" data-layout="A">A · ${t('Vertical','Vertical','Vertical')}</button>
+    <button type="button" data-layout="B">B · ${t('Lado a lado','Lado a lado','Side by side')}</button>
+  </div><div class="recruitIdentity"><div class="recruitSeal"><img src="${ICON[o.cls]}" alt=""></div>
+    <div><h3>${esc(HEROES[o.cls].name)}</h3>${rarTag(o.rar)}<small>${esc(HEROES[o.cls].role)} · ${o.xp} ${t(o.xp === 1?'cópia':'cópias',o.xp === 1?'copia':'copias',o.xp === 1?'copy':'copies')}</small></div>
+  </div><p class="recruitHint">${t('Escolha o destino do recruta.','Elige el destino del recluta.','Choose what to do with the recruit.')}</p>`;
+  if (demo) main.insertAdjacentHTML('beforeend', `<small class="recruitDemo">${t('Modo prévia · nenhuma escolha altera seu progresso','Vista previa · no cambia tu progreso','Preview mode · choices do not change progress')}</small>`);
+  const actions = $('rActs');
+  const original = Array.from(actions.children);
+  const list = document.createElement('div');
+  list.className = 'recruitOptions';
+  same.forEach((h, i) => {
+    const level = lvlOf(h.xp), nextLevel = lvlOf(h.xp + o.xp);
+    const target = XP_AT[Math.min(5, level + 1)];
+    const progress = Math.min(100, Math.round(100 * (h.xp + o.xp) / target));
+    const upgrade = o.rar > rarOf(h);
+    const card = document.createElement('article');
+    card.className = 'recruitOption fusion';
+    const result = nextLevel > level ? t('Nível','Nivel','Level')+' '+level+' → '+nextLevel : t('Cópias','Copias','Copies')+' '+h.xp+' → '+Math.min(target,h.xp+o.xp)+'/'+target;
+    card.innerHTML = `<div class="recruitCardHead"><div class="recruitSeal"><img src="${ICON2[artK(h)]}" alt=""></div><div class="recruitCardName"><b>${t('Fundir com','Fusionar con','Merge with')}</b><h3>${esc(h.name)}</h3>${rarTag(rarOf(h))}</div></div>
+      <div class="recruitMetric"><span>${result}</span><div class="recruitProgress"><i style="width:${progress}%"></i></div></div>
+      <p>${upgrade ? t('Raridade sobe para ','Rareza sube a ','Rarity increases to ')+esc(RAR[o.rar].name) : nextLevel > level ? t('Aumenta a força do herói.','Aumenta la fuerza del héroe.','Increases hero strength.') : t('Aproxima o herói do próximo nível.','Acerca al héroe al siguiente nivel.','Progress toward the next level.')}</p>`;
+    card.append(original[i]); list.append(card);
+  });
+  const inn = document.createElement('article');
+  inn.className = 'recruitOption inn';
+  inn.innerHTML = `<div class="recruitCardHead"><div class="recruitSeal"><img src="${ICON[o.cls]}" alt=""></div><div class="recruitCardName"><b>${t('Novo herói','Nuevo héroe','New hero')}</b><h3>${t('Estalagem','Posada','Inn')}</h3></div></div>
+    <div class="recruitMetric"><span>${room ? count+' → '+(count+1)+' / '+capacity : count+' / '+capacity}</span><div class="recruitProgress"><i style="width:${Math.min(100,(count+(room?1:0))/capacity*100)}%"></i></div></div>
+    <p>${room ? t('Ocupa um quarto livre.','Ocupa una habitación libre.','Occupies one free room.') : canBuy ? TX('Ampliar a estalagem ({n} ouro) e hospedar',{n:roomCost()}) : t('Nenhum quarto livre.','No hay habitaciones libres.','No free rooms.')}</p>`;
+  inn.append(original[same.length]); list.append(inn);
+  const cancel = document.createElement('button');cancel.type='button';cancel.className='recruitBack';cancel.textContent=demo?t('Fechar prévia','Cerrar vista previa','Close preview'):TX('Voltar');cancel.onclick=()=>{$('modal').hidden=true;panel.classList.remove('recruitDecision')};
+  actions.replaceChildren(list,cancel);
+  const changeLayout = layout => {
+    recruitLayout=layout;list.dataset.layout=layout;
+    for(const b of main.querySelectorAll('[data-layout]')) b.setAttribute('aria-pressed',String(b.dataset.layout===layout));
+  };
+  main.querySelectorAll('[data-layout]').forEach(b=>b.onclick=()=>changeLayout(b.dataset.layout));changeLayout(recruitLayout);
+}
+function openRecruitVisualPreview(){
+  const candidate=save.roster.find(h=>h.cls==='cleric')||save.roster[0];
+  const o={cls:candidate?.cls||'cleric',rar:0,xp:1};
+  const same=save.roster.filter(h=>h.cls===o.cls), room=save.roster.length<save.cap;
+  const demoAction={keep:true,fn:()=>mToast(choiceText('Escolha de teste · progresso preservado','Elección de prueba · progreso guardado','Test choice · progress preserved'))};
+  showRecruitDecision(o,[...same.map(()=>({...demoAction,go:true})),demoAction],same,room,false,true);
+}
+
 $('offers').addEventListener('click',e=>{const b=e.target.closest('[data-o]');if(!b)return;const o=offers[+b.dataset.o];
  const same=save.roster.filter(h=>h.cls===o.cls),acts=[];
  same.forEach(h=>{const l0=lvlOf(h.xp),l1=lvlOf(h.xp+o.xp),up=o.rar>rarOf(h);
@@ -5530,7 +5641,7 @@ $('offers').addEventListener('click',e=>{const b=e.target.closest('[data-o]');if
   if(!room)buyRoom();
   const nm=o.name||freshName(o.cls);
   modal({title:TX('Batize o recruta'),html:TX('Um novo herói ({c}) entra para a Guarda.',{c:HEROES[o.cls].name})+`<input id="newName" maxlength="14" value="${esc(nm)}" aria-label="${TX('Nome do recruta')}">`,actions:[{label:TX('Confirmar'),go:true,fn:()=>{const v=(document.getElementById('newName').value||'').trim().slice(0,14)||nm;save.roster.push({id:save.nextId++,cls:o.cls,name:v,xp:o.xp,rar:o.rar});persist();rDone()}}]})}});
- modal({title:RAR[o.rar].name+': '+HEROES[o.cls].name+(o.xp>1?' ★★':''),html:TX(same.length?'Fundir aumenta o nível de um herói seu e, se o recruta for de raridade maior, passa essa raridade para ele. Um herói novo ocupa um quarto na estalagem.':'Você ainda não tem esta classe.'),actions:acts});
+ showRecruitDecision(o,acts,same,room,canBuy);
 });
 
 /* ---------- SIMULAÇÃO (testes de balanceamento) ---------- */
@@ -7748,6 +7859,7 @@ function frame(now){
 }
 applyStatic();
 if(save.run){openRun()}else{startRun(0,save.roster.slice(0,4).map(h=>h.id))}
+if(new URLSearchParams(location.search).get('recruit')==='1'){setTimeout(openRecruitVisualPreview,600)}
 window.__intro=()=>playIntro(()=>playIntro(window.__intro_done||openMenu));
 requestAnimationFrame(frame);
 }
