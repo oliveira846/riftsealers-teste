@@ -1077,7 +1077,7 @@ html[data-world=r3] body #runmap .rn::before{background:linear-gradient(135deg,#
 <body>
 <section id="frostLab" hidden aria-labelledby="frostLabTitle">
  <main>
-  <a id="frostLabExit" href="./?v=13">Voltar ao jogo</a>
+  <a id="frostLabExit" href="./?v=14">Voltar ao jogo</a>
   <h1 id="frostLabTitle">Terras Geladas</h1>
   <p id="frostLabIntro">Compare os sprites e enfrente cada chefe com uma equipe de teste.</p>
   <label for="frostEncounter" id="frostEncounterLabel">Encontro</label>
@@ -4698,7 +4698,130 @@ ART.previewSnowWolf={
 ART.previewYeti={pal:frostFur,frames:frostFrames(yetiPixels),ps:.61,anim:'slam',circle:'#9cd5e2',ink:'#171d2c'};
 ART.previewYetiRage={...ART.previewYeti,pal:{...frostFur,k:'#2b1b28',s:'#573340',m:'#745160',b:'#996e7a',w:'#c99fa5',h:'#efd6cf',r:'#f0553c',q:'#ffe0a6'}};
 ART.previewSnowman={pal:snowPal,frames:frostFrames(snowmanPixels),ps:.56,anim:'cast',circle:'#a5ecff',ink:'#171d2c'};
+function paintMonster(art,pal){
+ return {...art,pal:{...art.pal,...pal}};
+}
+function ogrePalette(art,boss){
+ return paintMonster(art,{
+  a:'#25252c',b:'#15161d',c:'#34313a',j:'#514435',l:'#3b3439',
+  d:'#996f4a',g:'#624335',h:'#7e583e',i:'#886048',o:'#5d4031',q:'#3e2e2b',
+  e:boss?'#78875d':'#7f8d67',f:boss?'#9da77a':'#a2ac82',k:'#b8bb91',
+  m:'#687456',n:'#4e5c48',p:'#5d6b51',r:'#626349',s:'#ede0bd',
+  t:'#9a8361',u:'#87755e',v:'#b2a282'
+ });
+}
+function crownMonster(base,pal,draw){
+ const crest=draw();
+ const frames=Object.fromEntries(Object.entries(base.frames).map(([key,body])=>[
+  key,
+  [...crest.slice(0,4),...body.map((row,y)=>[...row].map((c,x)=>{
+   const embellishment=crest[y+4]?.[x];
+   return embellishment&&embellishment!=='.'?embellishment:c;
+  }).join(''))]
+ ]));
+ return {...base,pal:{...base.pal,...pal},frames};
+}
+function nativeIceGolem(){
+ return crownMonster(ART.golem,{
+  a:'#222e40',b:'#192538',c:'#657f94',d:'#a4c7d3',e:'#cee2e4',f:'#829fb3',g:'#4e687f',
+  h:'#9dbbc4',i:'#64869a',j:'#43596e',k:'#303f54',l:'#507185',m:'#364b62',n:'#708da2',
+  o:'#d46a5c',q:'#253f58',r:'#456f87',s:'#b3d2da',t:'#e3e8dc',v:'#5f90a7',w:'#82adbf',
+  K:'#22384c',A:'#739caf',B:'#acced8',C:'#dce7e6',R:'#b9574d'
+ },()=>frostPixels(32,14,(p,r)=>{
+  p('K',[[10,10],[10,5],[14,7],[16,0],[20,5],[24,2],[26,7],[26,10]]);
+  p('A',[[11,9],[11,6],[15,8],[16,1],[20,6],[24,3],[25,7],[25,9]]);
+  p('B',[[14,8],[16,2],[18,6],[19,9],[16,8]]);
+  p('C',[[15,6],[16,2],[17,5],[16,7]]);
+  p('B',[[21,8],[24,3],[25,7],[24,9]]);
+  r('R',24,13,3,1);
+ }));
+}
+function nativeIceLich(){
+ return crownMonster(ART.necro,{
+  a:'#46566c',b:'#1a2032',c:'#131727',d:'#2a354c',e:'#4d617c',f:'#7a8d9e',g:'#35445a',
+  h:'#82b9c6',i:'#6d829b',j:'#324059',k:'#a8bbbd',l:'#c4dddd',m:'#35445f',n:'#b5dce2',
+  o:'#dae0d9',p:'#315873',q:'#e6eade',r:'#bfcccb',s:'#849b9f',t:'#728c91',
+  u:'#aec2c1',v:'#537490',w:'#637482',x:'#7295ae',K:'#1e2b40',A:'#78a9bd',B:'#c6dce5'
+ },()=>frostPixels(32,11,(p,r)=>{
+  p('K',[[8,6],[8,2],[12,4],[14,0],[17,3],[21,0],[23,4],[25,2],[25,7],[22,9],[16,7],[11,8]]);
+  p('A',[[9,6],[9,3],[12,5],[14,1],[17,4],[21,1],[22,5],[24,3],[24,7],[21,8],[16,6],[11,7]]);
+  r('B',13,3,2,2);r('B',20,3,2,2);r('B',16,6,4,1);
+  r('n',26,9,3,1);
+ }));
+}
+
+const fittedFrostPalette={
+ k:'#1a222e', d:'#29384b', m:'#3e5267', b:'#5c7a92', l:'#92aebd', w:'#c3d1d0',
+ s:'#554133', u:'#83644c', v:'#635572', t:'#689ca8', r:'#be5645', o:'#e3915f'
+};
+function nativeGoblinPixels(phase){
+ const stride=phase===1?2:phase===2?-2:0;
+ return frostPixels(33,37,(p,r)=>{
+  for(const [x,off] of [[11,stride],[20,-stride]]){
+   p('k',[[x,26],[x+6,26],[x+6+off,33],[x+9+off,35],[x+8+off,37],[x+off,37],[x-1+off,34]]);
+   p('m',[[x+1,27],[x+5,27],[x+5+off,33],[x+7+off,35],[x+off,36],[x+off,33]]);
+   r('l',x+1+off,32,4,1);r('u',x+3+off,35,3,1);
+  }
+  p('k',[[5,13],[12,12],[17,17],[16,28],[8,30],[3,26],[3,17]]);
+  p('s',[[5,14],[12,14],[15,17],[14,27],[9,29],[4,26],[4,18]]);
+  p('u',[[5,16],[8,15],[12,17],[10,20],[6,20],[5,23],[4,20]]);
+  r('u',7,22,5,4);r('d',7,23,5,1);r('w',9,24,1,1);
+  p('k',[[10,17],[20,15],[25,18],[27,23],[25,30],[19,33],[11,31],[7,29],[8,22]]);
+  p('m',[[10,18],[20,16],[24,19],[25,23],[24,29],[19,32],[11,30],[8,28],[9,22]]);
+  p('d',[[16,22],[22,19],[24,23],[23,28],[20,30],[16,29],[14,26]]);
+  p('b',[[9,20],[13,20],[14,24],[12,28],[10,28],[9,26]]);
+  p('l',[[10,18],[15,17],[22,17],[24,19],[20,21],[15,20],[13,22],[10,21]]);
+  r('w',14,18,5,1);r('b',12,28,4,2);r('l',16,30,5,1);
+  p('k',[[22,20],[26,19],[29,23],[30,26],[28,29],[24,28],[22,25]]);
+  p('m',[[23,21],[26,20],[28,23],[29,26],[27,28],[24,27],[23,25]]);
+  r('l',25,24,3,1);r('b',27,26,2,1);
+  p('k',[[6,10],[12,11],[13,8],[22,6],[28,9],[28,13],[32,17],[32,19],[26,19],[23,22],[16,21],[12,17],[9,17]]);
+  p('b',[[7,11],[13,13],[14,9],[22,7],[27,10],[27,14],[31,17],[30,18],[25,18],[22,21],[16,20],[12,16],[10,16]]);
+  p('l',[[14,12],[17,9],[21,10],[24,10],[27,14],[30,17],[24,17],[22,19],[17,18],[15,16]]);
+  r('d',21,13,5,3);r('r',23,14,2,1);r('o',24,14,1,1);r('d',23,19,4,1);r('w',25,19,1,1);
+  p('k',[[4,8],[9,4],[14,1],[19,0],[25,3],[28,8],[25,10],[21,8],[17,10],[13,13],[10,13],[11,9],[7,9],[6,11]]);
+  p('d',[[5,8],[10,5],[15,2],[19,1],[24,4],[26,7],[21,6],[16,7],[12,9],[8,8]]);
+  p('m',[[9,6],[14,3],[19,2],[22,4],[17,4],[13,6],[11,7]]);
+  p('l',[[11,11],[14,8],[20,6],[24,7],[26,9],[24,9],[20,8],[16,10],[13,12]]);
+  r('w',16,8,4,1);r('w',12,10,2,1);
+ });
+}
+function nativeSerpent(){
+ const base=ART.drake.frames.i;
+ const headColors={a:'k',b:'d',c:'b',d:'t',e:'v',f:'m',g:'l',h:'d',i:'t',j:'m',k:'b',l:'d',m:'v',n:'m',o:'b',p:'v',q:'b'};
+ function pixels(phase){
+  const stride=phase===1?2:phase===2?-1:0;
+  const body=frostPixels(43,39,(p,r)=>{
+   p('k',[[0,25],[5,26],[9,31],[15,29],[18,25],[24,25],[29,29],[34,29],[40,30],[43,34],[39,38],[32,39],[12,39],[6,37],[2,33]]);
+   p('d',[[1,26],[5,27],[9,32],[15,30],[19,26],[23,26],[28,30],[34,30],[39,31],[42,34],[38,37],[32,38],[12,38],[7,36],[3,32]]);
+   p('m',[[2,27],[6,30],[9,34],[15,32],[19,28],[23,27],[27,31],[35,31],[40,33],[38,35],[30,36],[20,34],[15,36],[10,36],[5,33]]);
+   p('v',[[6,33],[10,35],[15,33],[18,30],[22,29],[23,30],[20,32],[16,35],[11,37],[8,36]]);
+   p('k',[[16,34],[20,29],[20,25],[17,20],[17,13],[20,9],[28,8],[33,13],[31,19],[26,22],[29,26],[32,31],[30,35],[25,38],[19,38]]);
+   p('m',[[17,34],[21,29],[21,25],[18,20],[18,14],[21,10],[28,9],[32,13],[30,19],[25,22],[28,26],[31,31],[29,35],[25,37],[19,37]]);
+   p('d',[[19,18],[20,15],[23,15],[23,20],[24,24],[26,28],[25,32],[23,34],[19,36],[18,34],[21,29],[21,26]]);
+   p('b',[[25,17],[29,16],[28,20],[25,22],[28,27],[30,31],[28,34],[24,35],[22,36],[23,33],[26,30],[25,27],[22,21]]);
+   p('t',[[26,22],[28,26],[29,29],[27,30],[27,27],[25,24]]);
+   r('d',25,24,3,1);r('d',26,27,4,1);r('d',27,30,4,1);r('d',25,33,4,1);
+   r('v',18,17,3,1);r('v',19,20,3,1);r('b',9+stride,33,3,1);r('t',15+stride,34,2,1);
+   r('v',33,33,5,1);r('v',36,35,3,1);r('b',30,35,4,1);
+  });
+  return body.map((row,y)=>[...row].map((c,x)=>{
+   const ch=base[y-1]?.[x-3];
+   if(y<1||y>14||x<19||!headColors[ch])return c;
+   if(y===9&&x>=32&&x<35)return x===33?'o':'r';
+   if(y===12&&x===38)return 'w';
+   return headColors[ch];
+  }).join(''));
+ }
+ return {pal:fittedFrostPalette,frames:frostFrames(pixels),ps:ART.drake.ps,anim:'cast',circle:'#7baab7'};
+}
+function nativeGoblin(){
+ return {pal:fittedFrostPalette,frames:frostFrames(nativeGoblinPixels),ps:ART.ogre.ps,anim:'swing',circle:'#859fad'};
+}
 ART.snowYetiRage=ART.previewYetiRage;
+ART.ogreBeforeArt=ART.ogre;
+ART.ogre=ogrePalette(ART.ogre,false);
+ART.ogreboss=ogrePalette(ART.ogreboss,true);
 buildSprites();
 /* rede de segurança: se o navegador apagou as imagens (pouca memória, troca de app), redesenha tudo */
 function spritesOk(){try{const c=IMG.knight.i,d=c.getContext('2d',{willReadFrequently:true}).getImageData(0,0,c.width,c.height).data;for(let i=3;i<d.length;i+=4)if(d[i])return true;return false}catch(e){return true}}
@@ -8348,6 +8471,26 @@ frostBoss('abyssSerpent','wisp','frostEssence',['Serpente Abissal','Serpiente Ab
 MONS.iceDragon.name=frostText('Dragão de Gelo','Dragón de Hielo','Ice Dragon');
 frostBoss('iceLich','necro','frostEssence',['Lich de Gelo','Liche de Hielo','Ice Lich'],['Invoca Esqueletos das Neves e faz estacas de gelo brotarem sob heróis que atacam à distância.','Invoca Esqueletos de las Nieves y alza estacas de hielo bajo los héroes a distancia.','Summons Snow Skeletons and raises ice spikes under ranged heroes.'],{hp:920,atk:28,def:28,range:4,scale:1.5},{summon:['snowSkeleton',2],th:[.66,.33],slam:1,spikes:true,col:'#8cddf7',slamX:1.3},frostCustom(frostLichPixels,.59,'cast'));
 
+const revisedGoblin=nativeGoblin();
+const nativeFrostArt={
+ snowGoblin:revisedGoblin,
+ greatSnowGoblin:revisedGoblin,
+ iceGolemBoss:nativeIceGolem(),
+ abyssSerpent:nativeSerpent(),
+ iceLich:nativeIceLich()
+};
+for(const [k,art] of Object.entries(nativeFrostArt)){
+ const previous=k+'BeforeArt';
+ ART[previous]=ART[k];IMG[previous]=IMG[k];WHT[previous]=WHT[k];
+ ART[k]=art;
+ IMG[k]={};WHT[k]={};
+ for(const [frame,rows] of Object.entries(art.frames)){
+  IMG[k][frame]=build(rows,art.pal);
+  WHT[k][frame]=build(rows,art.pal,true);
+ }
+ ICON[k]=makeIcon(k,3);ICON2[k]=makeIcon(k,2);ICON1[k]=makeIcon(k,1);
+}
+
 const frostEncounters=[
  ['greatSnowWolf','frostWolf','frostSlime',['frostWolf','frostWolf']],
  ['greatIceFire','iceWisp','frostSlime',['iceWisp','frostSlime']],
@@ -8626,9 +8769,13 @@ function frame(now){
  else if(mode==='intro')introTick(dt);
  requestAnimationFrame(frame);
 }
-const frostDemoConfigs=R3.map((r,i)=>({region:i,foes:r.boss,compare:bossRef[i]}));
-frostDemoConfigs.push({region:3,foes:[['iceSnowman',6,2]],compare:'wisp'});
-let frostDemoIndex=0,frostDemoThreat=1,frostGalleryAnimation=0;
+const frostDemoConfigs=R3.map((r,i)=>({world:'r3',region:i,foes:r.boss,compare:bossRef[i],type:'boss'}));
+frostDemoConfigs.push(
+ {world:'r3',region:3,foes:[['iceSnowman',3,1,1]],compare:'wisp',type:'fight'},
+ {world:'r3',region:2,foes:[['snowGoblin',3,1,1]],type:'fight'},
+ {world:'vale',region:VALE.findIndex(r=>r.pool.some(([k])=>k==='ogre')),foes:[['ogre',3,1,1]],type:'fight'}
+);
+let frostDemoIndex=2,frostDemoThreat=1,frostGalleryAnimation=0;
 function openFrostGallery(){
  const t=frostText, selector=$('frostEncounter'), threat=$('frostThreat'), panel=$('frostLab');
  save.run=null;
@@ -8642,7 +8789,7 @@ function openFrostGallery(){
  $('frostEncounterLabel').textContent=t('Encontro','Encuentro','Encounter');
  $('frostThreatLabel').textContent=t('Ameaça','Amenaza','Threat');
  $('frostTry').textContent=t('Testar na arena','Probar en la arena','Try in the arena');
- selector.innerHTML=frostDemoConfigs.map(({foes,region},i)=>`<option value="${i}">${i<8?esc(R3[region].name)+' · ':''}${esc(MONS[foes[0][0]].name)}</option>`).join('');
+ selector.innerHTML=frostDemoConfigs.map(({foes,region,world,type},i)=>`<option value="${i}">${type==='boss'?esc(WORLDS[world].places[region].name)+' · ':''}${esc(MONS[foes[0][0]].name)}</option>`).join('');
  selector.value=String(frostDemoIndex);
  threat.value=String(frostDemoThreat);
  const canvas=$('frostCompareBoard'), g=canvas.getContext('2d'), reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -8651,8 +8798,8 @@ function openFrostGallery(){
   if(panel.hidden)return;
   const frame=reduced?'i':Math.floor(time/170)%2?'a':'b';
   g.imageSmoothingEnabled=false;
-  for(const [i,k] of keys.entries()){
-   const img=IMG[k][frame],s=2*Math.round(2*(MONS[k].scale||1))/2*(ART[k].ps||1),x=75+i*150,y=92-(MONS[k].fly?13:0);
+  for(const [i,{key,monster}] of keys.entries()){
+   const img=IMG[key][frame],s=2*Math.round(2*(MONS[monster].scale||1))/2*(ART[key].ps||1),x=75+i*150,y=92-(MONS[monster].fly?13:0);
    const w=Math.round(img.width*s),h=Math.round(img.height*s);
    g.drawImage(terrain,36,92,75,56,i*150,0,150,111);
    g.fillStyle='#0a121b77';g.fillRect(Math.round(x-w*.32),92,Math.round(w*.64),3);
@@ -8662,13 +8809,16 @@ function openFrostGallery(){
  }
  function refresh(){
   frostDemoIndex=Number(selector.value);
-  const {region,foes,compare}=frostDemoConfigs[frostDemoIndex],k=foes[0][0];
-  keys=[compare,k];terrain=bakeTerrain(R3[region].ter);
-  const before=MONS[compare].name,after=MONS[k].name;
+  const {world,region,foes,compare}=frostDemoConfigs[frostDemoIndex],k=foes[0][0],prev=k+'BeforeArt';
+  const revised=!!ART[prev];
+  keys=[{key:revised?prev:compare,monster:revised?k:compare},{key:k,monster:k}];
+  terrain=bakeTerrain(WORLDS[world].places[region].ter);
+  const before=revised?t('Antes','Antes','Before'):MONS[compare].name;
+  const after=revised?t('Revisado','Revisado','Revised'):MONS[k].name;
   $('frostOldName').textContent=before;
   $('frostNewName').textContent=after;
   $('frostMechanic').textContent=BOSSM[k]?.txt||MONS[k].note;
-  canvas.setAttribute('aria-label',before+' / '+after);
+  canvas.setAttribute('aria-label',MONS[k].name+' · '+before+' / '+after);
   if(reduced)draw(0);
  }
  panel.hidden=false;
@@ -8678,22 +8828,22 @@ function openFrostGallery(){
  if(!reduced){cancelAnimationFrame(frostGalleryAnimation);frostGalleryAnimation=requestAnimationFrame(draw)}
 }
 function startFrostEncounter(index,threat){
- const {region}=frostDemoConfigs[index],type=index<8?'boss':'fight';
+ const {region,world,type,foes:solo}=frostDemoConfigs[index];
  frostDemoIndex=index;frostDemoThreat=threat;
  $('frostLab').hidden=true;
  $('menuView').inert=false;
  $('bnav').inert=false;
  cancelAnimationFrame(frostGalleryAnimation);
- setWorld('r3');
+ setWorld(world);
  save.auto='off';curThreat=threat;
  const f=type==='boss'?genMap(region).length-1:0;
- const foes=type==='boss'?genFoes(region,f,type):[['iceSnowman',3,1,1]];
+ const foes=type==='boss'?genFoes(region,f,type):solo;
  for(const h of save.roster.slice(0,4)){
   h.xp=XP_AT[4];h.rar=1;
   h.eq={w:{k:'w7',up:1},a:{k:'a7',up:1}};
  }
  const team=save.roster.slice(0,4).map(h=>h.id),hp=Object.fromEntries(team.map(id=>[id,maxHp(hero(id))]));
- save.run={w:'r3',r:region,t:threat,map:[[{lane:1,type,next:[]}]],at:null,team,hp,down:{},gold:0,place:{},cur:{f,i:0,type,foes}};
+ save.run={w:world,r:region,t:threat,map:[[{lane:1,type,next:[]}]],at:null,team,hp,down:{},gold:0,place:{},cur:{f,i:0,type,foes}};
  openBattle();
  $('back').textContent=frostText('Voltar','Volver','Back');
 }
