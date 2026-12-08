@@ -1,6 +1,9 @@
 <!DOCTYPE html>
 <html lang="pt-BR">
-<head><script>if(!localStorage.getItem('rift-preview-b-guarda-vale-3'))localStorage.setItem('rift-preview-b-guarda-vale-3',"{\"v\": 5, \"roster\": [{\"id\": 1, \"cls\": \"knight\", \"name\": \"Isolda\", \"xp\": 6, \"rar\": 1, \"gems\": [], \"slots\": 1, \"eq\": {}}, {\"id\": 2, \"cls\": \"archer\", \"name\": \"Lira\", \"xp\": 6, \"rar\": 1, \"gems\": [], \"slots\": 1, \"eq\": {}}, {\"id\": 3, \"cls\": \"mage\", \"name\": \"Morgana\", \"xp\": 6, \"rar\": 1, \"gems\": [], \"slots\": 1, \"eq\": {}}, {\"id\": 4, \"cls\": \"cleric\", \"name\": \"Benedita\", \"xp\": 6, \"rar\": 1, \"gems\": [], \"slots\": 1, \"eq\": {}}], \"gold\": 100, \"cleared\": {}, \"threat\": {}, \"run\": null, \"nextId\": 5, \"cap\": 6, \"inv\": {}, \"mats\": {}, \"items\": [], \"tut\": {\"world\": 1, \"party\": 1, \"run\": 1, \"prep\": 1, \"prep2\": 1, \"prep3\": 1, \"fight\": 1, \"recruit\": 1, \"village\": 1, \"village2\": 1, \"village3\": 1, \"slam\": 1}, \"tips\": {}}");</script>
+<head><script>
+window.riftFrostDemo=new URLSearchParams(location.search).get('geladas')==='1';
+window.riftSaveKey=window.riftFrostDemo?'rift-geladas-v13-demo':'rift-preview-b-guarda-vale-3';
+if(!localStorage.getItem(window.riftSaveKey))localStorage.setItem(window.riftSaveKey,"{\"v\": 5, \"roster\": [{\"id\": 1, \"cls\": \"knight\", \"name\": \"Isolda\", \"xp\": 6, \"rar\": 1, \"gems\": [], \"slots\": 1, \"eq\": {}}, {\"id\": 2, \"cls\": \"archer\", \"name\": \"Lira\", \"xp\": 6, \"rar\": 1, \"gems\": [], \"slots\": 1, \"eq\": {}}, {\"id\": 3, \"cls\": \"mage\", \"name\": \"Morgana\", \"xp\": 6, \"rar\": 1, \"gems\": [], \"slots\": 1, \"eq\": {}}, {\"id\": 4, \"cls\": \"cleric\", \"name\": \"Benedita\", \"xp\": 6, \"rar\": 1, \"gems\": [], \"slots\": 1, \"eq\": {}}], \"gold\": 100, \"cleared\": {}, \"threat\": {}, \"run\": null, \"nextId\": 5, \"cap\": 6, \"inv\": {}, \"mats\": {}, \"items\": [], \"tut\": {\"world\": 1, \"party\": 1, \"run\": 1, \"prep\": 1, \"prep2\": 1, \"prep3\": 1, \"fight\": 1, \"recruit\": 1, \"village\": 1, \"village2\": 1, \"village3\": 1, \"slam\": 1}, \"tips\": {}}");</script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Riftsealers</title>
@@ -1055,8 +1058,42 @@ html body .lot3FxPreview i:nth-child(3){width:43px;height:43px;animation-delay:.
 html[data-world=r3] body #world{background-color:#243b4e!important;background-image:repeating-linear-gradient(132deg,transparent 0 26px,#698b9c22 26px 30px,transparent 30px 54px),linear-gradient(#1e3447,#415b70)!important}
 html[data-world=r3] body #runmap{background-color:#243c50!important;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180' viewBox='0 0 180 180' shape-rendering='crispEdges'%3E%3Cpath fill='%23243c50' d='M0 0h180v180H0z'/%3E%3Cpath fill='%23354e63' d='M0 16l48 14 36-12 50 17 46-13v27l-44 14-50-18-39 13L0 44zM0 111l41-12 38 14 51-18 50 12v35l-50-12-45 16-44-9L0 147z'/%3E%3Cpath fill='%23678da4' d='M0 56l42 8 35-12 8 6-42 13-43-8zM124 0l5 29-17 26 24 39-8 20 28 33-6 33h-5l5-31-28-34 7-21-24-39 17-26-5-29z'/%3E%3Cpath fill='%23adcad8' d='M10 34l8-20 8 20zm37 95l10-24 10 24zm102-63l9-23 9 23zm-47 87l7-18 7 18z'/%3E%3Cpath fill='%23213246' d='M8 35h20v5H8zm37 95h24v5H45zm102-63h22v5h-22zm-46 87h18v5h-18z'/%3E%3C/svg%3E")!important;background-size:360px 360px!important}
 html[data-world=r3] body #runmap .rn::before{background:linear-gradient(135deg,#37586d,#132a3b 65%)}
+</style><style>
+#frostLab[hidden]{display:none!important}
+#frostLab{position:fixed;inset:0;z-index:20000;overflow:auto;background:#0b0d0f;color:#e9dfcb;padding:clamp(16px,5vw,44px);font:16px/1.45 system-ui,sans-serif}
+#frostLab main{max-width:460px;margin:auto}
+#frostLab h1{margin:.4em 0 0;color:#e1cfaa;text-align:left;font-size:clamp(30px,8vw,49px)}
+#frostLab p{margin:8px 0 16px}
+#frostLab a{color:#b9e3f0}
+#frostLab select,#frostLab button{min-height:44px;font:inherit}
+#frostLab select{border:1px solid #a6906d;background:#171a1c;color:#f4ecdc;padding:5px 10px;color-scheme:dark}
+#frostEncounter{display:block;width:100%;margin:4px 0 14px}
+.frostCompareStage{margin:0 auto;max-width:360px;border:1px solid #a6906d;background:#191b1e}
+.frostCompareStage canvas{display:block;width:100%;height:auto;image-rendering:pixelated}
+.frostCompareStage div{display:grid;grid-template-columns:1fr 1fr;gap:6px;padding:6px;text-align:center;font-size:13px}
+.frostLabActions{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+#frostTry{flex:1 1 160px}
 </style></head>
 <body>
+<section id="frostLab" hidden aria-labelledby="frostLabTitle">
+ <main>
+  <a id="frostLabExit" href="./?v=13">Voltar ao jogo</a>
+  <h1 id="frostLabTitle">Terras Geladas</h1>
+  <p id="frostLabIntro">Compare os sprites e enfrente cada chefe com uma equipe de teste.</p>
+  <label for="frostEncounter" id="frostEncounterLabel">Encontro</label>
+  <select id="frostEncounter"></select>
+  <div class="frostCompareStage">
+   <canvas id="frostCompareBoard" width="300" height="111" role="img"></canvas>
+   <div><span id="frostOldName"></span><span id="frostNewName"></span></div>
+  </div>
+  <p id="frostMechanic"></p>
+  <div class="frostLabActions">
+   <label for="frostThreat" id="frostThreatLabel">Ameaça</label>
+   <select id="frostThreat"><option>1</option><option>3</option><option>5</option></select>
+   <button type="button" class="go" id="frostTry">Testar na arena</button>
+  </div>
+ </main>
+</section>
 <div class="app">
 <section id="menuView" hidden>
   <canvas id="menuCv" aria-hidden="true"></canvas>
@@ -4544,21 +4581,124 @@ ART.druid=Object.assign({},ART.druid,{"pal": {"a": "#1e1228", "b": "#452b21", "c
 // contorno colorido: a borda de cada parte é uma versão escura da cor vizinha
 function selOut(hex,k){if(!/^#[0-9a-f]{6}$/i.test(hex))return '#1a1222';const n=parseInt(hex.slice(1),16),r=n>>16,g=n>>8&255,b=n&255,mix=(v,t)=>Math.round(v*(1-k)+t*k);
  return 'rgb('+mix(r*.55,20)+','+mix(g*.5,12)+','+mix(b*.6,28)+')'}
-function build(rows,pal,white){
+function build(rows,pal,white,ink){
  const w=Math.max(...rows.map(r=>r.length)),h=rows.length;
  const c=document.createElement('canvas');c.width=w+2;c.height=h+2;const x=c.getContext('2d',{willReadFrequently:true}); // na memória comum: o navegador não apaga
  const at=(i,j)=>{const ch=(rows[j]||'')[i];return ch&&ch!=='.'?ch:null};
  for(let j=-1;j<=h;j++)for(let i=-1;i<=w;i++){
   const ch=at(i,j);
   if(ch){x.fillStyle=white?'#fff':(pal[ch]||'#f0f');x.fillRect(i+1,j+1,1,1)}
-  else{const nb=at(i,j-1)||at(i-1,j)||at(i+1,j)||at(i,j+1);if(nb){x.fillStyle=white?'rgba(255,255,255,.8)':selOut(pal[nb]||'#1a1222',!at(i,j-1)&&at(i,j+1)?.5:.66);x.fillRect(i+1,j+1,1,1)}}
+  else{const nb=at(i,j-1)||at(i-1,j)||at(i+1,j)||at(i,j+1);if(nb){x.fillStyle=white?'rgba(255,255,255,.8)':(ink||selOut(pal[nb]||'#1a1222',!at(i,j-1)&&at(i,j+1)?.5:.66));x.fillRect(i+1,j+1,1,1)}}
  }
  return c;
 }
 const IMG={},WHT={},WIMG={},ICON={};
 function buildSprites(){for(const k in ART){const d=ART[k];IMG[k]={};WHT[k]={};
- for(const f of ['i','a','b']){const rows=d.frames?(d.frames[f]||d.frames.i):join(d.top,d.legs[f]);IMG[k][f]=build(rows,d.pal);WHT[k][f]=build(rows,d.pal,true)}}
+ for(const f of ['i','a','b']){const rows=d.frames?(d.frames[f]||d.frames.i):join(d.top,d.legs[f]);IMG[k][f]=build(rows,d.pal,false,d.ink);WHT[k][f]=build(rows,d.pal,true)}}
  for(const k in WPN)WIMG[k]=build(WPN[k].rows,WPN[k].pal)}
+function frostPixels(width,height,draw){
+  const rows=Array.from({length:height},()=>Array(width).fill('.'));
+  function shape(color,points){
+    for(let y=0;y<height;y++)for(let x=0;x<width;x++){
+      let inside=false;
+      for(let i=0,j=points.length-1;i<points.length;j=i++){
+        const [a,b]=points[i], [c,d]=points[j];
+        if((b>y+.5)!==(d>y+.5)&&x+.5<(c-a)*(y+.5-b)/(d-b)+a)inside=!inside;
+      }
+      if(inside)rows[y][x]=color;
+    }
+  }
+  const rect=(c,x,y,w,h)=>shape(c,[[x,y],[x+w,y],[x+w,y+h],[x,y+h]]);
+  draw(shape,rect);return rows.map(row=>row.join(''));
+}
+const frostFur={k:'#171d2c',s:'#354357',m:'#536c81',b:'#7999af',w:'#afc9d6',h:'#e4eef0',r:'#c83b39',q:'#f6a282'};
+function yetiPixels(phase){return frostPixels(40,41,(p,r)=>{
+  const step=phase===0?0:phase===1?2:-2;
+  // Hind arm, feet and torso. All three walking poses share the same baseline.
+  p('k',[[29,14],[35,14],[38,20],[39,28],[36,33],[31,32],[28,27]]);
+  p('s',[[30,17],[35,16],[37,22],[38,28],[35,31],[32,30],[29,25]]);
+  p('b',[[32,17],[35,17],[37,24],[35,24],[35,27],[32,25]]);
+  for(const [x,delta] of [[12,step],[24,-step]]){
+    p('k',[[x,28],[x+9,29],[x+8+delta,35],[x+11+delta,37],[x+11+delta,40],[x-1+delta,40],[x-2+delta,36]]);
+    p('s',[[x+1,30],[x+8,30],[x+7+delta,36],[x+10+delta,38],[x+9+delta,39],[x+delta,39],[x-1+delta,36]]);
+    p('b',[[x+1,31],[x+8,32],[x+6+delta,37],[x+delta,37],[x+delta,35]]);
+    r('m',x+3+delta,38,5,1);
+  }
+  p('k',[[9,12],[21,9],[30,12],[35,19],[34,28],[30,34],[23,36],[14,34],[6,28],[5,20]]);
+  p('s',[[10,13],[21,10],[29,13],[34,20],[33,28],[29,33],[23,35],[14,33],[7,27],[6,20]]);
+  p('m',[[13,17],[28,16],[33,21],[32,28],[27,33],[20,34],[12,30],[8,26]]);
+  p('b',[[14,20],[27,19],[31,23],[30,29],[24,33],[16,31],[11,26]]);
+  p('w',[[14,23],[18,26],[23,23],[27,25],[30,23],[28,29],[23,31],[18,30],[13,27]]);
+  // Near arm with stepped fur shapes. Wrist moves opposite the near foot.
+  p('k',[[9,13],[15,16],[14,24],[12+step,31],[9+step,34],[4+step,33],[2+step,29],[4,19]]);
+  p('m',[[9,14],[14,17],[13,24],[11+step,30],[8+step,33],[5+step,32],[3+step,29],[5,20]]);
+  p('w',[[9,15],[13,17],[12,21],[10,25],[10+step,28],[8+step,27],[7+step,29],[5+step,26],[5,22],[6,18]]);
+  p('h',[[8,16],[10,15],[12,18],[10,19],[9,22],[7,20]]);
+  p('s',[[5+step,28],[8+step,29],[10+step,28],[10+step,31],[8+step,33],[5+step,32]]);
+  // Horns, swept crest and the face in three-quarter view.
+  p('k',[[17,2],[18,0],[20,0],[19,4],[23,7],[23,11],[18,12],[14,9],[14,6]]);
+  p('s',[[17,3],[19,1],[18,5],[22,8],[21,10],[17,9],[15,7]]);
+  p('b',[[17,4],[18,3],[17,7],[20,8],[19,9],[16,7]]);
+  p('k',[[31,4],[32,0],[34,2],[36,6],[35,10],[31,11],[28,8]]);
+  p('m',[[31,5],[33,2],[35,6],[34,9],[31,9],[30,7]]);
+  p('k',[[16,10],[19,6],[24,3],[28,3],[32,5],[36,9],[37,16],[35,20],[32,24],[25,26],[19,23],[15,19],[13,14]]);
+  p('w',[[17,10],[21,6],[25,4],[28,4],[31,6],[35,9],[36,16],[33,20],[31,23],[25,25],[20,22],[16,18],[14,14]]);
+  p('h',[[18,11],[21,7],[25,5],[28,5],[31,7],[35,10],[30,9],[27,11],[25,9],[22,12]]);
+  p('b',[[16,15],[19,13],[21,16],[23,21],[26,23],[31,22],[33,19],[35,19],[31,24],[25,25],[20,22]]);
+  p('s',[[22,11],[26,10],[30,13],[34,11],[36,13],[35,19],[32,21],[26,21],[22,18]]);
+  p('m',[[23,14],[27,13],[30,15],[34,13],[35,16],[34,19],[27,20],[24,18]]);
+  p('k',[[23,12],[29,14],[28,16],[24,15]]);p('k',[[31,14],[36,12],[35,15],[32,16]]);
+  r('r',25,14,3,1);r('q',26,14,1,1);r('r',32,14,2,1);r('q',33,14,1,1);
+  r('k',28,16,4,1);r('k',26,19,8,1);r('h',26,18,1,2);r('h',33,18,1,2);
+});}
+const snowPal={...frostFur,g:'#285844',G:'#4e8d55',R:'#7d252c',c:'#d7473d',C:'#ee6751',o:'#c36c31',O:'#f9a040',t:'#593b36',T:'#947156'};
+function snowmanPixels(phase){return frostPixels(36,38,(p,r)=>{
+  const step=phase===0?0:phase===1?1:-1;
+  p('k',[[11,29],[19,33],[18+step,37],[10+step,37],[9+step,34]]);p('m',[[12,31],[17,33],[17+step,36],[11+step,36],[10+step,34]]);
+  p('k',[[21,30],[28,31],[28-step,36],[21-step,37],[19-step,34]]);p('b',[[22,32],[27,32],[27-step,35],[22-step,36],[20-step,34]]);
+  p('k',[[10,18],[24,17],[29,20],[31,25],[30,31],[26,34],[15,35],[8,31],[6,26],[7,21]]);
+  p('m',[[10,19],[24,18],[29,21],[30,26],[29,31],[26,33],[15,34],[9,30],[7,25],[8,21]]);
+  p('b',[[11,19],[24,19],[29,22],[30,26],[27,31],[23,33],[15,32],[10,29],[8,24]]);
+  p('w',[[13,21],[24,20],[28,23],[28,27],[24,30],[15,30],[12,27]]);
+  p('h',[[15,22],[21,21],[24,22],[25,24],[19,26],[15,25]]);
+  r('s',23,25,3,2);r('k',24,25,2,1);r('s',22,29,3,2);r('k',23,29,2,1);
+  p('k',[[10,15],[24,16],[29,19],[27,23],[19,24],[15,23],[13,29],[8,28],[9,22],[7,20]]);
+  p('c',[[10,16],[25,17],[28,19],[26,22],[18,23],[14,22],[12,28],[9,27],[10,21],[8,20]]);
+  p('g',[[13,17],[17,18],[16,22],[13,22],[12,25],[9,24],[10,21]]);p('G',[[21,18],[24,18],[24,22],[20,22]]);
+  // Twig arms and carrot, pointing in the same direction as the ice shot.
+  p('t',[[9,24],[6,25],[1,22],[0,20],[1,19],[4,21],[3,18],[5,18],[6,22],[10,22]]);
+  p('T',[[9,22],[8,24],[5,23],[1,20],[5,22],[4,19],[5,19],[6,22]]);
+  p('t',[[27,24],[31,22],[34,18],[35,18],[35,20],[36,20],[36,22],[32,23],[29,26]]);
+  p('T',[[28,24],[31,23],[34,19],[35,19],[34,21],[35,21],[32,22]]);
+  p('k',[[9,8],[15,5],[25,5],[29,9],[30,15],[28,18],[24,20],[16,20],[11,18],[8,14]]);
+  p('m',[[10,9],[16,6],[25,6],[28,9],[29,15],[27,18],[24,19],[16,19],[11,17],[9,14]]);
+  p('b',[[13,9],[17,7],[25,7],[28,10],[29,15],[26,18],[20,19],[14,17],[11,13]]);
+  p('w',[[16,9],[24,8],[27,10],[28,14],[26,17],[21,18],[16,16],[14,13]]);
+  r('k',21,11,2,2);r('k',27,10,1,2);r('h',21,11,1,1);
+  p('k',[[24,12],[29,12],[35,14],[34,15],[25,16],[23,14]]);p('o',[[24,13],[29,13],[34,14],[25,15]]);r('O',25,13,5,1);
+  r('s',20,15,1,1);r('k',21,16,2,1);r('k',23,17,3,1);r('s',26,16,1,1);
+  // Santa hat, bright seam and pom-pom.
+  p('k',[[5,10],[7,5],[11,2],[16,0],[22,1],[27,3],[30,8],[27,11],[12,11],[8,14],[4,13]]);
+  p('R',[[6,10],[8,5],[12,3],[16,1],[22,2],[26,4],[29,8],[25,10],[12,10],[8,12],[5,12]]);
+  p('c',[[8,9],[9,5],[13,3],[17,1],[23,3],[27,5],[28,8],[24,8],[17,8],[12,10],[8,12]]);
+  p('C',[[10,6],[15,2],[21,2],[25,4],[22,4],[17,4],[13,6]]);
+  p('b',[[10,9],[16,7],[23,6],[28,7],[29,9],[27,11],[20,10],[13,12],[10,12]]);
+  p('h',[[11,9],[16,8],[23,7],[27,7],[28,8],[25,9],[19,9],[13,11],[11,11]]);
+  p('k',[[4,10],[8,10],[10,12],[9,15],[5,16],[3,14],[3,12]]);p('b',[[5,11],[8,11],[9,13],[8,15],[5,15],[4,13]]);r('h',5,11,2,2);
+});}
+function frostFrames(draw){return {i:draw(0),a:draw(1),b:draw(2)};}
+ART.previewSnowWolfOld={...ART.wolf,pal:{...ART.wolf.pal,a:'#192c41',b:'#233649',c:'#91adc2',d:'#8ca8bc',e:'#7a97ac',f:'#e6f5fa',g:'#a9cadb',h:'#405e7b',i:'#4e6e87',j:'#172335',k:'#334d69',l:'#8fabbe',m:'#e4f7fc',n:'#1b2d42',p:'#92e7f5',q:'#577794',r:'#fbffff',s:'#bad4e0',t:'#effcff',u:'#d0e5ee',v:'#c0dce8'}};
+
+// Keep the original snout, eye and foot shadows. Lift the midtones rather than whitening the whole coat.
+ART.previewSnowWolf={
+  ...ART.wolf,
+  ink:'#182333',
+  pal:{...ART.wolf.pal,c:'#778b98',d:'#6d8392',e:'#637888',f:'#b8ccd3',g:'#869ead',h:'#3b4b61',i:'#4b5e72',k:'#343e51',l:'#6f8494',m:'#c4d7dd',p:'#8cd7e4',q:'#525f70',r:'#edf5f3',s:'#93a8b6',t:'#d3e1e2',u:'#a7bdca',v:'#8ca4b3'}
+};
+ART.previewYeti={pal:frostFur,frames:frostFrames(yetiPixels),ps:.61,anim:'slam',circle:'#9cd5e2',ink:'#171d2c'};
+ART.previewYetiRage={...ART.previewYeti,pal:{...frostFur,k:'#2b1b28',s:'#573340',m:'#745160',b:'#996e7a',w:'#c99fa5',h:'#efd6cf',r:'#f0553c',q:'#ffe0a6'}};
+ART.previewSnowman={pal:snowPal,frames:frostFrames(snowmanPixels),ps:.56,anim:'cast',circle:'#a5ecff',ink:'#171d2c'};
+ART.snowYetiRage=ART.previewYetiRage;
 buildSprites();
 /* rede de segurança: se o navegador apagou as imagens (pouca memória, troca de app), redesenha tudo */
 function spritesOk(){try{const c=IMG.knight.i,d=c.getContext('2d',{willReadFrequently:true}).getImageData(0,0,c.width,c.height).data;for(let i=3;i<d.length;i+=4)if(d[i])return true;return false}catch(e){return true}}
@@ -4834,7 +4974,7 @@ const stars=l=>'★'.repeat(l);
 
 /* ---------- PROGRESSO ---------- */
 let save=null;
-try{const s=JSON.parse(localStorage.getItem('rift-preview-b-guarda-vale-3'));if(s&&s.roster)save=s}catch(e){}
+try{const s=JSON.parse(localStorage.getItem(window.riftSaveKey));if(s&&s.roster)save=s}catch(e){}
 if(save&&save.v===3){const mv=o=>{if(!o)return o;const n={};for(const k in o)n[+k===4?6:k]=o[k];return n};save.cleared=mv(save.cleared);save.threat=mv(save.threat);if(save.run&&save.run.r===4)save.run.r=6;if(save.cleared&&save.cleared[6]){save.cleared[4]=save.cleared[4]||1;save.cleared[5]=save.cleared[5]||1}save.v=4}
 if(save&&!save.cap)save.cap=Math.max(CAP_START,save.roster.length);
 /* save corrompido: corrige tipos em vez de quebrar a tela */
@@ -4845,7 +4985,7 @@ if(save){const obj=v=>v&&typeof v==='object'&&!Array.isArray(v);
  if(!isFinite(save.gold)||save.gold<0)save.gold=Math.max(0,+save.gold||0);
  for(const h of save.roster){if(!Array.isArray(h.gems))h.gems=[];if(!obj(h.eq))h.eq={};if(!isFinite(h.xp))h.xp=1}
  if(!save.roster.length)save=null}
-function persist(){try{localStorage.setItem('rift-preview-b-guarda-vale-3',JSON.stringify(save))}catch(e){}try{checkSkins()}catch(e){}}
+function persist(){try{localStorage.setItem(window.riftSaveKey,JSON.stringify(save))}catch(e){}try{checkSkins()}catch(e){}}
 const hero=id=>save.roster.find(h=>h.id===id);
 const rarOf=h=>h.rar||0;
 const GEMS={rubi:{name:'Rubi',eff:'Queimadura',desc:'queima o alvo por 3 s com {a}% do ataque por segundo (até {b}% no nível V)',col:'#e0404a',hi:'#ffa0a6',dk:'#741620',v:[12,18,25,33,42]},
@@ -4963,7 +5103,7 @@ $('world').addEventListener('click',e=>{const b=e.target.closest('.region');if(!
  openParty(r)});
 function renderCycle(){$('cycle').innerHTML=CLASSES.map(k=>`<div><img src="${ICON2[k]}" alt="" style="image-rendering:pixelated;flex:none"><span><b>${HEROES[k].name}</b><br><span class="up">▲ ${TYPES[STRONG[k]]}</span><br><span class="dn">▼ ${TYPES[WEAK[k]]}</span></span></div>`).join('')}
 renderCycle();
-$('reset').addEventListener('click',()=>modal({title:TX('Zerar progresso?'),html:TX('Seus heróis, ouro e regiões concluídas serão apagados.'),lose:true,actions:[{label:TX('Zerar tudo'),go:true,fn:()=>{save=null;try{localStorage.removeItem('rift-preview-b-guarda-vale-3')}catch(e){}openNaming()}},{label:TX('Cancelar')}]}));
+$('reset').addEventListener('click',()=>modal({title:TX('Zerar progresso?'),html:TX('Seus heróis, ouro e regiões concluídas serão apagados.'),lose:true,actions:[{label:TX('Zerar tudo'),go:true,fn:()=>{save=null;try{localStorage.removeItem(window.riftSaveKey)}catch(e){}openNaming()}},{label:TX('Cancelar')}]}));
 function toWorld(){mode='world';show('worldView');if(typeof worldHook==='function')setTimeout(worldHook,300);const h=$('worldView').querySelector('.head h1');if(h)h.textContent=TX(WORLDS[WORLD].map||'Mapa do Vale');renderWorld();music('map');if(!save.cleared[0])setTimeout(()=>tut('world'),350)}
 document.addEventListener('click',e=>{const b=e.target.closest('.back');if(!b)return;if(b.dataset.go==='world')toWorld();else if(b.dataset.go==='globe')toGlobe();else if(b.dataset.go==='menu')openMenu();else if(b.dataset.go==='barracks')openBarracks();else if(b.dataset.go==='hero')openHero(curHero)});
 
@@ -5429,7 +5569,7 @@ function introductoryScale(threat,scale=1){
  if((threat||1)===1)return scale;
  return threat===2?(1+scale)/2:1;
 }
-const foeMult=(r,f,t)=>REGIONS[r].mult*(1+.03*f)*(1+.3*((t||1)-1))*introductoryScale(t,regionBalance(r)?.power);
+const foeMult=(r,f,t)=>REGIONS[r].mult*(1+.03*f)*frostThreatMultiplier(r,t)*introductoryScale(t,regionBalance(r)?.power);
 const goldMult=t=>1+.3*((t||1)-1);
 const EMODS={enfurecido:{name:'Enfurecido',desc:'bate mais forte e fica furioso quando perde metade da vida'},blindado:{name:'Blindado',desc:'tem a defesa muito maior'},regenera:{name:'Regenera',desc:'recupera vida o tempo todo'},veloz:{name:'Veloz',desc:'ataca bem mais rápido'}};
 locObj(EMODS,['name','desc']);
@@ -5445,7 +5585,7 @@ locObj(BOSSM,['txt']);
 function applyMod(u,mod){u.mod=mod;if(mod==='enfurecido')u.atk*=1.2;else if(mod==='blindado')u.def+=60;else if(mod==='veloz')u.aspd=1.45;else if(mod==='regenera')u.regen=.022}
 function foeUnits(foes,r,f,t){const m=foeMult(r,f,t);return foes.map(([k,c,rr,em,mod])=>{const u=mk('m',k,c,rr,m*(em||1));if(mod)applyMod(u,mod);if(MONS[k].boss&&BOSSM[k]){const scale=introductoryScale(t,regionBalance(r)?.bossHp);if(scale!==1)u.hp=u.max=Math.max(1,Math.round(u.max*scale));u.bm=Object.assign({th:[.66,.33],next:0,cd:4.5,rageAt:.5,rageX:1.3},BOSSM[k],{th:BOSSM[k].th||[.66,.33]});if(REGIONS[r]&&REGIONS[r].final&&t>=MAXT)hardBoss(u)}return u})}
 // chefe final na Ameaça máxima: mais vida, mais reforços, fúria mais cedo e mais forte, golpes mais frequentes
-function hardBoss(u){const b=u.bm;u.max=u.hp=Math.round(u.max*HB.hp);b.cd=HB.cd;b.cdR=HB.cdR;b.rageAt=HB.rageAt;b.rageX=HB.rageX;if(b.summon)b.th=HB.th;b.hard=1}
+function hardBoss(u){const b=u.bm;u.max=u.hp=Math.round(u.max*HB.hp);b.cd=HB.cd;b.cdR=HB.cdR;b.rageAt=HB.rageAt;if(!b.rageAfter)b.rageX=HB.rageX;if(b.summon)b.th=HB.th;b.hard=1}
 const HB={hp:1.15,cd:3.6,cdR:5.5,rageAt:.7,rageX:1.4,th:[.75,.5,.25]};
 function bossTick(u,dt){const b=u.bm,fr=u.hp/u.max;
  if(b.summon&&b.next<b.th.length&&fr<b.th[b.next]){b.next++;const[k,n]=b.summon;
@@ -5453,10 +5593,18 @@ function bossTick(u,dt){const b=u.bm,fr=u.hp/u.max;
   for(let i=0;i<n;i++){const s=mk('m',k,0,0,u.m*.75);s.x=Math.min(COLS-.6,Math.max(.6,u.x+(i-(n-1)/2)*.9));s.y=Math.max(.6,Math.min(ROWS-.6,u.y-.4+Math.random()*.5));if(hb&&hb.length){const h=hb[i%hb.length];s.x=Math.min(COLS-.6,Math.max(.6,h.x+(Math.random()-.5)*1.2));s.y=ROWS-.5}s.cd=.6;units.push(s);if(!SIM)burst(s.x,s.y-.3,'#c7a6ff',10,2)}
   if(!SIM){fx.push({k:'txt',x:u.x,y:u.y-1.7*(u.d.scale||1),t:0,txt:TX('Reforços!'),col:'#ff9a6a',big:true,life:1.2});shake=.25}sfx('bossin',.5)}
  bossExtra(u,b,fr);
- if(b.enrage&&!b.raged&&fr<b.rageAt){b.raged=1;u.atk*=b.rageX;u.aspd=(u.aspd||1)*b.rageX;if(!SIM){fx.push({k:'txt',x:u.x,y:u.y-1.7*(u.d.scale||1),t:0,txt:TX(b.hard?'Fúria ancestral!':'Fúria!'),col:'#ff5a4a',big:true,life:1.2});fx.push({k:'ring',x:u.x,y:u.y,r:1.4,col:'#ff5a4a',t:0,life:.6})}}
+ if(b.rageAfter)b.elapsed=(b.elapsed||0)+dt;
+ if(!b.raged&&(b.rageAfter?b.elapsed+1e-8>=b.rageAfter:b.enrage&&fr<b.rageAt)){
+  b.raged=1;u.atk*=b.rageX;
+  if(b.rageArt)u.art=b.rageArt;
+  if(!b.rageAfter)u.aspd=(u.aspd||1)*b.rageX;if(!SIM){fx.push({k:'txt',x:u.x,y:u.y-1.7*(u.d.scale||1),t:0,txt:TX(b.hard?'Fúria ancestral!':'Fúria!'),col:'#ff5a4a',big:true,life:1.2});fx.push({k:'ring',x:u.x,y:u.y,r:1.4,col:'#ff5a4a',t:0,life:.6})}}
  if(b.slam){if(b.warn){b.warn.t-=dt;if(b.warn.t<=0){const w=b.warn;b.warn=null;for(const o of units)if(!o.dead&&o.team==='h'&&Math.hypot(o.x-w.x,o.y-w.y)<w.r){hit(u,o,b.slamX||1.7,null);if(b.slamSt)stApply(o,b.slamSt,{t:4})}if(b.pool)haz.push({k:'poison',x:w.x,y:w.y,r:.7,tmp:12});
-    if(!SIM){fx.push({k:'quake',x:w.x,y:w.y-.45,t:0});shake=.35;burst(w.x,w.y-.2,b.col||(u.key==='elder'?'#ff8a2a':'#d8c08a'),18,3)}sfx('slam')}}
-  else if((b.cd-=dt)<=0){const hs=units.filter(o=>!o.dead&&o.team==='h');if(hs.length){let best=hs[0],bn=-1;for(const a of hs){const n=hs.filter(o=>Math.hypot(o.x-a.x,o.y-a.y)<1.4).length;if(n>bn){bn=n;best=a}}b.warn={x:best.x,y:best.y,r:1.4,t:1.4,T:1.4};b.cd=b.cdR||7}}}
+    if(!SIM){fx.push(b.spikes?{k:'iceSpikes',x:w.x,y:w.y,t:0,life:.65}:{k:'quake',x:w.x,y:w.y-.45,t:0});shake=.35;burst(w.x,w.y-.2,b.col||(u.key==='elder'?'#ff8a2a':'#d8c08a'),18,3)}sfx('slam')}}
+  else if((b.cd-=dt)<=0){const hs=units.filter(o=>!o.dead&&o.team==='h');if(b.spikes){
+    const target=frostSpikeTarget(hs,b.lastSpikes);
+    if(target){b.lastSpikes=target.hid;b.warn={x:target.x,y:target.y,r:.86,t:1.25,T:1.25}}
+    b.cd=b.cdR||6;
+   }else if(hs.length){let best=hs[0],bn=-1;for(const a of hs){const n=hs.filter(o=>Math.hypot(o.x-a.x,o.y-a.y)<1.4).length;if(n>bn){bn=n;best=a}}b.warn={x:best.x,y:best.y,r:1.4,t:1.4,T:1.4};b.cd=b.cdR||7}}}
 }
 function info(t){$('info').textContent=t}
 function autoPlace(ids,clsOf){
@@ -5567,7 +5715,7 @@ $('fight').addEventListener('click',()=>{setTimeout(()=>tut('fight'),700);
  $('prep').classList.add('battling');$('speed').hidden=false;$('speed').textContent=TX('Velocidade {n}×',{n:speed});if(typeof speedLabel==='function')speedLabel();info(TX('Batalha! Os heróis lutam sozinhos.'));
 });
 $('speed').addEventListener('click',()=>{speed=speed>=3?1:speed+1;$('speed').textContent=TX('Velocidade {n}×',{n:speed});if(typeof speedLabel==='function')speedLabel()});
-$('back').addEventListener('click',()=>{if(mode==='prep')openRun()});
+$('back').addEventListener('click',()=>{if(window.riftFrostDemo){openFrostGallery();return}if(mode==='prep')openRun()});
 
 function mult(a,b){const h=a.team==='h'?a:b,m=a.team==='h'?b:a,ty=m.d.type;
  const s=STRONG[h.key]===ty?1:WEAK[h.key]===ty?-1:0;
@@ -5713,6 +5861,7 @@ const BATTLE_LIMIT=60;let battleT=0,timedOut=false;window.__bt=v=>battleT=v;
 function timerUI(){const left=Math.max(0,Math.ceil(BATTLE_LIMIT-battleT)),el=$('btimer'),txt=Math.floor(left/60)+':'+String(left%60).padStart(2,'0');if(el.textContent!==txt)el.textContent=txt;el.classList.toggle('hurry',left<=10)}
 function finish(win){
  mode='done';$('speed').hidden=true;$('btimer').hidden=true;$('count').hidden=false;music(null);sfx(win?'win':'lose');if(win)setTimeout(()=>sfx('coin'),1300);
+ if(window.riftFrostDemo){finishFrostEncounter(win);return}
  const R=RUN(),cur=R.cur;
  if(R.sick)delete R.sick;if(R.buff&&--R.buff.n<=0)delete R.buff;
  for(const u of units)if(u.team==='h'&&u.hid!=null){R.hp[u.hid]=Math.max(0,Math.round(u.hp));if(u.dead){R.down[u.hid]=true;R.hp[u.hid]=0}}
@@ -8012,7 +8161,7 @@ const lot4Names={
  frostAlpha:['Matriarca branca','Matriarca blanca','White matriarch'],iceVamp:['Asa da nevasca','Ala de ventisca','Blizzard wing'],iceCrystal:['Colosso de gelo','Coloso de hielo','Ice colossus'],iceWarden:['Guardião do lago','Guardián del lago','Lake warden'],frostChief:['Rei da montanha','Rey de la montaña','Mountain king'],iceKing:['Último sentinela','Último centinela','Last sentinel'],frostOracle:['Oráculo da aurora','Oráculo de la aurora','Aurora oracle'],iceDragon:['Dragão da Nevasca','Dragón de la ventisca','Blizzard dragon']
 };
 const lot4Palette=['#172333','#26384c','#3b5770','#5b7f99','#91bbcb','#c5e7ee','#f0fcff'];
-function lot4Monster(k,base,mat,extra={}){const d=ART[base],p={};for(const [ch,col] of Object.entries(d.pal)){if(!/^#[0-9a-f]{6}$/i.test(col)){p[ch]=col;continue}const [r,g,b]=hx(col),light=.2126*r+.7152*g+.0722*b;p[ch]=lot4Palette[Math.min(6,Math.floor(light/256*7))]};ART[k]={...d,pal:p,circle:'#9ce2f6'};const m=MONS[base];MONS[k]={...m,onHit:undefined,slowHit:undefined,regen:undefined,drain:undefined,proj:m.proj?'frostOrb':undefined,name:lot4T(...lot4Names[k]),note:lot4T('Criatura corrompida pelo frio da Fenda.','Criatura corrompida por el frío de la Grieta.','Creature corrupted by the Rift’s cold.'),...extra};MON_MAT[k]=mat;BLORE[k]=lot4T('A Fenda alterou sua natureza nas terras geladas.','La Grieta alteró su naturaleza en las tierras heladas.','The Rift changed its nature in the frozen lands.');BKEYS.push(k);BMAX.hp=Math.max(BMAX.hp,MONS[k].hp);BMAX.atk=Math.max(BMAX.atk,MONS[k].atk);IMG[k]={};WHT[k]={};for(const f of ['i','a','b']){const rows=d.frames?(d.frames[f]||d.frames.i):join(d.top,d.legs[f]);IMG[k][f]=build(rows,p);WHT[k][f]=build(rows,p,true)}ICON[k]=makeIcon(k,3);ICON2[k]=makeIcon(k,2);ICON1[k]=makeIcon(k,1)}
+function lot4Monster(k,base,mat,extra={},art){const d=ART[base],p={};for(const [ch,col] of Object.entries(d.pal)){if(!/^#[0-9a-f]{6}$/i.test(col)){p[ch]=col;continue}const [r,g,b]=hx(col),light=.2126*r+.7152*g+.0722*b;p[ch]=lot4Palette[Math.min(6,Math.floor(light/256*7))]};ART[k]=art||{...d,pal:p,circle:'#9ce2f6'};const m=MONS[base];MONS[k]={...m,onHit:undefined,slowHit:undefined,regen:undefined,drain:undefined,proj:m.proj?'frostOrb':undefined,name:lot4T(...lot4Names[k]),note:lot4T('Criatura corrompida pelo frio da Fenda.','Criatura corrompida por el frío de la Grieta.','Creature corrupted by the Rift’s cold.'),...extra};MON_MAT[k]=mat;BLORE[k]=lot4T('A Fenda alterou sua natureza nas terras geladas.','La Grieta alteró su naturaleza en las tierras heladas.','The Rift changed its nature in the frozen lands.');BKEYS.push(k);BMAX.hp=Math.max(BMAX.hp,MONS[k].hp);BMAX.atk=Math.max(BMAX.atk,MONS[k].atk);IMG[k]={};WHT[k]={};for(const f of ['i','a','b']){const a=ART[k],rows=a.frames?(a.frames[f]||a.frames.i):join(a.top,a.legs[f]);IMG[k][f]=build(rows,a.pal,false,a.ink);WHT[k][f]=build(rows,a.pal,true)}ICON[k]=makeIcon(k,3);ICON2[k]=makeIcon(k,2);ICON1[k]=makeIcon(k,1)}
 Object.assign(MATS,{frostFur:{name:lot4T('Pelagem branca','Pelaje blanco','White fur'),c:['#647685','#a8c2cf','#edfaff'],ico:MATS.couro.ico},iceShard:{name:lot4T('Fragmento de gelo','Fragmento de hielo','Ice shard'),c:['#355673','#83cce7','#e9fcff'],ico:MATS.nucleo.ico},frostEssence:{name:lot4T('Essência da aurora','Esencia de aurora','Aurora essence'),c:['#67569f','#a8a1df','#d8ffff'],ico:MATS.ecto.ico},frostScale:{name:lot4T('Escama glacial','Escama glacial','Glacial scale'),c:['#44677f','#75a5c0','#c7f2ff'],ico:MATS.escama.ico}});
 PCOL.frostOrb=['#67b9e6','#e4f9ff'];
 lot4Monster('frostWolf','wolf','frostFur',{hp:145,atk:16,slowHit:.7});
@@ -8044,6 +8193,192 @@ const R3=[
 Object.assign(WORLDS.r3,{name:lot4T('Terras Geladas','Tierras Heladas','Frozen Lands'),map:lot4T('Mapa das Terras Geladas','Mapa de las Tierras Heladas','Map of the Frozen Lands'),places:R3});
 for(let i=16;i<24;i++){const k=[6,1,6,6,6,4,1,7][i-16];TERP[i]={...TERP[k],k,base:['#303f50','#3c5062','#486072','#557084'],a:'#a1c9d9',b:'#233445',sn:['#eefbff','#b5d5df'],r:['#91a8b7','#5f7186'],c:['#7bd5ee','#b9f3ff','#bca7f6'],g:['#69d6f2','#d6fbff','#426e9e'],sky:'#28394e',far:'#40536c',near:'#718ca2',hi:'#d6eff6'};JLOOK[i]={...JLOOK[k],dark:[12,25,45,.24],amb:'snow'};PROPSET[i]=PROPSET[k];ANIMSET[i]=ANIMSET[k]}
 Object.assign(EQUIP,{w10:{s:'w',tier:10,name:lot4T('Arma de gelo','Arma de hielo','Ice weapon'),cost:{iceShard:6,frostFur:3},gold:950,atk:77,spd:6},a10:{s:'a',tier:10,name:lot4T('Manto da nevasca','Manto de ventisca','Blizzard mantle'),cost:{frostFur:6,iceShard:3},gold:950,hp:70,def:39},w11:{s:'w',tier:11,name:lot4T('Arma da aurora','Arma de aurora','Aurora weapon'),cost:{frostEssence:6,frostScale:3},gold:1100,atk:85,spd:6},a11:{s:'a',tier:11,name:lot4T('Armadura glacial','Armadura glacial','Glacial armor'),cost:{iceShard:7,frostEssence:3},gold:1100,hp:77,def:42}});
+const frostInk={k:'#172231',d:'#2b3d56',m:'#405e78',b:'#658da7',l:'#a3c7d6',w:'#d4e6eb',t:'#53bac9',r:'#e76a47',s:'#594a53',u:'#8b6e61',v:'#615581'};
+function frostGoblinPixels(phase){
+ const step=phase===1?1:phase===2?-1:0;
+ return frostPixels(32,36,(p,r)=>{
+  p('k',[[5,16],[15,14],[19,20],[17,30],[8,30],[4,25]]);
+  p('s',[[6,17],[14,15],[17,20],[15,28],[8,28],[5,24]]);r('u',7,20,5,4);r('d',6,24,8,2);r('l',9,19,2,1);
+  for(const [x,d] of [[11,step],[20,-step]]){
+   p('k',[[x,28],[x+5,28],[x+5+d,32],[x+7+d,33],[x+7+d,35],[x+d,35]]);
+   r('m',x+1+d,31,4,2);r('l',x+2+d,33,4,1);
+  }
+  p('k',[[11,18],[23,17],[27,23],[25,30],[11,31],[8,27]]);
+  p('m',[[12,19],[22,19],[25,23],[24,29],[12,29],[10,26]]);
+  p('d',[[17,22],[22,22],[24,29],[18,29]]);r('b',12,27,5,2);r('l',13,25,8,2);
+  p('k',[[10,20],[14,22],[13,27],[9+step,29],[7+step,26],[8,22]]);
+  p('b',[[10,21],[13,22],[12,26],[9+step,27],[8+step,25]]);
+  p('k',[[7,11],[15,9],[18,14],[13,18],[9,17]]);
+  p('b',[[8,12],[14,11],[16,14],[12,17],[10,16]]);
+  p('k',[[10,11],[17,6],[24,8],[27,12],[26,14],[31,17],[29,19],[24,19],[22,22],[15,21],[10,17]]);
+  p('b',[[11,12],[17,8],[23,9],[25,12],[25,15],[29,17],[28,18],[23,18],[21,21],[16,20],[11,16]]);
+  p('l',[[14,14],[18,10],[23,11],[25,15],[28,17],[22,17],[20,19],[16,18]]);
+  r('k',21,13,4,3);r('r',22,14,2,1);r('d',22,18,5,1);r('w',23,18,1,1);
+  p('k',[[4,9],[8,4],[14,1],[21,2],[25,5],[27,10],[24,13],[17,11],[12,15],[9,14],[9,9]]);
+  p('d',[[5,8],[9,5],[14,2],[20,3],[24,5],[25,8],[19,7],[13,10],[9,9]]);
+  p('m',[[9,6],[15,3],[20,4],[22,6],[18,5],[14,6]]);
+  p('l',[[10,12],[13,8],[20,7],[24,8],[26,10],[24,11],[21,9],[17,10],[13,13],[11,14]]);
+  r('w',16,9,6,1);r('w',12,11,3,1);
+ });
+}
+function frostSkeletonPixels(phase){
+ const d=phase===1?1:phase===2?-1:0;
+ return frostPixels(26,34,(p,r)=>{
+  p('k',[[6,12],[20,13],[22,25],[17,26],[8,25],[4,22]]);
+  p('d',[[7,13],[19,14],[20,23],[17,25],[8,24],[5,22]]);
+  r('l',12,16,3,7);r('w',9,17,10,1);r('b',11,19,8,1);r('l',10,21,7,1);
+  for(const [x,s] of [[9,d],[16,-d]]){
+   p('k',[[x,22],[x+4,22],[x+4+s,30],[x+7+s,32],[x+7+s,34],[x+s,34]]);
+   r('l',x+1+s,27,2,5);r('b',x+2+s,32,4,1);
+  }
+  p('k',[[7,14],[10,15],[9,20],[8+d,25],[4+d,26],[3+d,23],[5,17]]);
+  p('l',[[7,15],[9,16],[7,21],[7+d,24],[5+d,24],[5,20]]);
+  p('k',[[6,5],[10,1],[18,1],[23,4],[25,10],[24,13],[21,14],[21,17],[14,17],[11,15],[7,14],[5,10]]);
+  p('b',[[7,5],[11,2],[18,2],[22,5],[24,10],[23,12],[20,13],[20,16],[15,16],[11,14],[8,13],[6,10]]);
+  p('l',[[8,5],[12,3],[17,3],[21,5],[23,9],[21,12],[17,13],[14,12],[13,10],[9,10]]);
+  r('w',11,4,6,2);r('w',9,6,3,2);r('k',15,8,5,4);r('t',17,9,2,2);r('d',22,9,2,3);r('k',16,13,4,1);r('w',16,14,3,1);
+ });
+}
+function frostLichPixels(phase){
+ const shift=phase===1?1:0;
+ return frostPixels(37,42,(p,r)=>{
+  p('k',[[12,17],[23,17],[26,24],[28,33],[30,40],[23,42],[19,40],[13,41],[9,39],[3,40],[5,35],[8,30]]);
+  p('d',[[13,18],[22,18],[25,25],[27,33],[28,39],[24,40],[19,38],[13,40],[9,37],[5,39],[8,32]]);
+  p('m',[[10,29],[15,24],[18,25],[16,33],[14,39],[11,36],[7,38]]);
+  p('b',[[12,28],[15,25],[14,32],[11,37],[10,35]]);p('m',[[22,24],[24,28],[24,34],[27,38],[24,39],[21,35]]);
+  p('l',[[10,19],[15,20],[20,19],[24,17],[26,21],[24,23],[19,23],[17,25],[14,23],[10,23]]);
+  p('k',[[8,12],[11,7],[18,4],[24,7],[28,12],[28,17],[24,21],[18,22],[12,19],[8,16]]);
+  p('m',[[9,12],[12,8],[18,5],[23,8],[26,12],[26,17],[23,20],[18,21],[13,18],[9,15]]);
+  p('k',[[15,11],[20,8],[24,10],[27,14],[25,18],[21,20],[16,18],[13,15]]);
+  p('l',[[16,11],[20,9],[23,11],[25,14],[24,17],[21,19],[17,17],[15,15]]);
+  r('k',17,13,3,3);r('k',23,12,2,3);r('t',18,14,1,1);r('t',23,13,1,1);r('k',20,17,4,1);r('w',18,11,4,1);
+  p('k',[[10,4],[14,7],[15,1],[19,6],[23,0],[25,6],[29,2],[28,10],[24,12],[20,9],[16,11],[12,9]]);
+  p('b',[[12,6],[15,8],[16,3],[19,7],[23,2],[24,7],[28,5],[27,9],[24,11],[20,8],[16,10]]);
+  r('t',22,5,2,4);r('w',23,4,1,3);
+  r('k',31,15+shift,4,25);r('b',32,17+shift,2,21);r('m',33,20+shift,1,18);
+  p('k',[[28,12+shift],[29,8+shift],[32,6+shift],[32,10+shift],[35,8+shift],[37,12+shift],[36,16+shift],[33,19+shift],[29,17+shift]]);
+  p('b',[[29,12+shift],[31,9+shift],[31,12+shift],[35,10+shift],[36,12+shift],[35,16+shift],[32,18+shift],[30,16+shift]]);
+  r('t',32,12+shift,3,4);r('w',33,12+shift,1,2);r('l',30,26+shift,5,3);
+ });
+}
+function frostGolemPixels(phase){
+ const d=phase===1?1:phase===2?-1:0;
+ return frostPixels(39,40,(p,r)=>{
+  for(const [x,s] of [[9,d],[22,-d]]){
+   p('k',[[x,28],[x+9,29],[x+9+s,35],[x+13+s,38],[x+12+s,40],[x+s,40],[x-1+s,36]]);
+   p('m',[[x+1,30],[x+8,30],[x+8+s,35],[x+11+s,38],[x+1+s,39],[x+s,36]]);
+   r('b',x+3+s,36,6,2);r('l',x+5+s,36,3,1);
+  }
+  p('k',[[8,15],[23,12],[33,16],[34,25],[28,34],[16,35],[7,31],[4,23]]);
+  p('m',[[9,16],[23,13],[32,17],[32,25],[27,32],[17,34],[8,30],[5,23]]);
+  p('b',[[12,20],[21,19],[30,18],[29,24],[25,28],[16,28],[9,26]]);
+  p('l',[[12,22],[19,23],[27,21],[24,25],[17,26]]);p('b',[[14,29],[26,29],[23,32],[17,33]]);
+  p('k',[[2,17],[8,19],[11,15],[13,22],[11,31],[8+d,35],[3+d,34],[1+d,30],[1,23]]);
+  p('b',[[3,19],[8,21],[11,18],[12,22],[10,29],[7+d,34],[4+d,33],[2+d,29],[2,23]]);
+  p('l',[[3,20],[7,23],[8,20],[10,19],[10,24],[7,27],[5,30],[3,28]]);
+  p('k',[[34,16],[37,18],[37,23],[39,23],[39,30],[36,33],[32,33],[30,29],[32,23]]);
+  p('b',[[34,19],[36,20],[36,24],[38,24],[38,29],[35,32],[32,30],[33,24]]);
+  p('k',[[10,10],[11,3],[16,7],[20,0],[26,6],[30,3],[30,9],[36,11],[33,15],[34,20],[30,25],[23,27],[15,24],[11,19],[8,15]]);
+  p('b',[[11,11],[12,5],[16,9],[20,1],[25,8],[29,5],[29,10],[34,11],[32,15],[33,19],[29,24],[23,26],[16,23],[12,19],[9,15]]);
+  p('l',[[11,12],[12,6],[17,11],[20,3],[23,10],[28,6],[28,12],[33,12],[31,15],[24,16],[20,14],[15,16]]);
+  p('w',[[15,11],[20,3],[20,10],[18,12]]);r('w',27,9,2,2);r('w',14,13,3,1);
+  p('d',[[15,16],[19,15],[23,17],[28,15],[31,15],[31,18],[28,20],[22,20],[16,19]]);
+  r('r',18,17,3,1);r('r',26,17,4,1);r('k',21,21,8,3);r('w',21,21,2,1);r('w',27,23,2,1);
+ });
+}
+function frostSerpentPixels(phase){
+ const d=phase===1?2:phase===2?-1:0;
+ return frostPixels(42,34,(p,r)=>{
+  p('k',[[0,22],[4,24],[7,28],[12,27],[14,23],[23,23],[28,27],[36,27],[41,30],[39,33],[10,34],[4,32]]);
+  p('m',[[1,23],[4,26],[8,30],[13,28],[16,24],[22,24],[27,28],[36,28],[40,30],[37,32],[10,33],[5,31]]);
+  p('v',[[6,30],[11,31],[16,27],[21,25],[23,27],[19,29],[15,31],[10,32]]);
+  p('k',[[20,30],[24,24],[21,19],[17,16],[15,11],[18,7],[26,5],[33,9],[34,15],[29,19],[33,23],[34,28],[31,32],[25,33]]);
+  p('d',[[21,30],[25,24],[22,18],[18,16],[16,11],[19,8],[26,6],[32,10],[33,14],[28,19],[32,24],[33,28],[30,31],[25,32]]);
+  p('m',[[23,13],[26,13],[28,19],[31,24],[32,27],[30,29],[26,30],[26,27],[27,24],[24,19],[21,17]]);
+  r('t',27,23,3,1);r('t',28,26,3,1);r('t',27,28,3,1);r('v',22,18,2,1);
+  p('k',[[16,11],[11,8],[15,7],[12,2],[21,6],[22,0],[27,4],[32,3],[31,7],[38,10],[41,13],[40,17],[33,18],[29,19],[22,17]]);
+  p('m',[[17,11],[13,8],[17,8],[14,4],[22,7],[23,2],[27,5],[31,4],[30,8],[37,11],[40,13],[39,16],[33,17],[29,18],[23,16]]);
+  p('d',[[21,8],[27,7],[33,10],[37,12],[39,13],[38,15],[32,16],[29,17],[23,15]]);
+  p('k',[[26,9],[33,11],[31,14],[27,13]]);r('r',29,11,3,2);r('w',31,11,1,1);r('k',36,13,3,1);r('w',34,16,1,2);r('t',20,9,2,1);r('v',22,11,2,1);
+  r('v',10+d,30,2,1);r('t',16+d,27,2,1);
+ });
+}
+function frostCustom(draw,ps,anim){return {frames:frostFrames(draw),pal:frostInk,ps,anim,circle:'#a1deef',ink:frostInk.k};}
+const frostText=choiceText;
+function installFrostMonster(k,base,mat,names,description,stats,art){
+ lot4Names[k]=names;
+ lot4Monster(k,base,mat,{note:frostText(...description),...stats},art);
+}
+const wolfFight=['Avança rápido e morde de perto.','Avanza rápido y muerde de cerca.','Closes in quickly and bites.'];
+const fireFight=['Ataca de longe com fogo de gelo.','Ataca a distancia con fuego de hielo.','Attacks from range with ice fire.'];
+const goblinFight=['Ataca de perto.','Ataca de cerca.','Attacks in melee.'];
+const oldFrostKeys=['iceBat','iceGolem','frostOgre','frostAlpha','iceVamp','iceCrystal','iceWarden','frostChief','iceKing','frostOracle'];
+const bossRef=['alpha','wispK','ogre','ogreboss','golem','drake','dragon','necro'];
+// Existing keys and sprites stay readable for expeditions already in progress.
+const replaceFrost=(k,base,mat,names,note,stats,art)=>{
+ BKEYS.splice(BKEYS.indexOf(k),1);
+ installFrostMonster(k,base,mat,names,note,stats,art);
+};
+replaceFrost('frostWolf','wolf','frostFur',['Lobo da Neve','Lobo de las Nieves','Snow Wolf'],wolfFight,{hp:145,atk:18},ART.previewSnowWolf);
+replaceFrost('iceWisp','wisp','frostEssence',['Fogo de Gelo','Fuego de Hielo','Ice Fire'],fireFight,{proj:'iceFlame',onHit:MONS.wisp.onHit});
+MONS.iceDrake.name=frostText('Dragonete de Gelo','Draco de Hielo','Ice Drake');
+installFrostMonster('frostSlime','slime','iceShard',['Slime de Gelo','Slime de Hielo','Ice Slime'],['Cospe gosma glacial.','Escupe baba glacial.','Spits icy goo.'],{});
+installFrostMonster('snowGoblin','ogre','frostFur',['Goblin das Neves','Goblin de las Nieves','Snow Goblin'],goblinFight,{hp:120,atk:17,def:12,scale:1},frostCustom(frostGoblinPixels,.72,'swing'));
+installFrostMonster('snowSkeleton','skeleton','iceShard',['Esqueleto das Neves','Esqueleto de las Nieves','Snow Skeleton'],['Luta de perto e resiste aos golpes.','Lucha de cerca y resiste golpes.','Fights in melee and withstands blows.'],{},frostCustom(frostSkeletonPixels,.72,'swing'));
+installFrostMonster('iceSnowman','wisp','iceShard',['Boneco de Gelo','Muñeco de Hielo','Ice Snowman'],['Arremessa bolas de gelo à distância.','Arroja bolas de hielo a distancia.','Throws ice balls from a distance.'],{hp:94,atk:17,def:8,range:4.2,spd:.65,cd:1.7,fly:false,type:'feiticeiro',proj:'iceBall'},ART.previewSnowman);
+PCOL.iceBall=['#4581ac','#e8faff'];
+PCOL.iceFlame=['#2b8eb7','#9de7ec'];
+function frostBoss(k,base,mat,names,note,stats,behavior,art){
+ installFrostMonster(k,base,mat,names,note,{boss:true,...stats},art);
+ BOSSM[k]={...behavior,txt:frostText(...note)};
+}
+frostBoss('greatSnowWolf','wolf','frostFur',['Lobo da Neve Grande','Lobo de las Nieves Grande','Great Snow Wolf'],wolfFight,{hp:385,atk:23,def:16,scale:1.45},{},ART.frostWolf);
+frostBoss('greatIceFire','wisp','frostEssence',['Fogo de Gelo Grande','Fuego de Hielo Grande','Great Ice Fire'],fireFight,{hp:370,atk:22,def:11,scale:1.5,proj:'iceFlame',onHit:MONS.iceWisp.onHit},{},ART.iceWisp);
+frostBoss('greatSnowGoblin','snowGoblin','frostFur',['Goblin das Neves Grande','Goblin de las Nieves Grande','Great Snow Goblin'],goblinFight,{hp:515,atk:24,def:21,scale:1.5},{},ART.snowGoblin);
+frostBoss('snowYeti','ogreboss','frostFur',['Yeti','Yeti','Yeti'],['Se sobreviver 8 segundos, entra em fúria e ganha 50% de ataque.','Si sobrevive 8 segundos, enfurece y gana un 50% de ataque.','After surviving 8 seconds it enrages and gains 50% attack.'],{hp:625,atk:25,def:24,scale:1.5},{rageAfter:8,rageX:1.5,rageArt:'snowYetiRage'},ART.previewYeti);
+frostBoss('iceGolemBoss','golem','iceShard',['Monstro de Gelo','Monstruo de Hielo','Ice Golem'],['Resiste aos golpes e prepara um impacto em área.','Resiste golpes y prepara un impacto de área.','Withstands blows and winds up an area slam.'],{hp:625,atk:25,def:41,scale:1.45},{slam:1,col:'#82d1ea'},frostCustom(frostGolemPixels,.60,'slam'));
+frostBoss('abyssSerpent','wisp','frostEssence',['Serpente Abissal','Serpiente Abisal','Abyssal Serpent'],['Cospe fogo de gelo à distância.','Escupe fuego de hielo a distancia.','Spits ice fire from range.'],{hp:640,atk:25,def:23,fly:false,type:'feiticeiro',range:4,scale:1.45,proj:'iceFlame',splash:.65},{},frostCustom(frostSerpentPixels,.63,'cast'));
+MONS.iceDragon.name=frostText('Dragão de Gelo','Dragón de Hielo','Ice Dragon');
+frostBoss('iceLich','necro','frostEssence',['Lich de Gelo','Liche de Hielo','Ice Lich'],['Invoca Esqueletos das Neves e faz estacas de gelo brotarem sob heróis que atacam à distância.','Invoca Esqueletos de las Nieves y alza estacas de hielo bajo los héroes a distancia.','Summons Snow Skeletons and raises ice spikes under ranged heroes.'],{hp:920,atk:28,def:28,range:4,scale:1.5},{summon:['snowSkeleton',2],th:[.66,.33],slam:1,spikes:true,col:'#8cddf7',slamX:1.3},frostCustom(frostLichPixels,.59,'cast'));
+
+const frostEncounters=[
+ ['greatSnowWolf','frostWolf','frostSlime',['frostWolf','frostWolf']],
+ ['greatIceFire','iceWisp','frostSlime',['iceWisp','frostSlime']],
+ ['greatSnowGoblin','snowGoblin','snowSkeleton',['snowGoblin','snowGoblin']],
+ ['snowYeti','frostWolf','iceSnowman',['iceSnowman','frostWolf']],
+ ['iceGolemBoss','snowSkeleton','frostSlime',['snowSkeleton','frostSlime']],
+ ['abyssSerpent','iceWisp','iceSnowman',['iceWisp','iceSnowman']],
+ ['iceDragon','iceDrake','frostWolf',['iceDrake','iceDrake']],
+ ['iceLich','snowSkeleton','iceDrake',['snowSkeleton','iceSnowman']]
+];
+for(const [i,[boss,common,support,escorts]] of frostEncounters.entries()){
+ Object.assign(R3[i],{pool:[[common,2],[support,1.25]],elite:common,boss:[[boss,6,2],...escorts.map((k,j)=>[k,5,j*4])]});
+}
+R3[2].sub=frostText('O bando dos goblins ocupa as passagens.','Los goblins ocupan los pasos.','The goblin pack occupies the passes.');
+R3[7].sub=frostText('Estacas de gelo cercam a última Fenda do continente.','Estacas de hielo rodean la última Grieta del continente.','Ice spikes surround the continent’s last Rift.');
+for(const k of oldFrostKeys)BKEYS.splice(BKEYS.indexOf(k),1);
+
+const frostLateThreat=[1,1.16,1.30,1.43,1.58];
+function frostThreatMultiplier(r,threat=1){
+ return WORLD==='r3'&&r>=5?(frostLateThreat[threat-1]??1):1+.3*((threat||1)-1);
+}
+function frostSpikeTarget(heroes,last){
+ const ranged=heroes.filter(o=>o.d.range>1&&!o.d.healer);
+ const targets=ranged.length?ranged:heroes.filter(o=>o.d.range>1);
+ return targets.find(o=>o.hid!==last)||targets[0];
+}
+function drawFrostSpikes(f,s){
+ const x=Math.round(f.x*TILE),y=Math.round(MT+(f.y+.3)*TILE);
+ const height=Math.min(1,f.t/.12)*Math.max(.4,1-f.t*.6);
+ ctx.globalAlpha=Math.min(1,(f.life-f.t)*5);
+ for(const [dx,h] of [[-6,8],[0,15],[5,10]]){
+  for(let j=0;j<h*height;j++){
+   const w=Math.max(1,Math.ceil((1-j/(h*height))*3));
+   ctx.fillStyle='#478eae';ctx.fillRect(x+(dx-w)*s,y-j*s,w*2*s,s);
+   ctx.fillStyle='#d7faff';ctx.fillRect(x+dx*s,y-j*s,s,s);
+  }
+ }
+}
 const LORE3=R3.map((r,i)=>[{bg:i===7?7:5,act:[['knight',60,10,0],['mage',115,10,1]],fx:'snow',txt:r.sub},{bg:i===7?7:5,act:[[r.boss[0][0],90,8,0,1,1]],fx:'snow',txt:i===7?lot4T('A Guarda sela a Fenda deste continente. Além do mar, outras terras ainda aguardam.','La Guardia sella la Grieta de este continente. Más allá del mar aún esperan otras tierras.','The Guard seals this continent’s Rift. Other lands await across the sea.'):lot4T('A corrupção também alcançou estas montanhas. A Guarda precisa seguir.','La corrupción llegó también a estas montañas. La Guardia debe seguir.','Corruption reached these mountains too. The Guard must press on.')}]);
 function lot4WorldWin(r,t){openRecruit({source:'boss',region:r,threat:t});modal({title:lot4T('Terras Geladas libertadas!','¡Tierras Heladas liberadas!','Frozen Lands liberated!'),html:`<p>${lot4T('A terceira Fenda do continente foi selada. As terras além do mar continuam aguardando a Guarda. A Ilha Secreta permanece um desafio opcional.','La tercera Grieta del continente fue sellada. Las tierras más allá del mar aún esperan a la Guardia. La Isla Secreta sigue siendo un desafío opcional.','The continent’s third Rift is sealed. Lands beyond the sea still await the Guard. The Secret Island remains an optional challenge.')}</p>${lot3RewardNotice('r3')}`,actions:[{label:TX('Ver recrutas'),go:true}]})}
 LOT3_THEMES.winter={names:['Vila nevada','Aldea nevada','Snowy village'],world:'r3',swatch:['#536b7b','#8799a4','#7792b0','#eafaff'],map:{...LOT3_THEMES.moon.map,'#1c301a':'#425b6b','#21371e':'#4f697a','#273f22':'#647e8e','#2d4826':'#7a929d','#34532c':'#a6bcc5','#3d6631':'#b4c9d1','#477539':'#d4e5e9','#4f8040':'#e2f4f8','#5a8c46':'#eafaff'}};
@@ -8239,6 +8574,17 @@ function drawWorld(){
  for(const s of shots){
   const X=s.x*TILE,Y=MT+s.y*TILE;
   if(s.k==='arrow'){ctx.save();ctx.translate(Math.round(X),Math.round(Y));ctx.rotate(s.a||0);ctx.drawImage(ARROWIMG,-9*S,-1.5*S,13*S,3*S);ctx.restore();continue}
+  if(s.k==='iceBall'){
+   const x=Math.round(X),y=Math.round(Y),[base,light]=PCOL.iceBall;
+   ctx.fillStyle=base;ctx.fillRect(x-4*S,y-2*S,8*S,4*S);ctx.fillRect(x-2*S,y-4*S,4*S,8*S);
+   ctx.fillStyle='#85cce5';ctx.fillRect(x-3*S,y-2*S,6*S,4*S);ctx.fillRect(x-2*S,y-3*S,4*S,6*S);
+   ctx.fillStyle=light;ctx.fillRect(x-2*S,y-2*S,3*S,2*S);continue;
+  }
+  if(s.k==='iceFlame'){
+   const x=Math.round(X),y=Math.round(Y),[base,light]=PCOL.iceFlame,dx=Math.cos(s.a),dy=Math.sin(s.a);
+   ctx.fillStyle=base;ctx.fillRect(x-2*S,y-2*S,4*S,4*S);ctx.fillRect(x-4*S*dx-S,y-4*S*dy-S,2*S,2*S);
+   ctx.fillStyle=light;ctx.fillRect(x-S,y-S,2*S,2*S);continue;
+  }
   const PC=PCOL[s.k],col=PC?PC[0]:s.k==='fire'?'#ff8a2a':s.k==='holy'?'#ffcf3a':s.k==='dark'?'#b040ff':'#3fc4ff',hi=PC?PC[1]:s.k==='fire'?'#ffe066':s.k==='holy'?'#fff8d0':s.k==='dark'?'#f0b0ff':'#bff3ff',r=s.k==='holy'?S*1.5:S*2,ca=Math.cos(s.a||0),sa=Math.sin(s.a||0);
   ctx.globalAlpha=.3;ctx.fillStyle=col;ctx.fillRect(X-r*2,Y-r*2,r*4,r*4);ctx.globalAlpha=1;
   ctx.fillStyle=col;ctx.fillRect(X-r*2.4*ca-S,Y-r*2.4*sa-S,S*2,S*2);ctx.fillRect(X-r,Y-r,r*2,r*2);ctx.fillStyle=hi;ctx.fillRect(X-r/2,Y-r/2,r,r);
@@ -8248,6 +8594,7 @@ function drawWorld(){
   const a=Math.max(0,1-f.t/(f.life||.8));ctx.globalAlpha=a;
   if(f.k==='p'){ctx.fillStyle=f.col;ctx.fillRect(f.x*TILE-S,MT+f.y*TILE-S,S*2,S*2)}
   else if(f.k==='slash'){const X=f.x*TILE,Y=MT+f.y*TILE,L=TILE*.45,k=Math.min(1,f.t/.12);ctx.fillStyle='#fff';pLine(X-L*f.face,Y-L,X-L*f.face+(2*L*f.face)*k,Y-L+2*L*k,S*2)}
+  else if(f.k==='iceSpikes'){drawFrostSpikes(f,S)}
   else if(f.k==='claw'){const X=f.x*TILE,Y=MT+f.y*TILE,L=TILE*.3,k=Math.min(1,f.t/.1);ctx.fillStyle='#fff';for(let i=-1;i<=1;i++)pLine(X+i*S*3-L*.6,Y-L,X+i*S*3-L*.6+L*1.2*k,Y-L+L*2*k,S)}
   else if(f.k==='ring'){const k=f.t/(f.life||.6),rr=f.r*TILE*(.25+.75*k),cx=f.x*TILE,cy=MT+(f.y+.3)*TILE;ctx.fillStyle=f.col;ctx.globalAlpha=Math.max(0,1-k)*.18;pEll(cx,cy,rr,rr*.45,0);ctx.globalAlpha=Math.max(0,1-k);pEll(cx,cy,rr,rr*.45,S*2)}
   else if(f.k==='loot'){if(f.t<0)continue;const im=matImg(f.m),t=f.t;let px2=f.x,py=f.y,al=1;
@@ -8272,8 +8619,84 @@ function frame(now){
  else if(mode==='intro')introTick(dt);
  requestAnimationFrame(frame);
 }
+const frostDemoConfigs=R3.map((r,i)=>({region:i,foes:r.boss,compare:bossRef[i]}));
+frostDemoConfigs.push({region:3,foes:[['iceSnowman',6,2]],compare:'wisp'});
+let frostDemoIndex=0,frostDemoThreat=1,frostGalleryAnimation=0;
+function openFrostGallery(){
+ const t=frostText, selector=$('frostEncounter'), threat=$('frostThreat'), panel=$('frostLab');
+ save.run=null;
+ persist();
+ openMenu();
+ $('frostLabTitle').textContent=WORLDS.r3.name;
+ $('frostLabExit').textContent=t('Voltar ao jogo','Volver al juego','Back to game');
+ $('frostLabIntro').textContent=t('Compare os sprites em escala de combate e teste cada encontro.','Compara los sprites a escala de combate y prueba cada encuentro.','Compare the sprites at combat scale and try each encounter.');
+ $('frostEncounterLabel').textContent=t('Encontro','Encuentro','Encounter');
+ $('frostThreatLabel').textContent=t('Ameaça','Amenaza','Threat');
+ $('frostTry').textContent=t('Testar na arena','Probar en la arena','Try in the arena');
+ selector.innerHTML=frostDemoConfigs.map(({foes,region},i)=>`<option value="${i}">${i<8?esc(R3[region].name)+' · ':''}${esc(MONS[foes[0][0]].name)}</option>`).join('');
+ selector.value=String(frostDemoIndex);
+ threat.value=String(frostDemoThreat);
+ const canvas=$('frostCompareBoard'), g=canvas.getContext('2d'), reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
+ let terrain=null,keys=[];
+ function draw(time){
+  if(panel.hidden)return;
+  const frame=reduced?'i':Math.floor(time/170)%2?'a':'b';
+  g.imageSmoothingEnabled=false;
+  for(const [i,k] of keys.entries()){
+   const img=IMG[k][frame],s=2*Math.round(2*(MONS[k].scale||1))/2*(ART[k].ps||1),x=75+i*150,y=92-(MONS[k].fly?13:0);
+   const w=Math.round(img.width*s),h=Math.round(img.height*s);
+   g.drawImage(terrain,36,92,75,56,i*150,0,150,111);
+   g.fillStyle='#0a121b77';g.fillRect(Math.round(x-w*.32),92,Math.round(w*.64),3);
+   g.drawImage(img,x-Math.floor(w/2),y-h,w,h);
+  }
+  if(!reduced)frostGalleryAnimation=requestAnimationFrame(draw);
+ }
+ function refresh(){
+  frostDemoIndex=Number(selector.value);
+  const {region,foes,compare}=frostDemoConfigs[frostDemoIndex],k=foes[0][0];
+  keys=[compare,k];terrain=bakeTerrain(R3[region].ter);
+  const before=MONS[compare].name,after=MONS[k].name;
+  $('frostOldName').textContent=before;
+  $('frostNewName').textContent=after;
+  $('frostMechanic').textContent=BOSSM[k]?.txt||MONS[k].note;
+  canvas.setAttribute('aria-label',before+' / '+after);
+  if(reduced)draw(0);
+ }
+ panel.hidden=false;
+ selector.onchange=refresh;
+ $('frostTry').onclick=()=>startFrostEncounter(frostDemoIndex,Number(threat.value));
+ refresh();
+ if(!reduced){cancelAnimationFrame(frostGalleryAnimation);frostGalleryAnimation=requestAnimationFrame(draw)}
+}
+function startFrostEncounter(index,threat){
+ const {region,foes}=frostDemoConfigs[index],type=index<8?'boss':'fight';
+ frostDemoIndex=index;frostDemoThreat=threat;
+ $('frostLab').hidden=true;
+ cancelAnimationFrame(frostGalleryAnimation);
+ setWorld('r3');
+ save.auto='off';curThreat=threat;
+ for(const h of save.roster.slice(0,4)){
+  h.xp=XP_AT[4];h.rar=1;
+  h.eq={w:{k:'w4',up:1},a:{k:'a4',up:1}};
+ }
+ const team=save.roster.slice(0,4).map(h=>h.id),hp=Object.fromEntries(team.map(id=>[id,maxHp(hero(id))]));
+ save.run={w:'r3',r:region,t:threat,map:[[{lane:1,type,next:[]}]],at:null,team,hp,down:{},gold:0,place:{},cur:{f:0,i:0,type,foes}};
+ openBattle();
+ $('back').textContent=frostText('Voltar','Volver','Back');
+}
+function finishFrostEncounter(win){
+ modal({
+  title:timedOut?TX('Tempo esgotado'):TX(win?'Vitória!':'Derrota'),
+  lose:!win,
+  actions:[
+   {label:frostText('Repetir','Repetir','Retry'),go:true,fn:()=>startFrostEncounter(frostDemoIndex,frostDemoThreat)},
+   {label:frostText('Escolher encontro','Elegir encuentro','Choose encounter'),fn:openFrostGallery}
+  ]
+ });
+}
 applyStatic();
 if(save.run){openRun()}else{openMenu()}
+if(window.riftFrostDemo)openFrostGallery();
 if(new URLSearchParams(location.search).get('village')==='1'){const v=new URLSearchParams(location.search).get('skin');if(Object.hasOwn(LOT3_THEMES,v))lot3PreviewTheme=v;openMenu()}
 if(new URLSearchParams(location.search).get('r3')==='1'){setWorld('r3');toWorld()}
 if(new URLSearchParams(location.search).get('recruit')==='1'){setTimeout(openRecruitVisualPreview,600)}
