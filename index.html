@@ -5415,7 +5415,21 @@ function mk(team,k,c,r,mult){const d=MONS[k],m=mult||1;
  return{team,key:k,art:k,d,m,x:c+.5,y:r+.5,hp:Math.round(d.hp*m),max:Math.round(d.hp*m),atk:d.atk*m,def:d.def||0,aspd:1,cd:.2+Math.random()*.5,tgt:null,act:null,flash:0,kbx:0,kby:0,dead:0,face:-1,moving:false,ph:Math.random()*6}}
 function mkHero(h,c,r,hp){const d=HEROES[h.cls],l=lvlOf(h.xp),rr=rarOf(h);
  const gm=heroGem(h);return{team:'h',gem:gm,manaMul:gm&&gm.k==='ametista'?1+GEMS.ametista.v[gm.t-1]/100:1,key:h.cls,art:artK(h),hid:h.id,name:h.name,lvl:l,rar:rr,sk:skillMult(h),def:heroDef(h),aspd:spdMult(h),mana:0,maxMana:SKILLS[h.cls].mana,shield:0,d,x:c+.5,y:r+.5,hp:hp,max:maxHp(h),atk:heroAtk(h),cd:.2+Math.random()*.5,tgt:null,act:null,flash:0,kbx:0,kby:0,dead:0,face:1,moving:false,ph:Math.random()*6}}
-const foeMult=(r,f,t)=>REGIONS[r].mult*(1+.03*f)*(1+.3*((t||1)-1));
+const BALANCE={
+ vale:{7:{power:.89,bossHp:.90}},
+ r2:{
+  0:{power:.83,bossHp:.90},
+  1:{power:.87,poisonPuddles:2},
+  5:{power:.80,poisonPuddles:1},
+  7:{power:.90,bossHp:.85,poisonPuddles:1}
+ }
+};
+const regionBalance=r=>BALANCE[WORLD]?.[r];
+function introductoryScale(threat,scale=1){
+ if((threat||1)===1)return scale;
+ return threat===2?(1+scale)/2:1;
+}
+const foeMult=(r,f,t)=>REGIONS[r].mult*(1+.03*f)*(1+.3*((t||1)-1))*introductoryScale(t,regionBalance(r)?.power);
 const goldMult=t=>1+.3*((t||1)-1);
 const EMODS={enfurecido:{name:'Enfurecido',desc:'bate mais forte e fica furioso quando perde metade da vida'},blindado:{name:'Blindado',desc:'tem a defesa muito maior'},regenera:{name:'Regenera',desc:'recupera vida o tempo todo'},veloz:{name:'Veloz',desc:'ataca bem mais rápido'}};
 locObj(EMODS,['name','desc']);
@@ -5429,7 +5443,7 @@ BOSSM.ogreboss={slam:1,enrage:1,txt:'bate no chão onde houver heróis juntos e 
 BOSSM.dragon={slam:1,summon:['drake',2],enrage:1,th:[.5],txt:'cospe fogo onde houver heróis juntos, chama dragonetes e fica furioso na metade'};
 locObj(BOSSM,['txt']);
 function applyMod(u,mod){u.mod=mod;if(mod==='enfurecido')u.atk*=1.2;else if(mod==='blindado')u.def+=60;else if(mod==='veloz')u.aspd=1.45;else if(mod==='regenera')u.regen=.022}
-function foeUnits(foes,r,f,t){const m=foeMult(r,f,t);return foes.map(([k,c,rr,em,mod])=>{const u=mk('m',k,c,rr,m*(em||1));if(mod)applyMod(u,mod);if(MONS[k].boss&&BOSSM[k]){u.bm=Object.assign({th:[.66,.33],next:0,cd:4.5,rageAt:.5,rageX:1.3},BOSSM[k],{th:BOSSM[k].th||[.66,.33]});if(REGIONS[r]&&REGIONS[r].final&&t>=MAXT)hardBoss(u)}return u})}
+function foeUnits(foes,r,f,t){const m=foeMult(r,f,t);return foes.map(([k,c,rr,em,mod])=>{const u=mk('m',k,c,rr,m*(em||1));if(mod)applyMod(u,mod);if(MONS[k].boss&&BOSSM[k]){const scale=introductoryScale(t,regionBalance(r)?.bossHp);if(scale!==1)u.hp=u.max=Math.max(1,Math.round(u.max*scale));u.bm=Object.assign({th:[.66,.33],next:0,cd:4.5,rageAt:.5,rageX:1.3},BOSSM[k],{th:BOSSM[k].th||[.66,.33]});if(REGIONS[r]&&REGIONS[r].final&&t>=MAXT)hardBoss(u)}return u})}
 // chefe final na Ameaça máxima: mais vida, mais reforços, fúria mais cedo e mais forte, golpes mais frequentes
 function hardBoss(u){const b=u.bm;u.max=u.hp=Math.round(u.max*HB.hp);b.cd=HB.cd;b.cdR=HB.cdR;b.rageAt=HB.rageAt;b.rageX=HB.rageX;if(b.summon)b.th=HB.th;b.hard=1}
 const HB={hp:1.15,cd:3.6,cdR:5.5,rageAt:.7,rageX:1.4,th:[.75,.5,.25]};
@@ -5957,7 +5971,9 @@ function hazInit(R){haz=[];const P=REGIONS[R.r]||{},H=(R.cur&&R.cur.haz)||P.haz;
   for(let tries=0;out.length<n&&tries<60;tries++){const c=Math.floor(rnd()*COLS),r=1+Math.floor(rnd()*(ROWS-ZONE-1));
    if(out.some(p=>Math.abs(p[0]-c)<2&&Math.abs(p[1]-r)<2))continue;if((R.cur.foes||[]).some(f=>Math.abs(f[1]-c)<=1&&Math.abs(f[2]-r)<=1))continue;out.push([c,r])}
   R.cur.hazP=out.map(([c,r])=>({k:H.k||'poison',x:c+.5,y:r+.5,r:.62}))}
- haz=R.cur.hazP.map(p=>Object.assign({},p))}
+ const poisonCap=(R.t||1)===1&&!R.cur.haz&&H.k==='poison'?regionBalance(R.r)?.poisonPuddles:undefined;
+ const puddles=poisonCap===undefined?R.cur.hazP:R.cur.hazP.slice(0,poisonCap);
+ haz=puddles.map(p=>Object.assign({},p))}
 function hazTick(dt){if(!haz.length)return;if(haz.some(h=>h.tmp)){for(const h of haz)if(h.tmp)h.tmp-=dt;haz=haz.filter(h=>!h.tmp||h.tmp>0)}for(const u of units){if(u.dead||u.d.fly)continue;
  for(const h of haz)if(Math.hypot((u.x-h.x)/1.1,(u.y-h.y)*1.6)<h.r){if(h.k==='poison')stApply(u,'poison',{t:3});else if(h.k==='ice')u.slow=Math.max(u.slow||0,1.5);else stApply(u,h.k,{t:2});break}}}
 let HAZFX='a';
