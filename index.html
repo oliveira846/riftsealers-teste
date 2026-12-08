@@ -5612,7 +5612,9 @@ function autoPlace(ids,clsOf){
  const F=ROWS-ZONE,B=ROWS-1,front=[[3,F],[2,F],[4,F],[1,F],[5,F]],back=[[3,B],[2,B],[4,B],[1,B],[5,B],[0,B]];
  melee.sort((a,b)=>(clsOf(a)==='knight'?0:1)-(clsOf(b)==='knight'?0:1)).forEach((id,i)=>out[id]=front[i]);
  ranged.forEach((id,i)=>out[id]=back[i]);return out}
-function openBattle(){if(typeof autoFight==='function'){renderAutoBtns();setTimeout(autoFight,300)}setTimeout(()=>{const R=RUN();if(!R||!R.cur)return;if(R.cur.type==='boss'&&R.cur.foes.some(f=>BOSSM[f[0]]&&BOSSM[f[0]].slam))tut('slam');else tut('prep')},450);
+function openBattle(){if(typeof autoFight==='function'){renderAutoBtns();setTimeout(autoFight,300)}setTimeout(()=>{const R=RUN();if(mode!=='prep'||!R?.cur)return;
+  if(R.cur.type==='boss'&&R.cur.foes.some(f=>BOSSM[f[0]]?.spikes))tut('iceSpikes');
+  else if(R.cur.type==='boss'&&R.cur.foes.some(f=>BOSSM[f[0]]?.slam))tut('slam');else tut('prep')},450);
  checkSprites();const R=RUN();music(R.cur.type==='boss'?(REGIONS[R.r].final?'final':'boss'):'battle');if(R.cur.type==='boss')setTimeout(()=>sfx('bossin'),300);mode='prep';bSeen(R.cur.foes.map(f=>f[0]));sel=null;show('prep');$('prep').classList.remove('battling');$('speed').hidden=true;
  place={};const al=aliveTeam();
  for(const id of al)if(R.place[id]&&inZone(R.place[id][0],R.place[id][1]))place[id]=R.place[id];
@@ -7515,9 +7517,14 @@ const TUT={
  village3:{t:'#mGems',txt:'Na Joalheria você compra joias de efeito: queimadura, gelo, roubo de vida, golpe duplo ou mana. Cada herói usa uma. Boa sorte, Guarda!'},
  slam:{t:'#board',always:1,txt:'Cuidado com este chefe: ele golpeia o chão onde os heróis estão juntos. Deixe espaço entre eles.'}
 };
+TUT.iceSpikes={t:'#board',always:1,txt:choiceText(
+ 'O Lich marca o chão sob os atacantes à distância antes de erguer estacas de gelo. Separe os heróis da retaguarda.',
+ 'El Liche marca el suelo bajo los atacantes a distancia antes de alzar estacas de hielo. Separa a los héroes de la retaguardia.',
+ 'The Lich marks the ground under ranged attackers before raising ice spikes. Spread out your back line.')};
 let tutCur=null,tutTimer=null;
 function tutOn(){return save&&save.tut&&save.tut.on}
 function tut(id){
+ if(window.riftFrostDemo)return;
  const d=TUT[id];if(!d||!save)return;
  if(d.always){save.tips=save.tips||{};if(save.tips[id])return}else if(!tutOn()||save.tut[id])return;
  if(tutCur&&tutCur.id===id)return;
@@ -8627,6 +8634,8 @@ function openFrostGallery(){
  save.run=null;
  persist();
  openMenu();
+ $('menuView').inert=true;
+ $('bnav').inert=true;
  $('frostLabTitle').textContent=WORLDS.r3.name;
  $('frostLabExit').textContent=t('Voltar ao jogo','Volver al juego','Back to game');
  $('frostLabIntro').textContent=t('Compare os sprites em escala de combate e teste cada encontro.','Compara los sprites a escala de combate y prueba cada encuentro.','Compare the sprites at combat scale and try each encounter.');
@@ -8669,18 +8678,22 @@ function openFrostGallery(){
  if(!reduced){cancelAnimationFrame(frostGalleryAnimation);frostGalleryAnimation=requestAnimationFrame(draw)}
 }
 function startFrostEncounter(index,threat){
- const {region,foes}=frostDemoConfigs[index],type=index<8?'boss':'fight';
+ const {region}=frostDemoConfigs[index],type=index<8?'boss':'fight';
  frostDemoIndex=index;frostDemoThreat=threat;
  $('frostLab').hidden=true;
+ $('menuView').inert=false;
+ $('bnav').inert=false;
  cancelAnimationFrame(frostGalleryAnimation);
  setWorld('r3');
  save.auto='off';curThreat=threat;
+ const f=type==='boss'?genMap(region).length-1:0;
+ const foes=type==='boss'?genFoes(region,f,type):[['iceSnowman',3,1,1]];
  for(const h of save.roster.slice(0,4)){
   h.xp=XP_AT[4];h.rar=1;
-  h.eq={w:{k:'w4',up:1},a:{k:'a4',up:1}};
+  h.eq={w:{k:'w7',up:1},a:{k:'a7',up:1}};
  }
  const team=save.roster.slice(0,4).map(h=>h.id),hp=Object.fromEntries(team.map(id=>[id,maxHp(hero(id))]));
- save.run={w:'r3',r:region,t:threat,map:[[{lane:1,type,next:[]}]],at:null,team,hp,down:{},gold:0,place:{},cur:{f:0,i:0,type,foes}};
+ save.run={w:'r3',r:region,t:threat,map:[[{lane:1,type,next:[]}]],at:null,team,hp,down:{},gold:0,place:{},cur:{f,i:0,type,foes}};
  openBattle();
  $('back').textContent=frostText('Voltar','Volver','Back');
 }
