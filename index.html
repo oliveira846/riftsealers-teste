@@ -1052,6 +1052,9 @@ html body .lot3FxPreview i:nth-child(2){width:13px;height:13px;background:var(--
 html body .lot3FxPreview i:nth-child(3){width:43px;height:43px;animation-delay:.5s;opacity:.6}
 @keyframes lot3Pulse{50%{transform:rotate(45deg) scale(.8);opacity:.55}}
 @media(prefers-reduced-motion:reduce){html body .lot3FxPreview i{animation:none}}
+html[data-world=r3] body #world{background-color:#243b4e!important;background-image:repeating-linear-gradient(132deg,transparent 0 26px,#698b9c22 26px 30px,transparent 30px 54px),linear-gradient(#1e3447,#415b70)!important}
+html[data-world=r3] body #runmap{background-color:#243c50!important;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180' viewBox='0 0 180 180' shape-rendering='crispEdges'%3E%3Cpath fill='%23243c50' d='M0 0h180v180H0z'/%3E%3Cpath fill='%23354e63' d='M0 16l48 14 36-12 50 17 46-13v27l-44 14-50-18-39 13L0 44zM0 111l41-12 38 14 51-18 50 12v35l-50-12-45 16-44-9L0 147z'/%3E%3Cpath fill='%23678da4' d='M0 56l42 8 35-12 8 6-42 13-43-8zM124 0l5 29-17 26 24 39-8 20 28 33-6 33h-5l5-31-28-34 7-21-24-39 17-26-5-29z'/%3E%3Cpath fill='%23adcad8' d='M10 34l8-20 8 20zm37 95l10-24 10 24zm102-63l9-23 9 23zm-47 87l7-18 7 18z'/%3E%3Cpath fill='%23213246' d='M8 35h20v5H8zm37 95h24v5H45zm102-63h22v5h-22zm-46 87h18v5h-18z'/%3E%3C/svg%3E")!important;background-size:360px 360px!important}
+html[data-world=r3] body #runmap .rn::before{background:linear-gradient(135deg,#37586d,#132a3b 65%)}
 </style></head>
 <body>
 <div class="app">
@@ -4815,7 +4818,7 @@ function THR(w){const p=WP(w);return p.threat=p.threat||{}}
 function worldReady(w){return !!(WORLDS[w]&&WORLDS[w].places)}
 function worldDone(w){return worldReady(w)&&WORLDS[w].places.some((g,r)=>g.final&&CLR(w)[r])}
 function worldOpen(w){const W=WORLDS[w];return worldReady(w)&&(!W.after||worldDone(W.after))}
-function setWorld(w){if(!worldReady(w))w='vale';WORLD=w;REGIONS=WORLDS[w].places;THEME=(typeof WTHEME!=='undefined'&&WTHEME[w])||null}
+function setWorld(w){if(!worldReady(w))w='vale';WORLD=w;REGIONS=WORLDS[w].places;THEME=(typeof WTHEME!=='undefined'&&WTHEME[w])||null;document.documentElement.dataset.world=w}
 const runPlace=R=>(WORLDS[(R&&R.w)||'vale'].places||VALE)[R.r];for(const k in NAMES)NAMES[k]=NAMES[k].map(n=>TX(n));
 const COLS=7,ROWS=9,ZONE=3,TEAM=4,CAP_START=6,CAP_MAX=16;
 const ROOM_COST=[150,250,400,600,850,1150,1500,1900,2400,3000];
@@ -4863,7 +4866,7 @@ const skillMult=h=>RAR[rarOf(h)].skill;
 const aps=h=>dec((spdMult(h)/HEROES[h.cls].cd).toFixed(2));
 const defPct=d=>Math.round(d/(d+100)*100);
 function statsLine(h){return `<small class="stats"><span>${TX('Vida')} <b>${maxHp(h)}</b></span><span>${TX('Ataque')} <b>${Math.round(heroAtk(h))}</b></span><span>${TX('Defesa')} <b>${heroDef(h)}</b></span><span title="${TX('Ataques por segundo')}">${TX('Vel.')} <b>${aps(h)}/s</b></span></small>`}
-const regionOpen=r=>r===0||!!CLR()[r-1];
+const regionOpen=r=>worldOpen(WORLD)&&(r===0||!!CLR()[r-1]);
 const rnd=a=>a[Math.floor(Math.random()*a.length)];
 function pickW(list){const t=list.reduce((a,x)=>a+x[1],0);let v=Math.random()*t;for(const x of list){v-=x[1];if(v<=0)return x[0]}return list[0][0]}
 function freshName(cls){const used=new Set(save?save.roster.map(h=>h.name):[]);const free=NAMES[cls].filter(n=>!used.has(n));return free.length?rnd(free):rnd(NAMES[cls])+' '+(2+Math.floor(Math.random()*8))}
@@ -4956,7 +4959,7 @@ function renderWorld(){
 // mantém as plaquinhas dos lugares dentro do mapa
 function fitPlates(){const box=$('world');if(!box)return;const B=box.getBoundingClientRect();box.querySelectorAll('.region .plate').forEach(p=>{p.style.transform='';const r=p.getBoundingClientRect();let dx=0;if(r.left<B.left+6)dx=B.left+6-r.left;else if(r.right>B.right-6)dx=B.right-6-r.right;if(dx)p.style.transform=`translateX(${Math.round(dx)}px)`})}
 $('world').addEventListener('click',e=>{const b=e.target.closest('.region');if(!b)return;const r=+b.dataset.r;
- if(!regionOpen(r)){b.querySelector('small').textContent=TX('Vença o chefe de {r}',{r:REGIONS[r-1].name});fitPlates();return}
+ if(WORLD==='r3'&&!worldOpen('r3')){mToast(choiceText('Liberte o Pântano primeiro.','Libera el Pantano primero.','Liberate the Swamp first.'));return}if(!regionOpen(r)){b.querySelector('small').textContent=TX('Vença o chefe de {r}',{r:REGIONS[r-1].name});fitPlates();return}
  openParty(r)});
 function renderCycle(){$('cycle').innerHTML=CLASSES.map(k=>`<div><img src="${ICON2[k]}" alt="" style="image-rendering:pixelated;flex:none"><span><b>${HEROES[k].name}</b><br><span class="up">▲ ${TYPES[STRONG[k]]}</span><br><span class="dn">▼ ${TYPES[WEAK[k]]}</span></span></div>`).join('')}
 renderCycle();
@@ -5005,7 +5008,7 @@ function sizeMenu(){const v=$('menuView'),W=v.clientWidth||innerWidth||360,top=(
  document.querySelectorAll('#menuView .hl').forEach(b=>{let x=+b.dataset.x*s+ox;b.style.left=x+'px';b.style.top=(+b.dataset.y*s+oy)+'px';const r=b.getBoundingClientRect(),vr=v.getBoundingClientRect();if(r.width){if(r.right>vr.right-4)x-=r.right-(vr.right-4);else if(r.left<vr.left+4)x+=vr.left+4-r.left;b.style.left=x+'px'}});
  // atalhos laterais (Fada, Conquistas, Bestiário): coluna no canto direito, logo abaixo do topo, com espaço entre eles
  const row=[...document.querySelectorAll('#menuView .hl.side')].filter(b=>!b.hidden),span=Math.min(W-16,460);row.forEach((b,i)=>{b.style.left=(W/2-span/2+span*(i+.5)/row.length)+'px';b.style.top=(top+28)+'px';b.style.width=Math.floor(span/row.length-6)+'px'})}
-function drawMenu(){const theme=lot3ThemeActive();drawHub(mcv,T,save.roster.slice(0,4).map(h=>artK(h)),theme);lot3Decor(mcv,theme,T);lot2DrawVillage(mcv)}
+function drawMenu(){const theme=lot3ThemeActive();drawHub(mcv,T,[],theme);lot3Decor(mcv,theme,T);lot2DrawVillage(mcv);lot4DrawVillageHeroes(mcv,T,save.roster.slice(0,4).map(h=>artK(h)))}
 $('mGems').addEventListener('click',openGems);
 $('mIntro').addEventListener('click',()=>playIntro(openMenu));
 $('mSet').addEventListener('click',e=>{e.stopPropagation();$('mSettings').hidden=!$('mSettings').hidden});
@@ -5147,7 +5150,7 @@ $('barracks').addEventListener('click',innClick);$('heroDetail').addEventListene
 /* ---------- ESCOLHA DA EQUIPE ---------- */
 let partySel=[],curThreat=1;
 $('thDn').addEventListener('click',()=>{curThreat=Math.max(1,curThreat-1);renderParty()});$('thUp').addEventListener('click',()=>{curThreat=Math.min(THR()[curRegion]||1,curThreat+1);renderParty()});
-function openParty(r){setTimeout(()=>tut('party'),300);
+function openParty(r){if(WORLD==='r3'&&!worldOpen('r3'))return;setTimeout(()=>tut('party'),300);
  music('map');
  curRegion=r;
  if(save.run){modal({title:TX('Expedição em andamento'),html:TX('Você já está numa expedição em {r}.',{r:runPlace(save.run).name}),actions:[{label:TX('Continuar expedição'),go:true,fn:openRun},{label:TX('Voltar')}]});return}
@@ -5289,6 +5292,7 @@ function gemReward(t){const k=rnd(Object.keys(GEMS)),inv=INV(),key=k+':'+t;inv[k
 const say=(title,html,lose)=>modal({title,html,lose,actions:[{label:TX('Seguir viagem'),go:true,fn:openRun}]});
 const cname=o=>`<b>${esc(o.name)}</b>`;
 function event(f){
+ if(WORLD==='r3'){mtrack('event');lot4Event(f);if(typeof autoEvent==='function')autoEvent();return}
  const R=RUN(),r=R.r,ev=window.__forceEv||(WORLD!=='vale'?pickW([['senhora',8],['musico',(save.met&&save.met.bard)?2:7],['druida',r===6?(save.met&&save.met.druid?6:40):0],['coveiro',4],['ferreiro',6],['santuario',6],['cogumelos',5],['cacadora',3],['perdido',8],['mercenario',9],['aprendiz',7],['peregrina',5],['jaula',8],['ponte',9],['fonte',8],['altar',6],['viajante',7],['bau',8],['copos',7],['cartas',6],['runas',6]]):pickW([['coveiro',r>=4?10:3],['ferreiro',6],['bardo',6],['santuario',6],['caravana',7],['cogumelos',r<=1||r===3?7:2],['ovo',r>=5?9:0],['fantasma',r>=4?9:0],['cacadora',r>=5?8:3],['refugiados',5],['perdido',8],['mercenario',10],['aprendiz',7],['peregrina',7],['jaula',8],['ponte',9],['fonte',7],['altar',6],['viajante',6],['bau',8],['copos',8],['cartas',7],['runas',6]]));
  mtrack('event');if(typeof autoEvent==='function')autoEvent();
  if(WORLD!=='vale'&&eventR2(ev)!==false)return;
@@ -5733,7 +5737,7 @@ function endRunFinal(victory,goldFrac){
 
 /* ---------- RECRUTAMENTO E FUSÃO ---------- */
 let offers=[],recruitCtx=null;
-function rarOdds(ctx){const e=ctx.region+(WORLD==='vale'?0:4)+.6*((ctx.threat||1)-1);return[Math.max(15,70-5*e),24+2*e,5+2.4*e,.6+.4*e]}
+function rarOdds(ctx){const e=ctx.region+(WORLD==='vale'?0:WORLD==='r2'?4:8)+.6*((ctx.threat||1)-1);return[Math.max(15,70-5*e),24+2*e,5+2.4*e,.6+.4*e]}
 function rollOffers(ctx){const out=[],od=rarOdds(ctx);for(let i=0;i<3;i++){const cls=rnd(CLASSES);const two=ctx.source==='boss'&&Math.random()<.1+.04*ctx.region+.03*((ctx.threat||1)-1);out.push({cls,xp:two?2:1,rar:pickW(od.map((w,j)=>[j,w]))})}return out}
 const pct=v=>dec(v.toFixed(2))+'%';
 function openRecruit(ctx){if(ctx&&ctx.source==='boss')setTimeout(()=>tut('recruit'),400);music('map');recruitCtx=Object.assign({rerolled:false},ctx);offers=ctx.offers||rollOffers(ctx);mode='recruit';show('recruitView');
@@ -5955,11 +5959,11 @@ function hazInit(R){haz=[];const P=REGIONS[R.r]||{},H=(R.cur&&R.cur.haz)||P.haz;
   R.cur.hazP=out.map(([c,r])=>({k:H.k||'poison',x:c+.5,y:r+.5,r:.62}))}
  haz=R.cur.hazP.map(p=>Object.assign({},p))}
 function hazTick(dt){if(!haz.length)return;if(haz.some(h=>h.tmp)){for(const h of haz)if(h.tmp)h.tmp-=dt;haz=haz.filter(h=>!h.tmp||h.tmp>0)}for(const u of units){if(u.dead||u.d.fly)continue;
- for(const h of haz)if(Math.hypot((u.x-h.x)/1.1,(u.y-h.y)*1.6)<h.r){if(h.k==='poison')stApply(u,'poison',{t:3});else stApply(u,h.k,{t:2});break}}}
+ for(const h of haz)if(Math.hypot((u.x-h.x)/1.1,(u.y-h.y)*1.6)<h.r){if(h.k==='poison')stApply(u,'poison',{t:3});else if(h.k==='ice')u.slow=Math.max(u.slow||0,1.5);else stApply(u,h.k,{t:2});break}}}
 let HAZFX='a';
 function drawHaz(){if(!haz.length)return;const S=LOS;
  for(const h of haz){if(h.tmp&&h.tmp<1)ctx.globalAlpha=Math.max(0,h.tmp);const cx=h.x*TILE,cy=MT+(h.y+.12)*TILE,rx=h.r*TILE*1.05,ry=rx*.48;
-  const C=HAZFX==='a'?['#1f4a12','#4f9a26','#8ee04a','#d8ff9a']:['#1a0f22','#3b2a4a','#6a8a2a','#b6e05a'];
+  const C=h.k==='ice'?['#284f70','#487e9f','#8ad4ef','#e4f9ff']:HAZFX==='a'?['#1f4a12','#4f9a26','#8ee04a','#d8ff9a']:['#1a0f22','#3b2a4a','#6a8a2a','#b6e05a'];
   ctx.fillStyle=C[0];pEll(cx,cy,rx+S,ry+S,0);ctx.fillStyle=C[1];pEll(cx,cy,rx,ry,0);ctx.fillStyle=C[2];pEll(cx-rx*.18,cy-ry*.15,rx*.62,ry*.55,0);
   ctx.fillStyle=C[3];ctx.fillRect(Math.round(cx-rx*.45),Math.round(cy-ry*.45),S*2,S);ctx.fillRect(Math.round(cx+rx*.1),Math.round(cy-ry*.25),S,S);
   // bolhas que sobem e estouram
@@ -6394,7 +6398,7 @@ $('mVisual').addEventListener('click',lot3VillageMenu);
 function lot3Decor(c,id,t){const g=c.getContext('2d'),p=(x,y,w,h,col)=>{g.fillStyle=col;g.fillRect(x,y,w,h)};const palette=LOT3_THEMES[id].swatch;
   for(const [x,y] of [[12,96],[155,83],[20,201],[161,203],[20,316],[159,316]]){p(x,y,8,3,'#141a17');p(x+1,y-3,6,5,palette[0]);p(x+2,y-5,4,3,palette[2]);p(x+3,y-5,1,1,palette[3]);}
   if(id==='autumn'){for(let i=0;i<30;i++){let x=(i*31+17)%HW,y=42+(i*43)%270;if(Math.abs(x-90)>13)p(x,y,2,1,i%2?'#c59a4b':'#a85431')}}
-  if(id==='moon'){for(let i=0;i<14;i++){let x=(i*37+13)%HW,y=45+(i*41)%254;if(Math.abs(x-90)>18){p(x,y,1,2,'#75c1cf');p(x-1,y+1,3,1,'#97ddf1');}}}
+  if(id==='moon'||id==='winter'){for(let i=0;i<14;i++){let x=(i*37+13)%HW,y=45+(i*41)%254;if(Math.abs(x-90)>18){p(x,y,1,2,'#75c1cf');p(x-1,y+1,3,1,'#97ddf1');}}}
 }
 
 function bBackfill(){if(!save)return;const B=BEST();if(!save.bestInit){for(const k of BKEYS)if(bRegions(k).some(i=>save.cleared&&save.cleared[i])){B[k]=B[k]||{};B[k].s=1}save.bestInit=1}if(!save.bestR2Init&&worldReady('r2')){const cleared=CLR('r2'),places=WORLDS.r2.places;for(const k of BKEYS)if(places.some((R,i)=>cleared[i]&&((R.pool||[]).some(p=>p[0]===k)||R.elite===k||(R.boss||[]).some(b=>b[0]===k)))){B[k]=B[k]||{};B[k].s=1}save.bestR2Init=1}persist()}
@@ -6463,7 +6467,7 @@ const LORE=[
   {act:[['dragon',90,2,0,1,1]],fx:'rift',txt:'Cada vez que a Fenda pulsa, ele sente dor. E a dor vira fúria.'},
   {act:[['knight',56,14,0],['mage',80,18,0],['archer',104,18,1],['cleric',128,14,1]],fx:'rift',txt:'Derrotá-lo não é vingança. É libertá-lo. E do outro lado da Fenda, algo espera que a Guarda falhe.'}]];
 const GOLDC={};function goldImg(k){if(GOLDC[k])return GOLDC[k];const src=IMG[k].i,c=document.createElement('canvas');c.width=src.width;c.height=src.height;const x=c.getContext('2d',{willReadFrequently:true});x.drawImage(src,0,0);x.globalCompositeOperation='source-atop';x.globalAlpha=.55;x.fillStyle='#ffc840';x.fillRect(0,0,c.width,c.height);return GOLDC[k]=c}
-const LOREW=w=>w==='vale'||typeof LORE2==='undefined'?LORE:LORE2,LKEY=(r,w)=>(w||WORLD)==='vale'?r:(w||WORLD)+':'+r;
+const LOREW=w=>w==='r3'?LORE3:w==='vale'||typeof LORE2==='undefined'?LORE:LORE2,LKEY=(r,w)=>(w||WORLD)==='vale'?r:(w||WORLD)+':'+r;
 const LSEQ=(r,w)=>LOREW(w||WORLD)[r].map(s=>Object.assign({k:'lore'},s,{r:s.bg!=null?s.bg:r},(w||WORLD)!=='vale'?{nm:WORLDS[w||WORLD].places[r].name}:{}));
 const loreSeen=()=>save.lore&&typeof save.lore==='object'&&!Array.isArray(save.lore)?save.lore:(save.lore={});
 function playLore(r,done,w){w=w||WORLD;playIntro(()=>{loreSeen()[LKEY(r,w)]=1;persist();done&&done()},LSEQ(r,w))}
@@ -6546,7 +6550,7 @@ function addLoreNode(floors,r){if(!save||!save.roster||loreSeen()[LKEY(r)]||!LOR
 /* Crônicas: rever as histórias já vistas, no mapa do reino */
 function openChron(){const S=loreSeen();
  const row=(R,r,w)=>S[LKEY(r,w)]?`<button data-chron="${r}" data-cw="${w}"><span><b>${R.name}</b><br><small>${TX('{n} cenas',{n:LOREW(w)[r].length})}</small></span><span>▶</span></button>`:`<button disabled><span><b>???</b><br><small>${TX('Encontre o bloco de história nesta região')}</small></span><span>🔒</span></button>`;
- const rows=VALE.map((R,r)=>row(R,r,'vale')).join('')+(worldOpen('r2')?`<p class="mute" style="margin:10px 0 4px"><b>${TX('O Pântano')}</b></p>`+WORLDS.r2.places.map((R,r)=>row(R,r,'r2')).join(''):'');
+ const rows=(worldOpen('r3')?`<p class="mute"><b>${WORLDS.r3.name}</b></p>`+WORLDS.r3.places.map((R,r)=>row(R,r,'r3')).join(''):'')+VALE.map((R,r)=>row(R,r,'vale')).join('')+(worldOpen('r2')?`<p class="mute" style="margin:10px 0 4px"><b>${TX('O Pântano')}</b></p>`+WORLDS.r2.places.map((R,r)=>row(R,r,'r2')).join(''):'');
  modal({title:TX('Crônicas do Vale'),html:`<p class="mute">${TX('As histórias que a Guarda já descobriu. Cada região guarda um bloco de história na trilha.')}</p><div class="chlist">${rows}</div>`,actions:[{label:TX('Fechar')}]})}
 $('wChron').addEventListener('click',openChron);
 document.addEventListener('click',e=>{const b=e.target.closest('[data-chron]');if(!b)return;$('modal').hidden=true;playLore(+b.dataset.chron,toWorld,b.dataset.cw||'vale')});
@@ -6638,7 +6642,7 @@ function openMats(){const inv=MATS_INV(),seen=save.best||{};
   return `<div class="mreg"><b>${R.name}</b><div class="mrl">${ms.map(m=>{const n=inv[m]||0,src=Object.keys(MON_MAT).filter(k=>MON_MAT[k]===m&&MONS[k]&&seen[k]&&seen[k].s).map(k=>MONS[k].name);
    return `<span class="mmat${n?'':' zero'}">${matSvg(m,2)}<span><b>${MATS[m].name}</b><small>${src.length?TX('Deixado por: {m}',{m:src.join(', ')}):TX('Monstro ainda não visto')}</small></span><i>${n}</i></span>`}).join('')}</div></div>`}).join('');
  modal({title:TX('Seus materiais'),html:`<div class="mregs">${html}</div>`,actions:[{label:TX('Fechar'),go:true}]})}
-document.addEventListener('click',e=>{if(e.target.closest('#matBtn'))openMats()});
+document.addEventListener('click',e=>{if(e.target.closest('#matBtn'))lot4Materials()});
 
 /* ---------- DADO ANIMADO + MINIGAMES DA TRILHA ---------- */
 /* ----- dado d20 em pixel art: é jogado, gira, quica e para ----- */
@@ -6820,7 +6824,7 @@ function globeLand(){if(GLAND)return GLAND;
  blob(122,84,30,40,3,31);blob(134,58,14,12,3,32);
  blob(120,160,15,12,4,41);
  return GLAND=m}
-function drawGlobe(t){const c=$('globeCv');if(!c)return;const g=c.getContext('2d'),m=globeLand();let G2=false;try{G2=!!(save&&worldOpen('r2'))}catch(e){}
+function drawGlobe(t){const c=$('globeCv');if(!c)return;const g=c.getContext('2d'),m=globeLand();let G2=false,G3=false;try{G2=!!(save&&worldOpen('r2'));G3=!!(save&&worldOpen('r3'))}catch(e){}
  const img=g.createImageData(GW,GH),d=img.data;
  const put=(i,r,gg,b)=>{d[i*4]=r;d[i*4+1]=gg;d[i*4+2]=b;d[i*4+3]=255};
  for(let y=0;y<GH;y++)for(let x=0;x<GW;x++){const i=y*GW+x,k=m[i];
@@ -6836,10 +6840,11 @@ function drawGlobe(t){const c=$('globeCv');if(!c)return;const g=c.getContext('2d
    if(Math.hypot(x-40,y-152)<5)col=[46,86,140];
    put(i,...col)}
   else if(k===4){const r=Math.hypot(x-120,y-160);let col=n>.5?[40,28,52]:[58,40,72];if(r<5)col=[120,50,170];if(r<2.5)col=[230,140,255];put(i,...col)}
+  else if(k===3&&G3){let col=n>.65?[155,190,210]:n>.4?[100,145,170]:[68,103,134];if(n>.72)col=[226,245,250];put(i,...col)}
   else if(k===2&&G2){let col=n>.62?[30,52,34]:n>.4?[46,70,44]:[62,84,52];if(n>.7&&(x+y)%3===0)col=[40,64,72];const rr=Math.hypot(x-50,y-44);if(rr<5)col=[30,110,64];if(rr<2.5)col=[140,255,180];put(i,...col)}
   else{let col=n>.55?[60,70,62]:[78,86,74];put(i,...col)}}
  // névoa sobre as regiões desconhecidas e a ilha
- for(let y=0;y<GH;y++)for(let x=0;x<GW;x++){const i=y*GW+x,k=m[i];if(k!==2&&k!==3&&k!==4)continue;if(k===2&&G2)continue;
+ for(let y=0;y<GH;y++)for(let x=0;x<GW;x++){const i=y*GW+x,k=m[i];if(k!==2&&k!==3&&k!==4)continue;if((k===2&&G2)||(k===3&&G3))continue;
   const f=.5*hsh(Math.floor((x+t*2)/9),Math.floor(y/7),k*3)+.5*hsh(Math.floor((x-t*3)/6),Math.floor((y+3)/5),k*5);if(f>.3){const a=(k===4?.35:.42)+(f-.3)*.4,fc=k===4?[150,90,190]:[150,156,190];
    d[i*4]=d[i*4]*(1-a)+fc[0]*a;d[i*4+1]=d[i*4+1]*(1-a)+fc[1]*a;d[i*4+2]=d[i*4+2]*(1-a)+fc[2]*a}}
  g.putImageData(img,0,0);
@@ -6848,7 +6853,7 @@ function drawGlobe(t){const c=$('globeCv');if(!c)return;const g=c.getContext('2d
  const pulse=.5+.5*Math.sin(t*2);g.globalAlpha=.25+.25*pulse;g.fillStyle='#c070ff';g.beginPath();g.arc(120,160,10+2*pulse,0,7);g.fill();g.globalAlpha=1;
  // "?" em pixel sobre as regiões futuras
  const Q=['01110','10001','00010','00100','00000','00100'];
- for(const [cx,cy] of (G2?[[122,84]]:[[44,48],[122,84]]))for(let j=0;j<6;j++)for(let i=0;i<5;i++)if(Q[j][i]==='1'){g.fillStyle='#2a1a40';g.fillRect(cx-5+i*2+1,cy-6+j*2+1,2,2);g.fillStyle='#ffe08a';g.fillRect(cx-5+i*2,cy-6+j*2,2,2)}
+ for(const [cx,cy] of (G3?[]:G2?[[122,84]]:[[44,48],[122,84]]))for(let j=0;j<6;j++)for(let i=0;i<5;i++)if(Q[j][i]==='1'){g.fillStyle='#2a1a40';g.fillRect(cx-5+i*2+1,cy-6+j*2+1,2,2);g.fillStyle='#ffe08a';g.fillRect(cx-5+i*2,cy-6+j*2,2,2)}
 }
 function globeLoop(){if($('globeView').hidden){globeRAF=0;return}drawGlobe(performance.now()/1000);globeRAF=requestAnimationFrame(globeLoop)}
 function keysOf(){return(save&&save.keys)||{}}
@@ -7978,10 +7983,59 @@ const LORE2=[
  [{bg:7,head:1,act:[['lord',90,6,0,1,1]],fx:'rift',txt:'No centro do lago, a Fenda. E alguém esperando por eles.'}]];
 for(const L of LORE2)for(const s of L)s.txt=TX(s.txt);
 // ---------- chegada e vitória ----------
-function worldHook(){if(WORLD!=='r2'||!save)return;save.wseen=save.wseen||{};if(save.wseen.r2)return;save.wseen.r2=1;persist();
+function worldHook(){if(WORLD==='r3'&&save){if(!worldOpen('r3'))return;save.wseen=save.wseen||{};if(!save.wseen.r3){save.wseen.r3=1;persist();modal({title:WORLDS.r3.name,html:'<p>'+choiceText('A neve esconde a corrupção da terceira Fenda. Evite áreas congeladas: elas reduzem a velocidade.','La nieve oculta la corrupción de la tercera Grieta. Evita las zonas heladas: reducen la velocidad.','Snow hides the corruption of the third Rift. Avoid frozen patches: they reduce speed.')+'</p>',actions:[{label:TX('Seguir'),go:true}]})}return}if(WORLD!=='r2'||!save)return;save.wseen=save.wseen||{};if(save.wseen.r2)return;save.wseen.r2=1;persist();
  modal({title:TX('O Pântano'),html:`<p class="lore">${TX('Depois de dias de estrada, o caminho some debaixo da água parada. Dali em diante, só o pântano.')}</p><p class="lore">${TX('A Fenda corrompeu os moradores e os bichos do pântano, e os corrompidos estão atacando as cidades vizinhas.')}</p><p class="mute">${TX('No centro do lago há um rasgo verde-escuro, cercado de árvores mortas. A água em volta não reflete nada.')}</p>`,actions:[{label:TX('Seguir'),go:true}]})}
-function worldWin(r,t){openRecruit({source:'boss',region:r,threat:t});
+function worldWin(r,t){if(WORLD==='r3')return lot4WorldWin(r,t);openRecruit({source:'boss',region:r,threat:t});
  modal({title:TX('O Pântano está livre!'),html:`<p class="lore"><q>${TX('Obrigado... a vingança me consumia. Agora posso descansar.')}</q></p><p>${TX('O Senhor Pantanoso se desfaz em folhas, e a Fenda do pântano se fecha.')}</p><p class="lore">${choiceText('Fechamos a Fenda do Pântano. Uma terceira nos espera neste continente. Outras terras ainda guardam mistérios.','Cerramos la Grieta del Pantano. Una tercera nos espera en este continente. Otras tierras aún guardan misterios.','We sealed the Swamp Rift. A third awaits on this continent. Other lands still hold mysteries.')}</p><p class="mute">${TX('Continue nas Ameaças mais altas. Na Ameaça 5, o Senhor Pantanoso pode deixar cair a Chave de Raiz.')}</p>${lot3RewardNotice('r2')}`,actions:[{label:TX('Ver recrutas'),go:true}]})}
+// First-continent chapter 3: Terras Geladas. Experimental content and placeholder recolored sprites.
+const lot4T=choiceText;
+function lot4VillageWalk(t,i,n){const a=i/n*Math.PI*2+t*.25;return {x:Math.round(90+Math.cos(a)*29),y:Math.round(206+Math.sin(a)*9),left:Math.sin(a)>0,frame:Math.floor(t*8+i)%2?'a':'b'}}
+function lot4DrawVillageHeroes(c,t,heroes){const g=c.getContext('2d');g.imageSmoothingEnabled=false;const walkers=heroes.map((k,i)=>({...lot4VillageWalk(t,i,heroes.length),k})).sort((a,b)=>a.y-b.y);for(const w of walkers){const img=IMG[w.k]?.[w.frame]||IMG[w.k]?.i;if(!img)continue;const h=17,sw=Math.max(1,Math.round(img.width*h/img.height));g.fillStyle='#10101066';g.fillRect(w.x-Math.floor(sw/2),w.y,sw,2);g.save();g.translate(w.x,w.y);if(w.left)g.scale(-1,1);g.drawImage(img,-Math.round(sw/2),-h,sw,h);g.restore()}}
+const lot4Names={
+ frostWolf:['Lobo branco','Lobo blanco','White wolf'],iceBat:['Morcego de gelo','Murciélago de hielo','Ice bat'],iceGolem:['Sentinela glacial','Centinela glacial','Glacial sentinel'],iceWisp:['Espírito da neve','Espíritu de nieve','Snow spirit'],frostOgre:['Ogro da montanha','Ogro de montaña','Mountain ogre'],iceDrake:['Draconete gelado','Draco helado','Frost drake'],
+ frostAlpha:['Matriarca branca','Matriarca blanca','White matriarch'],iceVamp:['Asa da nevasca','Ala de ventisca','Blizzard wing'],iceCrystal:['Colosso de gelo','Coloso de hielo','Ice colossus'],iceWarden:['Guardião do lago','Guardián del lago','Lake warden'],frostChief:['Rei da montanha','Rey de la montaña','Mountain king'],iceKing:['Último sentinela','Último centinela','Last sentinel'],frostOracle:['Oráculo da aurora','Oráculo de la aurora','Aurora oracle'],iceDragon:['Dragão da Nevasca','Dragón de la ventisca','Blizzard dragon']
+};
+const lot4Palette=['#172333','#26384c','#3b5770','#5b7f99','#91bbcb','#c5e7ee','#f0fcff'];
+function lot4Monster(k,base,mat,extra={}){const d=ART[base],p={};for(const [ch,col] of Object.entries(d.pal)){if(!/^#[0-9a-f]{6}$/i.test(col)){p[ch]=col;continue}const [r,g,b]=hx(col),light=.2126*r+.7152*g+.0722*b;p[ch]=lot4Palette[Math.min(6,Math.floor(light/256*7))]};ART[k]={...d,pal:p,circle:'#9ce2f6'};const m=MONS[base];MONS[k]={...m,onHit:undefined,slowHit:undefined,regen:undefined,drain:undefined,proj:m.proj?'frostOrb':undefined,name:lot4T(...lot4Names[k]),note:lot4T('Criatura corrompida pelo frio da Fenda.','Criatura corrompida por el frío de la Grieta.','Creature corrupted by the Rift’s cold.'),...extra};MON_MAT[k]=mat;BLORE[k]=lot4T('A Fenda alterou sua natureza nas terras geladas.','La Grieta alteró su naturaleza en las tierras heladas.','The Rift changed its nature in the frozen lands.');BKEYS.push(k);BMAX.hp=Math.max(BMAX.hp,MONS[k].hp);BMAX.atk=Math.max(BMAX.atk,MONS[k].atk);IMG[k]={};WHT[k]={};for(const f of ['i','a','b']){const rows=d.frames?(d.frames[f]||d.frames.i):join(d.top,d.legs[f]);IMG[k][f]=build(rows,p);WHT[k][f]=build(rows,p,true)}ICON[k]=makeIcon(k,3);ICON2[k]=makeIcon(k,2);ICON1[k]=makeIcon(k,1)}
+Object.assign(MATS,{frostFur:{name:lot4T('Pelagem branca','Pelaje blanco','White fur'),c:['#647685','#a8c2cf','#edfaff'],ico:MATS.couro.ico},iceShard:{name:lot4T('Fragmento de gelo','Fragmento de hielo','Ice shard'),c:['#355673','#83cce7','#e9fcff'],ico:MATS.nucleo.ico},frostEssence:{name:lot4T('Essência da aurora','Esencia de aurora','Aurora essence'),c:['#67569f','#a8a1df','#d8ffff'],ico:MATS.ecto.ico},frostScale:{name:lot4T('Escama glacial','Escama glacial','Glacial scale'),c:['#44677f','#75a5c0','#c7f2ff'],ico:MATS.escama.ico}});
+PCOL.frostOrb=['#67b9e6','#e4f9ff'];
+lot4Monster('frostWolf','wolf','frostFur',{hp:145,atk:16,slowHit:.7});
+lot4Monster('iceBat','bat','frostFur',{hp:90,atk:12});
+lot4Monster('iceGolem','golem','iceShard',{hp:300,atk:20,def:52,slowHit:.8});
+lot4Monster('iceWisp','wisp','frostEssence',{slowHit:.65});
+lot4Monster('frostOgre','ogre','iceShard',{slowHit:.8});
+lot4Monster('iceDrake','drake','frostScale',{slowHit:.55});
+lot4Monster('frostAlpha','alpha','frostFur',{hp:570,atk:25});
+lot4Monster('iceVamp','vamp','frostFur',{hp:400,atk:18});
+lot4Monster('iceCrystal','crystal','iceShard',{hp:600,atk:23});
+lot4Monster('iceWarden','wispK','frostEssence',{slowHit:1});
+lot4Monster('frostChief','ogreboss','iceShard',{slowHit:.8});
+lot4Monster('iceKing','king','iceShard',{hp:670,atk:25});
+lot4Monster('frostOracle','elder','frostEssence',{hp:460,atk:29,slowHit:.65});
+lot4Monster('iceDragon','dragon','frostScale',{hp:1120,atk:31,slowHit:.65});
+Object.assign(BOSSM,{frostAlpha:{summon:['frostWolf',2],th:[.5],txt:lot4T('Convoca a matilha na metade da vida.','Convoca la manada a media vida.','Summons its pack at half health.')},iceVamp:{summon:['iceBat',2],txt:lot4T('Convoca morcegos.','Invoca murciélagos.','Summons bats.')},iceCrystal:{slam:1,enrage:1,col:'#89d6ef',txt:lot4T('Golpe em área; separe a equipe.','Golpe de área; separa al equipo.','Area strike; spread the team.')},iceWarden:{flash:1,summon:['iceWisp',1],txt:lot4T('Cega a equipe e convoca espíritos.','Ciega al equipo e invoca espíritus.','Blinds the team and summons spirits.')},frostChief:{slam:1,enrage:1,col:'#89d6ef',txt:lot4T('Golpes pesados e fúria.','Golpes pesados y furia.','Heavy strikes and rage.')},iceKing:{slam:1,summon:['iceGolem',1],col:'#89d6ef',txt:lot4T('Golpeia em área e chama uma sentinela.','Golpea en área e invoca un centinela.','Area strikes and summons a sentinel.')},frostOracle:{slam:1,summon:['iceWisp',1],col:'#c8b6ff',txt:lot4T('Convoca espíritos e conjura em área.','Invoca espíritus y lanza ataques de área.','Summons spirits and casts area attacks.')},iceDragon:{slam:1,summon:['iceDrake',2],enrage:1,th:[.5],col:'#89d6ef',txt:lot4T('Sopro glacial, reforços e fúria.','Aliento glacial, refuerzos y furia.','Glacial breath, reinforcements and rage.')}});
+const lot4Region=(names,subs,icon,ter,x,y,mult,pool,elite,boss,haz,final=false)=>({name:lot4T(...names),sub:lot4T(...subs),icon,ter,x,y,mult,lvl:5,pool,elite,eliteM:1.35,boss,haz,final});
+const R3=[
+ lot4Region(['Passagem da Neve','Paso de Nieve','Snow Pass'],['A trilha sobe entre pinheiros cobertos de neve.','El sendero sube entre pinos nevados.','The trail climbs through snowy pines.'],'forest',16,24,92,2.9,[['frostWolf',2],['iceBat',1]],'frostWolf',[['frostAlpha',6,2],['frostWolf',5,0],['frostWolf',5,4]]),
+ lot4Region(['Gruta de Geada','Gruta de Escarcha','Frost Grotto'],['O gelo abriga criaturas que caçam no escuro.','El hielo alberga criaturas nocturnas.','Ice shelters creatures hunting in darkness.'],'cave',17,70,81,3.0,[['iceBat',2],['iceWisp',1]],'iceBat',[['iceVamp',6,2],['iceBat',5,0],['iceBat',5,4]]),
+ lot4Region(['Pedreira Glacial','Cantera Glacial','Glacial Quarry'],['Sentinelas de gelo bloqueiam as passagens.','Centinelas de hielo bloquean los pasos.','Ice sentinels block the passages.'],'quarry',18,28,69,3.05,[['iceGolem',1.5],['frostWolf',1]],'iceGolem',[['iceCrystal',6,2],['iceGolem',5,0]],{k:'ice',n:2}),
+ lot4Region(['Lago Congelado','Lago Congelado','Frozen Lake'],['Áreas congeladas deixam as unidades mais lentas.','Las zonas heladas ralentizan las unidades.','Frozen patches slow units.'],'cave',19,72,57,3.05,[['iceWisp',2],['iceBat',1]],'iceWisp',[['iceWarden',6,2],['iceWisp',5,4]],{k:'ice',n:[2,3]}),
+ lot4Region(['Desfiladeiro Branco','Desfiladero Blanco','White Gorge'],['O vento levanta neve entre as rochas.','El viento levanta nieve entre rocas.','Wind carries snow between rocks.'],'mtn',20,26,45,3.1,[['frostOgre',1.5],['frostWolf',1]],'frostOgre',[['frostChief',6,2],['frostOgre',5,0]],{k:'ice',n:2}),
+ lot4Region(['Fortaleza de Gelo','Fortaleza de Hielo','Ice Fortress'],['A antiga fortaleza ainda guarda o caminho.','La antigua fortaleza aún guarda el camino.','The ancient fortress still guards the road.'],'quarry',21,72,33,3.15,[['iceGolem',1.5],['iceDrake',1]],'iceGolem',[['iceKing',6,2],['iceGolem',5,0]]),
+ lot4Region(['Santuário da Aurora','Santuario de la Aurora','Aurora Sanctuary'],['Uma luz silenciosa anuncia a última Fenda do continente.','Una luz silenciosa anuncia la última Grieta del continente.','A silent light heralds the continent’s last Rift.'],'grave',22,30,20,3.2,[['iceWisp',1.5],['iceDrake',1]],'iceWisp',[['frostOracle',6,2],['iceWisp',5,0]],{k:'ice',n:2}),
+ lot4Region(['Fenda da Nevasca','Grieta de la Ventisca','Blizzard Rift'],['O dragão vigia a Fenda entre cristais e neve.','El dragón vigila la Grieta entre cristales y nieve.','The dragon watches the Rift among crystals and snow.'],'nest',23,64,7,3.2,[['iceDrake',1.3],['iceGolem',1]],'iceDrake',[['iceDragon',6,2],['iceDrake',5,0]],{k:'ice',n:2},true)
+];
+Object.assign(WORLDS.r3,{name:lot4T('Terras Geladas','Tierras Heladas','Frozen Lands'),map:lot4T('Mapa das Terras Geladas','Mapa de las Tierras Heladas','Map of the Frozen Lands'),places:R3});
+for(let i=16;i<24;i++){const k=[6,1,6,6,6,4,1,7][i-16];TERP[i]={...TERP[k],k,base:['#303f50','#3c5062','#486072','#557084'],a:'#a1c9d9',b:'#233445',sn:['#eefbff','#b5d5df'],r:['#91a8b7','#5f7186'],c:['#7bd5ee','#b9f3ff','#bca7f6'],g:['#69d6f2','#d6fbff','#426e9e'],sky:'#28394e',far:'#40536c',near:'#718ca2',hi:'#d6eff6'};JLOOK[i]={...JLOOK[k],dark:[12,25,45,.24],amb:'snow'};PROPSET[i]=PROPSET[k];ANIMSET[i]=ANIMSET[k]}
+Object.assign(EQUIP,{w10:{s:'w',tier:10,name:lot4T('Arma de gelo','Arma de hielo','Ice weapon'),cost:{iceShard:6,frostFur:3},gold:950,atk:77,spd:6},a10:{s:'a',tier:10,name:lot4T('Manto da nevasca','Manto de ventisca','Blizzard mantle'),cost:{frostFur:6,iceShard:3},gold:950,hp:70,def:39},w11:{s:'w',tier:11,name:lot4T('Arma da aurora','Arma de aurora','Aurora weapon'),cost:{frostEssence:6,frostScale:3},gold:1100,atk:85,spd:6},a11:{s:'a',tier:11,name:lot4T('Armadura glacial','Armadura glacial','Glacial armor'),cost:{iceShard:7,frostEssence:3},gold:1100,hp:77,def:42}});
+const LORE3=R3.map((r,i)=>[{bg:i===7?7:5,act:[['knight',60,10,0],['mage',115,10,1]],fx:'snow',txt:r.sub},{bg:i===7?7:5,act:[[r.boss[0][0],90,8,0,1,1]],fx:'snow',txt:i===7?lot4T('A Guarda sela a Fenda deste continente. Além do mar, outras terras ainda aguardam.','La Guardia sella la Grieta de este continente. Más allá del mar aún esperan otras tierras.','The Guard seals this continent’s Rift. Other lands await across the sea.'):lot4T('A corrupção também alcançou estas montanhas. A Guarda precisa seguir.','La corrupción llegó también a estas montañas. La Guardia debe seguir.','Corruption reached these mountains too. The Guard must press on.')}]);
+function lot4WorldWin(r,t){openRecruit({source:'boss',region:r,threat:t});modal({title:lot4T('Terras Geladas libertadas!','¡Tierras Heladas liberadas!','Frozen Lands liberated!'),html:`<p>${lot4T('A terceira Fenda do continente foi selada. As terras além do mar continuam aguardando a Guarda. A Ilha Secreta permanece um desafio opcional.','La tercera Grieta del continente fue sellada. Las tierras más allá del mar aún esperan a la Guardia. La Isla Secreta sigue siendo un desafío opcional.','The continent’s third Rift is sealed. Lands beyond the sea still await the Guard. The Secret Island remains an optional challenge.')}</p>${lot3RewardNotice('r3')}`,actions:[{label:TX('Ver recrutas'),go:true}]})}
+LOT3_THEMES.winter={names:['Vila nevada','Aldea nevada','Snowy village'],world:'r3',swatch:['#536b7b','#8799a4','#7792b0','#eafaff'],map:{...LOT3_THEMES.moon.map,'#1c301a':'#425b6b','#21371e':'#4f697a','#273f22':'#647e8e','#2d4826':'#7a929d','#34532c':'#a6bcc5','#3d6631':'#b4c9d1','#477539':'#d4e5e9','#4f8040':'#e2f4f8','#5a8c46':'#eafaff'}};
+ACH.push({id:'r3_livre',t:lot4T('Além da neve','Más allá de la nieve','Beyond the snow'),d:lot4T('Liberte os 8 lugares das Terras Geladas','Libera los 8 lugares de las Tierras Heladas','Liberate the 8 Frozen Lands locations'),f:()=>R3.filter((p,i)=>CLR('r3')[i]).length,n:8,g:400});
+function lot4Event(f,forced){const R=RUN();if(!R)return;const id=forced||rnd(['shelter','shard','traveler','aurora']);let resolved=false;const t=lot4T,finish=(fn,msg)=>{if(resolved||RUN()!==R)return;resolved=true;fn();persist();say(t('Encontro concluído','Encuentro completado','Encounter complete'),msg)};
+ const opts={shelter:[t('Refúgio na neve','Refugio en la nieve','Snow shelter'),t('Uma cabana vazia oferece abrigo da nevasca.','Una cabaña vacía ofrece refugio de la ventisca.','An empty cabin offers shelter from the blizzard.'),t('Descansar','Descansar','Rest'),()=>heal(.18),t('A equipe recuperou 18% da vida.','El equipo recuperó 18% de salud.','The team recovered 18% health.')],shard:[t('Cristais da montanha','Cristales de la montaña','Mountain crystals'),t('Fragmentos de gelo brilham na trilha.','Fragmentos de hielo brillan en el sendero.','Ice shards shine on the trail.'),t('Recolher fragmentos','Recoger fragmentos','Collect shards'),()=>{R.mats=R.mats||{};R.mats.iceShard=(R.mats.iceShard||0)+2},t('Você encontrou 2 fragmentos de gelo.','Encontraste 2 fragmentos de hielo.','You found 2 ice shards.')],traveler:[t('Viajante da nevasca','Viajero de ventisca','Blizzard traveler'),t('Um viajante oferece ouro em troca de ajuda para encontrar o caminho.','Un viajero ofrece oro a cambio de ayuda para encontrar el camino.','A traveler offers gold for help finding the path.'),t('Ajudar','Ayudar','Help'),()=>{R.gold+=35},t('O viajante entregou 35 de ouro.','El viajero entregó 35 de oro.','The traveler gave you 35 gold.')],aurora:[t('Aurora silenciosa','Aurora silenciosa','Silent aurora'),t('Luzes cruzam o céu. Uma energia tranquila envolve a Guarda.','Luces cruzan el cielo. Una energía tranquila envuelve a la Guardia.','Lights cross the sky. A quiet energy surrounds the Guard.'),t('Contemplar','Contemplar','Contemplate'),()=>heal(.12),t('A equipe recuperou 12% da vida.','El equipo recuperó 12% de salud.','The team recovered 12% health.')]};const [title,html,label,fn,msg]=opts[id]||opts.shelter;modal({title,html:`<p class="lore">${html}</p>`,actions:[{label,go:true,fn:()=>finish(fn,msg)},{label:TX('Seguir viagem'),fn:openRun}]});}
+function lot4Materials(){const inv=MATS_INV(),seen=save.best||{},sections=[];for(const w of Object.keys(WORLDS).filter(worldOpen)){const used=new Set();for(let i=0;i<WORLDS[w].places.length;i++){const r=WORLDS[w].places[i];if(i&& !CLR(w)[i-1]&&!CLR(w)[i])continue;const ks=[...(r.pool||[]).map(p=>p[0]),r.elite,...r.boss.map(b=>b[0])],ms=[...new Set(ks.map(k=>MON_MAT[k]).filter(k=>MATS[k]))].filter(k=>!used.has(k));ms.forEach(k=>used.add(k));if(!ms.length)continue;sections.push(`<div class="mreg"><b>${r.name}</b><div class="mrl">${ms.map(m=>`<span class="mmat${inv[m]?'':' zero'}">${matSvg(m,2)}<span><b>${MATS[m].name}</b><small>${Object.keys(MON_MAT).filter(k=>MON_MAT[k]===m&&seen[k]?.s).map(k=>MONS[k].name).join(', ')||TX('Monstro ainda não visto')}</small></span><i>${inv[m]||0}</i></span>`).join('')}</div></div>`);}}modal({title:TX('Seus materiais'),html:`<div class="mregs">${sections.join('')}</div>`,actions:[{label:TX('Fechar'),go:true}]})}
+
 window.__r2={R2,druidCall,eventR2,LORE2,bPlaces,worldWin,worldHook};
 setWorld(WORLD);
 window.__api.setWorld=setWorld;window.__api.boss=(r)=>REGIONS[r].boss.map(([k,c,rr])=>[k,...toV(c,rr),1]);
@@ -8205,6 +8259,7 @@ function frame(now){
 applyStatic();
 if(save.run){openRun()}else{openMenu()}
 if(new URLSearchParams(location.search).get('village')==='1'){const v=new URLSearchParams(location.search).get('skin');if(Object.hasOwn(LOT3_THEMES,v))lot3PreviewTheme=v;openMenu()}
+if(new URLSearchParams(location.search).get('r3')==='1'){setWorld('r3');toWorld()}
 if(new URLSearchParams(location.search).get('recruit')==='1'){setTimeout(openRecruitVisualPreview,600)}
 window.__intro=()=>playIntro(()=>playIntro(window.__intro_done||openMenu));
 requestAnimationFrame(frame);
